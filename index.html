@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI ATLAS — The AI Atlas | ZYAD MAMDOUH</title>
+<meta name="description" content="أطلس الذكاء الاصطناعي: شرح، مكتبة برومبتات لكل شغلانة، مُنشئ برومبت بالأسئلة، برومبتات بناء مواقع و SaaS، ودليل أدوات الـ AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--a:#a855f7;--b:#ec4899;--c:#06b6d4;--g:linear-gradient(120deg,var(--a),var(--b));--r:16px;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444}
+[data-theme=dark]{--bg:#06060c;--bg2:#0c0c16;--card:#11111d;--card2:#171728;--tx:#f1efff;--mu:#9a98b5;--fa:#5d5b78;--bd:rgba(255,255,255,.08);--sh:0 20px 60px rgba(0,0,0,.5)}
+[data-theme=light]{--bg:#f6f5fc;--bg2:#ffffff;--card:#ffffff;--card2:#f1effa;--tx:#17152b;--mu:#5c5a75;--fa:#a19fba;--bd:rgba(23,21,43,.1);--sh:0 16px 40px rgba(60,40,120,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.8;transition:background .3s,color .3s;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(40% 35% at 90% 0%,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%),radial-gradient(35% 30% at 0% 100%,color-mix(in srgb,var(--b) 16%,transparent),transparent 70%)}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.gt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* header */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--bd)}
+.hd{display:flex;align-items:center;gap:14px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;text-decoration:none;white-space:nowrap}
+.logo i{width:36px;height:36px;border-radius:11px;background:var(--g);display:grid;place-items:center;font-style:normal;font-size:18px;color:#fff;box-shadow:0 6px 20px color-mix(in srgb,var(--a) 45%,transparent)}
+nav.main{display:flex;gap:4px;margin-inline-start:12px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav.main a{padding:8px 13px;border-radius:10px;text-decoration:none;color:var(--mu);font-weight:700;font-size:14.5px;white-space:nowrap;transition:.2s}
+nav.main a:hover{color:var(--tx);background:var(--card2)}
+nav.main a.on{color:#fff;background:var(--g)}
+.ib{width:40px;height:40px;border-radius:11px;border:1px solid var(--bd);background:var(--card);display:grid;place-items:center;cursor:pointer;transition:.2s;flex:none;position:relative}
+.ib:hover{border-color:var(--a)}
+.ib svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib .cnt{position:absolute;top:-5px;inset-inline-end:-5px;background:var(--b);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;font-weight:800;padding:0 4px}
+.sbtn{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:11px;border:1px solid var(--bd);background:var(--card);color:var(--mu);cursor:pointer;font-size:14px;flex:none}
+.sbtn kbd{font-family:inherit;font-size:11px;border:1px solid var(--bd);border-radius:5px;padding:0 5px}
+.menu{display:none}
+.lnb{width:auto;min-width:46px;padding:0 12px;font-weight:800;font-size:14px}
+.tc .av{position:relative;overflow:hidden}
+.tc .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px;border-radius:12px}
+@media(max-width:980px){nav.main{position:fixed;top:68px;inset-inline:0;flex-direction:column;background:var(--bg2);padding:12px;border-bottom:1px solid var(--bd);display:none;margin:0}nav.main.open{display:flex}.menu{display:grid}.sbtn span,.sbtn kbd{display:none}.hd{gap:8px}.logo{flex:1}}
+
+/* sections */
+section.pg{display:none;padding:34px 0 70px;animation:fade .45s}
+section.pg.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.ph{margin-bottom:24px}
+.ph h1{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.35}
+.ph p{color:var(--mu);font-size:17px;max-width:760px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--a);background:color-mix(in srgb,var(--a) 12%,transparent);border:1px solid color-mix(in srgb,var(--a) 30%,transparent);padding:3px 12px;border-radius:99px;margin-bottom:10px}
+
+/* hero */
+.hero{padding:40px 0 20px;text-align:center}
+.hero h1{font-size:clamp(34px,6.4vw,74px);font-weight:900;line-height:1.2;letter-spacing:-.5px}
+.hero h1 small{display:block;font-size:.42em;color:var(--mu);font-weight:700;margin-top:8px;letter-spacing:0}
+.hero p{max-width:720px;margin:18px auto 0;color:var(--mu);font-size:18px}
+.cta{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;border:1px solid var(--bd);background:var(--card);cursor:pointer;font-weight:800;font-size:15px;text-decoration:none;transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--a)}
+.btn.pr{background:var(--g);color:#fff;border:0;box-shadow:0 10px 30px color-mix(in srgb,var(--a) 35%,transparent)}
+.btn.sm{padding:6px 12px;font-size:13.5px;border-radius:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px auto 0;max-width:900px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px}
+.stat b{font-size:34px;font-weight:900;display:block;line-height:1.2}
+.stat span{color:var(--mu);font-size:14px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:20px;transition:.25s;position:relative}
+.card.hov:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--a) 60%,transparent);box-shadow:var(--sh)}
+.card .em{font-size:30px;line-height:1}
+.card h3{font-size:19px;font-weight:800;margin:10px 0 4px}
+.card p{color:var(--mu);font-size:14.5px}
+.go{cursor:pointer}
+.potd{margin-top:36px;padding:24px;border-radius:20px;background:linear-gradient(var(--card),var(--card)) padding-box,var(--g) border-box;border:1.5px solid transparent}
+.potd pre{white-space:pre-wrap;font-family:inherit;font-size:15.5px;margin:10px 0 14px;color:var(--tx)}
+h2.st{font-size:24px;font-weight:900;margin:42px 0 16px;display:flex;align-items:center;gap:10px}
+
+/* chips & inputs */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);cursor:pointer;font-weight:700;font-size:14px;transition:.2s;white-space:nowrap}
+.chip:hover{border-color:var(--a)}
+.chip.on{background:var(--g);color:#fff;border-color:transparent}
+.inp,textarea.inp,select.inp{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg2);outline:0;transition:.2s;font-size:15px}
+.inp:focus{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 18%,transparent)}
+textarea.inp{min-height:90px;resize:vertical;line-height:1.7}
+label.lb{display:block;font-weight:800;margin:14px 0 6px;font-size:15px}
+label.lb small{color:var(--mu);font-weight:600}
+.srch{position:relative;margin-bottom:18px}
+.srch input{padding-inline-start:44px;height:50px;font-size:16px;border-radius:14px}
+.srch svg{position:absolute;inset-inline-start:15px;top:15px;width:20px;height:20px;stroke:var(--mu);fill:none;stroke-width:2}
+
+/* prompts */
+.lay{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.side{position:sticky;top:88px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:10px;max-height:calc(100vh - 110px);overflow:auto}
+.side button{display:flex;width:100%;align-items:center;gap:10px;padding:9px 11px;border:0;background:none;border-radius:10px;cursor:pointer;text-align:start;font-weight:700;font-size:14.5px;color:var(--mu)}
+.side button:hover{background:var(--card2);color:var(--tx)}
+.side button.on{background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--tx)}
+.side button em{font-style:normal;margin-inline-start:auto;font-size:12px;color:var(--fa)}
+@media(max-width:860px){.lay{grid-template-columns:1fr}.side{position:static;max-height:none;display:flex;overflow-x:auto;gap:4px}.side button{width:auto;white-space:nowrap}.side button em{display:none}}
+.pc{display:flex;flex-direction:column;gap:10px}
+.pc .top{display:flex;align-items:center;gap:8px}
+.pc .tag{font-size:12px;font-weight:800;color:var(--a);background:color-mix(in srgb,var(--a) 12%,transparent);padding:2px 10px;border-radius:99px}
+.pc h3{margin:0;font-size:17px}
+.pc pre{white-space:pre-wrap;font-family:inherit;font-size:14px;color:var(--mu);background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:12px;max-height:170px;overflow:auto;line-height:1.75}
+mark{background:color-mix(in srgb,var(--b) 22%,transparent);color:var(--tx);border-radius:5px;padding:0 3px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.fav{margin-inline-start:auto;background:none;border:0;cursor:pointer;font-size:20px;line-height:1;opacity:.5;transition:.2s}
+.fav.on{opacity:1;transform:scale(1.1)}
+.empty{text-align:center;color:var(--mu);padding:50px 10px}
+
+/* modal */
+.md{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:5vh 16px;overflow:auto}
+.md.on{display:flex}
+.mbox{background:var(--bg2);border:1px solid var(--bd);border-radius:20px;width:min(860px,100%);padding:24px;box-shadow:var(--sh);animation:fade .3s}
+.mbox h3{font-size:21px;font-weight:900;display:flex;align-items:center;gap:10px}
+.mbox .x{margin-inline-start:auto}
+.fill{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+@media(max-width:720px){.fill{grid-template-columns:1fr}}
+.prev{white-space:pre-wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;font-size:14.5px;line-height:1.8;max-height:420px;overflow:auto}
+
+/* wizard */
+.wz{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:900px){.wz{grid-template-columns:1fr}}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--card2);transition:.3s}
+.steps i.on{background:var(--g)}
+.wq h3{font-size:21px;font-weight:900;margin-bottom:2px}
+.wq>p{color:var(--mu);font-size:14.5px;margin-bottom:6px}
+.wnav{display:flex;gap:10px;margin-top:22px}
+.out{position:sticky;top:88px}
+.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.meter div{text-align:center;font-size:12px;font-weight:800;color:var(--fa);padding:6px 2px;border-radius:9px;background:var(--card2);transition:.3s}
+.meter div.on{color:#fff;background:var(--ok)}
+.score{font-size:15px;font-weight:800}
+.ck{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);cursor:pointer;margin-top:8px;font-size:14.5px}
+.ck input{margin-top:6px;accent-color:var(--a);width:17px;height:17px;flex:none}
+.ck b{display:block}
+.ck span{color:var(--mu);font-size:13.5px}
+.tabs2{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+
+/* tools */
+.tc{display:flex;flex-direction:column;gap:8px}
+.tc .th{display:flex;align-items:center;gap:12px}
+.tc .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:18px;color:#fff;flex:none}
+.tc h3{margin:0;font-size:17px}
+.tc small{color:var(--fa);font-size:12.5px;direction:ltr;display:block;text-align:start}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--card2);color:var(--mu);font-weight:700}
+.note{font-size:13.5px;color:var(--mu);background:color-mix(in srgb,var(--warn) 9%,transparent);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:12px;padding:10px 14px;margin-bottom:18px}
+
+/* learn */
+.mod{cursor:pointer}
+.mod .pbar{height:6px;background:var(--card2);border-radius:3px;margin-top:12px;overflow:hidden}
+.mod .pbar i{display:block;height:100%;background:var(--g);transition:width .4s}
+.lsn{display:grid;gap:14px}
+.ls{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.ls summary{cursor:pointer;padding:16px 20px;font-weight:800;font-size:17px;display:flex;align-items:center;gap:12px;list-style:none}
+.ls summary::-webkit-details-marker{display:none}
+.ls summary .n{width:30px;height:30px;border-radius:9px;background:var(--card2);display:grid;place-items:center;font-size:14px;flex:none}
+.ls.done summary .n{background:var(--ok);color:#fff}
+.ls summary::after{content:"‹";margin-inline-start:auto;transition:.25s;color:var(--mu);font-size:22px;transform:rotate(-90deg)}
+.ls[open] summary::after{transform:rotate(90deg)}
+.ls .bd{padding:0 20px 18px 20px;color:var(--mu);font-size:15.5px;line-height:2}
+.ls .bd b{color:var(--tx)}
+.ls code{background:var(--card2);padding:1px 7px;border-radius:6px;direction:ltr;display:inline-block}
+.quiz{margin-top:26px}
+.qq{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px 18px;margin-bottom:12px}
+.qq h4{font-size:16px;margin-bottom:10px}
+.qq .opts{display:flex;gap:8px;flex-wrap:wrap}
+.qq .opts button{padding:7px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--bg2);cursor:pointer;font-weight:700;font-size:14px}
+.qq .opts button.r{background:var(--ok);color:#fff;border-color:transparent}
+.qq .opts button.w{background:var(--bad);color:#fff;border-color:transparent}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.gl div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px}
+.gl b{direction:ltr;display:block;text-align:start;color:var(--a);font-size:16px}
+.gl span{color:var(--mu);font-size:14.5px}
+.gsec{margin:22px 0 10px;font-size:17px;font-weight:800}.gsec em{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--g);color:#fff;font-size:13px;margin-inline-end:6px}
+
+/* sites */
+.stype{cursor:pointer;padding:14px}
+.stype.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 10%,var(--card))}
+.stype h3{font-size:15.5px;margin:6px 0 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.colors{display:flex;gap:10px;align-items:center}
+.colors input[type=color]{width:52px;height:44px;border:1px solid var(--bd);border-radius:10px;background:var(--bg2);cursor:pointer;padding:3px}
+
+/* search palette */
+.pal .mbox{max-width:680px;padding:16px}
+.res{max-height:60vh;overflow:auto;margin-top:10px}
+.res button{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:10px 12px;border:0;background:none;border-radius:10px;cursor:pointer}
+.res button:hover,.res button.sel{background:var(--card2)}
+.res button small{color:var(--mu);display:block;font-size:12.5px}
+.res button em{font-style:normal;font-size:12px;color:var(--a);font-weight:800;margin-inline-start:auto;white-space:nowrap}
+
+/* toast/footer */
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--tx);color:var(--bg);padding:10px 20px;border-radius:99px;font-weight:800;z-index:200;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.totop{position:fixed;bottom:22px;inset-inline-end:22px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.totop.on{opacity:1;pointer-events:auto}
+footer{border-top:1px solid var(--bd);padding:30px 0;color:var(--mu);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer b{color:var(--tx);letter-spacing:1px}
+
+/* study agent */
+.agb{position:fixed;bottom:22px;inset-inline-start:22px;z-index:45;display:none}
+body.in-learn .agb{display:inline-flex}
+.ag{position:fixed;z-index:120;bottom:0;inset-inline-start:16px;width:min(440px,calc(100% - 32px));height:min(640px,86dvh);background:var(--bg2);border:1px solid var(--bd);border-radius:18px 18px 0 0;box-shadow:var(--sh);display:none;flex-direction:column;overflow:hidden}
+.ag.on{display:flex}
+body:not(.in-learn) .ag{display:none!important}
+@media(max-width:640px){.ag{inset-inline:0;width:100%;height:90dvh;border-radius:18px 18px 0 0}}
+.agh{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--bd);font-weight:900}
+.agh .ib{margin-inline-start:auto;width:34px;height:34px}
+.ags{padding:14px 16px;border-bottom:1px solid var(--bd);background:var(--card);font-size:13.5px;color:var(--mu);display:grid;gap:8px}
+.ags .btn{width:100%}
+.agp{height:6px;background:var(--card2);border-radius:3px;overflow:hidden}
+.agp i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.agm{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.agm div{max-width:92%;padding:9px 13px;border-radius:14px;font-size:15px;line-height:1.9;white-space:pre-wrap}
+.agm .a{background:var(--card2);align-self:flex-start}
+.agm .u{background:var(--g);color:#fff;align-self:flex-end}
+.agm .s{align-self:center;font-size:13px;color:var(--mu);background:none;border:1px dashed var(--bd)}
+.agc{display:flex;gap:6px;flex-wrap:wrap;padding:6px 16px 0}
+.agc button{font-size:12.5px;padding:3px 10px;border-radius:99px;border:1px solid var(--bd);background:var(--card);cursor:pointer;font-weight:700}
+.agf{display:flex;gap:8px;padding:10px 16px 14px;align-items:flex-end}
+.agf textarea{flex:1;resize:none;max-height:110px;border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:8px 12px}
+@media print{header,footer,.totop,.agb,.ag{display:none}}
+
+/* ===== auth (Firebase) ===== */
+.am{position:fixed;inset:0;z-index:160;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
+.am.on{display:grid}
+.ac{width:100%;max-width:400px;max-height:94vh;overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:26px 24px;box-shadow:var(--sh);position:relative}
+.ac h3{font-size:22px;font-weight:900;margin-bottom:4px}
+.ac .sub{color:var(--mu);font-size:14px;margin-bottom:16px}
+.ac .x{position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px}
+.ac .fld{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.ac .btn{width:100%}
+.ac .gbtn svg{width:20px;height:20px}
+.ac .or{display:flex;align-items:center;gap:10px;color:var(--fa);font-size:13px;margin:14px 0}
+.ac .or::before,.ac .or::after{content:"";flex:1;height:1px;background:var(--bd)}
+.ac .lk{background:none;border:0;color:var(--c);cursor:pointer;font-weight:700;font-size:13.5px;padding:4px 0}
+.ac .lk:hover{text-decoration:underline}
+.ac .row{display:flex;justify-content:space-between;align-items:center;margin:-2px 0 12px}
+.ac .msg{min-height:22px;font-size:13.5px;font-weight:700;margin-bottom:10px}
+.ac .msg.err{color:var(--bad)}.ac .msg.ok{color:var(--ok)}
+[data-mode=in] [data-m=up],[data-mode=up] [data-m=in]{display:none!important}
+.ac .me{display:flex;align-items:center;gap:12px;margin:14px 0 18px}
+.ac .me b{display:block;font-size:17px}.ac .me small{color:var(--mu);word-break:break-all}
+.av{width:48px;height:48px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+#authBtn.in{padding:0;overflow:hidden;border-color:var(--a)}
+#authBtn .av{width:100%;height:100%;border-radius:0;font-size:16px}
+
+/* ===== landing gate (redesigned) ===== */
+#gate{display:none;min-height:100vh;padding:0 20px 40px}
+body.gated>*:not(#gate):not(.toast):not(.am):not(script){display:none!important}
+body.gated #gate{display:block}
+body.gated{overflow-x:hidden}
+.gw{max-width:1180px;margin:0 auto}
+.gtop{display:flex;justify-content:space-between;align-items:center;height:76px}
+.gtb{display:flex;gap:8px;align-items:center}
+.gtb .btn{padding:8px 18px;border-radius:11px}
+.gload{display:none;text-align:center;padding:120px 0}
+body.pending .gload{display:block}
+body.pending .gin{display:none}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--bd);border-top-color:var(--a);margin:0 auto;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.gh{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;padding:30px 0 20px;min-height:calc(100vh - 250px)}
+.gh h1{font-size:clamp(40px,6.2vw,80px);font-weight:900;line-height:1.12;letter-spacing:-.01em}
+.gh p{color:var(--mu);font-size:18px;max-width:30em;margin-top:18px}
+.gcta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.gcta .btn{padding:14px 28px;font-size:16px;border-radius:14px}
+.map{border:1px solid var(--bd);border-radius:28px;padding:10px;overflow:hidden;background:radial-gradient(circle at 1px 1px,var(--bd) 1px,transparent 0) 0 0/22px 22px,var(--card);box-shadow:var(--sh)}
+.map svg{display:block;width:100%;height:auto}
+.rings ellipse{fill:none;stroke:var(--bd)}
+.route{fill:none;stroke:url(#rg);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2.2s .2s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.nd{cursor:pointer;outline:0;opacity:0;animation:ni .5s forwards;animation-delay:calc(.5s + var(--i)*.4s)}
+@keyframes ni{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.nd .b{fill:var(--bg2);stroke:var(--bd);stroke-width:2;transition:.25s}
+.nd.on .b{stroke:var(--a);fill:color-mix(in srgb,var(--a) 18%,var(--bg2))}
+.nd .h{fill:none;stroke:var(--a);opacity:0;transform-box:fill-box;transform-origin:center}
+.nd.on .h{animation:pu 1.8s infinite}
+@keyframes pu{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+.nd .e{font-size:22px;text-anchor:middle;dominant-baseline:central}
+.nd .l{font-size:13px;font-weight:800;text-anchor:middle;fill:var(--mu);transition:.25s}
+.nd.on .l{fill:var(--tx)}
+.nd:focus-visible .b{stroke:var(--c);stroke-width:3}
+.inf{margin:6px 8px 8px;padding:16px 18px;border-radius:18px;background:var(--bg2);border:1px solid var(--bd);min-height:96px}
+.inf h3{font-size:19px;font-weight:900}
+.inf p{color:var(--mu);font-size:14.5px;margin-top:2px}
+.gband{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--mu);font-weight:700;font-size:15px;border-top:1px solid var(--bd);padding-top:22px}
+.gband b{color:var(--tx);margin-inline-end:6px}
+.gband s{padding:5px 14px;border:1px dashed var(--bd);border-radius:99px;opacity:.85}
+.gft{text-align:center;color:var(--fa);margin-top:30px;font-weight:700;letter-spacing:.08em;font-size:13px}
+.adlg .ac{animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}}
+.gate .ac,#gate .ac{max-width:420px}
+@media(max-width:900px){.gh{grid-template-columns:1fr;min-height:0;gap:28px}}
+@media(prefers-reduced-motion:reduce){.route{animation:none;stroke-dashoffset:0}.nd{animation:none;opacity:1}.nd.on .h,.adlg .ac{animation:none}}
+</style>
+</head>
+<body class="gated pending">
+<header><div class="wrap hd">
+  <button class="ib menu" id="mBtn" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="logo" href="#home"><i>✦</i><span>AI <span class="gt">ATLAS</span></span></a>
+  <nav class="main" id="nav">
+    <a href="#home" data-p="home">الرئيسية</a>
+    <a href="#learn" data-p="learn">📖 اتعلّم</a>
+    <a href="#prompts" data-p="prompts">📚 مكتبة البرومبتات</a>
+    <a href="#wizard" data-p="wizard">🪄 اعمل برومبتك</a>
+    <a href="#sites" data-p="sites">🧱 ابنِ موقع / SaaS</a>
+    <a href="#tools" data-p="tools">🧰 أدوات الـ AI</a>
+    <a href="#favs" data-p="favs">⭐ محفوظاتي</a>
+  </nav>
+  <button class="sbtn" id="sOpen"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>ابحث في كل حاجة</span><kbd>Ctrl K</kbd></button>
+  <button class="ib" id="favBtn" aria-label="المحفوظات" onclick="location.hash='favs'">⭐<span class="cnt" id="favCnt">0</span></button>
+  <button class="ib" id="authBtn" aria-label="تسجيل الدخول" title="تسجيل الدخول"><svg viewBox="0 0 24 24" id="authIc"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
+  <button class="ib lnb" id="lnBtn" aria-label="Language" title="Language">عربي</button>
+  <button class="ib" id="thBtn" aria-label="تبديل الوضع"><svg viewBox="0 0 24 24" id="thIc"></svg></button>
+</div></header>
+
+<main class="wrap">
+<!-- HOME -->
+<section class="pg" id="p-home">
+  <div class="hero">
+    <span class="kick">✦ منصة واحدة بدل ١٠٠ تاب مفتوحة</span>
+    <h1>أطلس <span class="gt">الذكاء الاصطناعي</span><small>اتعلّم · اكتب البرومبت الصح · اختار الأداة الصح · ابنِ موقعك</small></h1>
+    <p>كل اللي محتاجه عشان تشتغل بالـ AI صح في مكان واحد: شرح مبسّط بالمصري، مئات البرومبتات الجاهزة لكل شغلانة، مُنشئ برومبت بالأسئلة، برومبتات بناء مواقع و SaaS، ودليل لأشهر أدوات الـ AI.</p>
+    <div class="cta"><a class="btn pr" href="#wizard">🪄 اعمل برومبتك دلوقتي</a><a class="btn" href="#prompts">📚 تصفّح المكتبة</a><a class="btn" href="#learn">📖 ابدأ المذاكرة</a></div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="potd" id="potd"></div>
+  <h2 class="st">✦ تعمل إيه هنا؟</h2>
+  <div class="grid g4" id="homeCards"></div>
+</section>
+
+<!-- LEARN -->
+<section class="pg" id="p-learn">
+  <div class="ph"><span class="kick">📖 المذاكرة</span><h1>اتعلّم الـ AI <span class="gt">خطوة بخطوة</span></h1><p>ملخص الجلسات بالمصري — افتح كل درس، علّم عليه إنك خلّصته، واختبر نفسك في الآخر.</p></div>
+  <div id="learnBody"></div>
+</section>
+
+<!-- PROMPTS -->
+<section class="pg" id="p-prompts">
+  <div class="ph"><span class="kick">📚 المكتبة</span><h1>برومبت جاهز <span class="gt">لكل شغلانة</span></h1><p>اختار التصنيف، دوس «املأ واستخدم» واكتب بياناتك مكان اللي بين [أقواس] — البرومبت يتظبط لوحده وتنسخه.</p></div>
+  <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="inp" id="pq" placeholder="ابحث: إيميل، CV، إعلان، إكسيل، كود…"></div>
+  <div class="lay"><div class="side" id="pcats"></div><div><div class="grid g3" id="plist"></div></div></div>
+</section>
+
+<!-- WIZARD -->
+<section class="pg" id="p-wizard">
+  <div class="ph"><span class="kick">🪄 مُنشئ البرومبت</span><h1>جاوب على كام سؤال.. <span class="gt">وخد برومبت محترف</span></h1><p>البرومبت بيتبني قدامك بإطار CLEAR وانت بتجاوب. أو قيّم برومبت كتبته بنفسك.</p></div>
+  <div class="tabs2"><button class="chip on" data-wt="build">🪄 ابنِ برومبت بالأسئلة</button><button class="chip" data-wt="rate">🎯 قيّم برومبتي</button></div>
+  <div id="wBuild" class="wz">
+    <div class="card"><div class="steps" id="wSteps"></div><div class="wq" id="wQ"></div>
+      <div class="wnav"><button class="btn" id="wPrev">→ السابق</button><button class="btn pr" id="wNext">التالي ←</button><button class="btn sm" id="wReset" style="margin-inline-start:auto">ابدأ من جديد</button></div></div>
+    <div class="card out"><h3 style="margin:0">✨ البرومبت بتاعك</h3>
+      <div class="meter" id="wMeter"></div><div class="score" id="wScore"></div>
+      <div class="prev" id="wOut" style="margin-top:10px"></div>
+      <div class="acts" style="margin-top:14px"><button class="btn pr sm" id="wCopy">📋 انسخ</button><button class="btn sm" id="wSave">⭐ احفظ</button><a class="btn sm" id="wGpt" target="_blank" rel="noopener">افتح في ChatGPT ↗</a><a class="btn sm" id="wCl" target="_blank" rel="noopener">افتح في Claude ↗</a></div></div>
+  </div>
+  <div id="wRate" class="wz" style="display:none">
+    <div class="card"><label class="lb" style="margin-top:0">الصق البرومبت بتاعك</label><textarea class="inp" id="rIn" style="min-height:220px" placeholder="مثال: اكتبلي عن التسويق"></textarea><div class="acts" style="margin-top:12px"><button class="btn pr" id="rGo">🎯 قيّم</button><button class="btn" id="rFix">✨ هات برومبت يحسّنه</button></div></div>
+    <div class="card out" id="rOut"><p style="color:var(--mu)">التقييم هيظهر هنا: درجة من ١٠ على معايير CLEAR، ونصايح تحسين.</p></div>
+  </div>
+</section>
+
+<!-- SITES -->
+<section class="pg" id="p-sites">
+  <div class="ph"><span class="kick">🧱 بناء المواقع و SaaS</span><h1>ابنِ موقع كامل <span class="gt">في ملف HTML واحد</span></h1><p>اختار نوع الموقع والمميزات، والموقع يكتبلك "برومبت المطوّر" كامل تحطه في Claude أو ChatGPT ويطلعلك موقع شغال. وتحت برومبتات للتعديل والتصليح والنشر.</p></div>
+  <div class="card">
+    <label class="lb" style="margin-top:0">١) نوع الموقع</label><div class="grid g4" id="sTypes" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px"></div>
+    <div class="row2"><div><label class="lb">٢) اسم المشروع</label><input class="inp" id="sName" placeholder="مثلاً: كافيه بن البلد"></div><div><label class="lb">الجمهور</label><input class="inp" id="sAud" placeholder="مثلاً: طلبة جامعة في أسوان"></div></div>
+    <div class="row2"><div><label class="lb">٣) اللغة</label><div class="chips" id="sLang"></div></div><div><label class="lb">٤) الألوان والإحساس</label><div class="colors"><input type="color" id="sC1" value="#7c3aed"><input type="color" id="sC2" value="#ec4899"><select class="inp" id="sMood"><option>حديث ونظيف</option><option>فخم وراقي</option><option>مرح وملوّن</option><option>تقني ومستقبلي</option><option>بسيط ومينيمال</option></select></div></div></div>
+    <label class="lb">٥) المميزات</label><div class="chips" id="sFeat"></div>
+    <label class="lb">٦) تفاصيل إضافية <small>(محتوى، أقسام، خدمات، أسعار…)</small></label><textarea class="inp" id="sMore" placeholder="مثلاً: عندنا ٣ فروع، أرقام التواصل…، عاوز قسم للعروض الأسبوعية"></textarea>
+  </div>
+  <div class="card" style="margin-top:16px"><h3 style="margin:0 0 8px">🧾 برومبت المطوّر الجاهز</h3><div class="prev" id="sOut"></div>
+    <div class="acts" style="margin-top:14px"><button class="btn pr sm" id="sCopy">📋 انسخ البرومبت</button><button class="btn sm" id="sSave">⭐ احفظ</button><a class="btn sm" id="sCl" target="_blank" rel="noopener">افتح في Claude ↗</a><a class="btn sm" id="sGpt" target="_blank" rel="noopener">افتح في ChatGPT ↗</a></div>
+    <p style="color:var(--mu);font-size:13.5px;margin-top:10px">💡 بعد ما الكود يطلع: احفظه في ملف اسمه <code>index.html</code> وافتحه في المتصفح. أي تعديل اطلبه بالبرومبتات اللي تحت.</p></div>
+  <h2 class="st">🔧 برومبتات البناء والتعديل والنشر</h2>
+  <div class="grid g3" id="bList"></div>
+</section>
+
+<!-- TOOLS -->
+<section class="pg" id="p-tools">
+  <div class="ph"><span class="kick">🧰 دليل الأدوات</span><h1>كل أدوات الـ AI <span class="gt">مترتبة حسب الاستخدام</span></h1><p>قول عاوز تعمل إيه، والدليل يقولك الأداة المناسبة. متتوهش — اتقن أداة شات واحدة وضيف المتخصص لما تحتاجه.</p></div>
+  <div class="note">⚠️ أدوات الـ AI بتتغير بسرعة (أسعار، مميزات، أسماء). افتح موقع الأداة واتأكد قبل ما تعتمد عليها، ومتحطش بيانات سرية في أي أداة.</div>
+  <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="inp" id="tq" placeholder="ابحث: فيديو، تعليق صوتي، ترجمة، موقع، إكسيل…"></div>
+  <div class="chips" id="tcats" style="margin-bottom:20px"></div>
+  <div class="grid g4" id="tlist"></div>
+</section>
+
+<!-- FAVS -->
+<section class="pg" id="p-favs">
+  <div class="ph"><span class="kick">⭐ محفوظاتي</span><h1>البرومبتات <span class="gt">اللي حفظتها</span></h1><p>بتتحفظ على المتصفح ده. تقدر تصدّرها ملف نصي.</p></div>
+  <div class="acts" style="margin-bottom:18px"><button class="btn sm" id="fExp">⬇️ صدّر المحفوظات</button><button class="btn sm" id="fClr">🗑️ امسح الكل</button></div>
+  <div class="grid g3" id="flist"></div>
+</section>
+</main>
+
+<footer><div class="wrap"><div>تنفيذ <b>ZYAD MAMDOUH</b> · AI ATLAS</div><div>الـ AI مساعد طيار.. مش الطيار — القرار الأخير قرارك ✈️</div></div></footer>
+
+<!-- fill modal -->
+<div class="md" id="fm"><div class="mbox"><h3><span id="fmT"></span><button class="ib x" onclick="closeM('fm')">✕</button></h3>
+  <div class="fill"><div id="fmF"></div><div><label class="lb" style="margin-top:0">المعاينة</label><div class="prev" id="fmP"></div></div></div>
+  <div class="acts" style="margin-top:16px"><button class="btn pr" id="fmC">📋 انسخ البرومبت</button><button class="btn" id="fmS">⭐ احفظ النسخة دي</button><a class="btn" id="fmG" target="_blank" rel="noopener">ChatGPT ↗</a><a class="btn" id="fmCl" target="_blank" rel="noopener">Claude ↗</a></div></div></div>
+<!-- search palette -->
+<div class="md pal" id="sp"><div class="mbox"><div class="srch" style="margin:0"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="inp" id="spI" placeholder="ابحث في البرومبتات والأدوات والدروس…" autocomplete="off"></div><div class="res" id="spR"></div></div></div>
+<!-- study agent -->
+<button class="btn pr agb" id="agOpen">🤖 مش فاهم؟ اسأل المساعد</button>
+<div class="ag" id="ag" role="dialog" aria-label="مساعد المذاكرة">
+ <div class="agh">🤖 مساعد المذاكرة<button class="ib" id="agX" aria-label="إغلاق">✕</button></div>
+ <div class="ags" id="agS"><span>المساعد بيشتغل <b>جوه جهازك</b> بـ WebGPU — مفيش حاجة بتتبعت لحد. أول مرة بيحمّل الموديل (مرة واحدة وبيتخزن). ممكن يغلط، فراجع المهم.</span>
+  <select class="inp" id="agMd"><option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">خفيف — تقريبًا ٤٠٠ ميجا (أضعف في العربي)</option><option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC" selected>متوازن — تقريبًا ١ جيجا (مُوصى به)</option><option value="Qwen2.5-3B-Instruct-q4f16_1-MLC">أقوى — تقريبًا ٢ جيجا (جهاز قوي)</option></select>
+  <button class="btn pr" id="agGo">⚡ شغّل المساعد</button><div class="agp"><i id="agB"></i></div><small id="agSt"></small></div>
+ <div class="agm" id="agM"></div>
+ <div class="agc"><button data-q="بسّطها أكتر وبتشبيه من الحياة">🧸 بسّطها</button><button data-q="اديني مثال عملي">💡 مثال</button><button data-q="اختبرني بسؤال واحد على الكلام ده">🧪 اختبرني</button><button id="agCl">↗ كمّل في Claude</button></div>
+ <div class="agf"><textarea id="agI" rows="1" placeholder="اكتب اللي مفهمتوش…"></textarea><button class="btn pr sm" id="agSend">إرسال</button></div>
+</div>
+<div class="am" id="am" role="dialog" aria-modal="true" aria-label="Account">
+ <div class="ac">
+  <button class="ib x" id="amX" type="button" aria-label="إغلاق">✕</button>
+  <div id="amUser">
+   <h3 data-ar="حسابي" data-en="My account">حسابي</h3>
+   <div class="me"><div class="av" id="amAv"></div><div><b id="amUn"></b><small id="amUe" dir="ltr"></small></div></div>
+   <button class="btn" id="amOut" type="button" data-ar="تسجيل الخروج" data-en="Sign out">تسجيل الخروج</button>
+  </div>
+ </div>
+</div>
+<section id="gate" data-mode="in" aria-label="AI ATLAS">
+ <div class="gw">
+  <div class="gtop">
+   <span class="logo"><i>✦</i><span>AI <span class="gt">ATLAS</span></span></span>
+   <span class="gtb"><button class="ib lnb" id="gLn" type="button" aria-label="Language">EN</button><button class="ib" id="gTh" type="button" aria-label="Theme">🌓</button><button class="btn pr" type="button" data-open="in" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</button></span>
+  </div>
+  <div class="gload" id="gLoad"><div class="spin"></div><p id="gErr" style="display:none;color:var(--bad);font-weight:700" data-ar="تعذّر الاتصال بالخدمة. اتأكد من النت وحدّث الصفحة." data-en="Couldn’t reach the service. Check your connection and reload.">تعذّر الاتصال بالخدمة. اتأكد من النت وحدّث الصفحة.</p></div>
+  <div class="gin">
+   <div class="gh">
+    <div>
+     <h1 data-ar="خريطتك للذكاء الاصطناعي" data-en="Your map to artificial intelligence">خريطتك للذكاء الاصطناعي</h1>
+     <p data-ar="اتعلّم الـ AI بشرح مبسّط بالمصري، واكتب البرومبت الصح، واختار الأداة المناسبة، وابنِ موقعك أو الـ SaaS بتاعك — كله في مكان واحد." data-en="Learn AI with simple explanations, write the right prompt, pick the right tool, and build your site or SaaS — all in one place.">اتعلّم الـ AI بشرح مبسّط بالمصري، واكتب البرومبت الصح، واختار الأداة المناسبة، وابنِ موقعك أو الـ SaaS بتاعك — كله في مكان واحد.</p>
+     <div class="gcta"><button class="btn pr" type="button" data-open="up" data-ar="إنشاء حساب" data-en="Create account">إنشاء حساب</button><button class="btn" type="button" data-open="in" data-ar="عندي حساب" data-en="I have an account">عندي حساب</button></div>
+    </div>
+    <div class="map">
+     <svg viewBox="0 0 480 440" role="img" aria-label="AI Atlas map"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+      <g class="rings"><ellipse cx="240" cy="220" rx="80" ry="60"/><ellipse cx="240" cy="220" rx="150" ry="115"/><ellipse cx="240" cy="220" rx="225" ry="175"/></g>
+      <path class="route" pathLength="1" d="M80 360C130 340 170 330 200 270S70 220 120 160S240 100 300 120S410 170 400 250"/>
+      <g class="nd" style="--i:0" data-i="0" tabindex="0" role="button" aria-label="اتعلّم"><circle class="h" cx="80" cy="360" r="26"/><circle class="b" cx="80" cy="360" r="26"/><text class="e" x="80" y="360">📖</text><text class="l" x="80" y="406" data-ar="اتعلّم" data-en="Learn">اتعلّم</text></g><g class="nd" style="--i:1" data-i="1" tabindex="0" role="button" aria-label="مكتبة البرومبتات"><circle class="h" cx="200" cy="270" r="26"/><circle class="b" cx="200" cy="270" r="26"/><text class="e" x="200" y="270">📚</text><text class="l" x="200" y="316" data-ar="مكتبة البرومبتات" data-en="Prompt library">مكتبة البرومبتات</text></g><g class="nd" style="--i:2" data-i="2" tabindex="0" role="button" aria-label="اعمل برومبتك"><circle class="h" cx="120" cy="160" r="26"/><circle class="b" cx="120" cy="160" r="26"/><text class="e" x="120" y="160">🪄</text><text class="l" x="120" y="206" data-ar="اعمل برومبتك" data-en="Build a prompt">اعمل برومبتك</text></g><g class="nd" style="--i:3" data-i="3" tabindex="0" role="button" aria-label="ابنِ موقع / SaaS"><circle class="h" cx="300" cy="120" r="26"/><circle class="b" cx="300" cy="120" r="26"/><text class="e" x="300" y="120">🧱</text><text class="l" x="300" y="166" data-ar="ابنِ موقع / SaaS" data-en="Build a site / SaaS">ابنِ موقع / SaaS</text></g><g class="nd" style="--i:4" data-i="4" tabindex="0" role="button" aria-label="أدوات الـ AI"><circle class="h" cx="400" cy="250" r="26"/><circle class="b" cx="400" cy="250" r="26"/><text class="e" x="400" y="250">🧰</text><text class="l" x="400" y="296" data-ar="أدوات الـ AI" data-en="AI tools">أدوات الـ AI</text></g>
+     </svg>
+     <div class="inf" aria-live="polite"><h3 id="infT"></h3><p id="infP"></p></div>
+    </div>
+   </div>
+   <div class="gband"><b data-ar="بدل ما…" data-en="Instead of…">بدل ما…</b><s data-ar="تفتح ١٠٠ تاب" data-en="Opening 100 tabs">تفتح ١٠٠ تاب</s><s data-ar="تجرّب برومبت ضعيف" data-en="Trying weak prompts">تجرّب برومبت ضعيف</s><s data-ar="تحتار في اختيار الأداة" data-en="Guessing which tool fits">تحتار في اختيار الأداة</s><s data-ar="تذاكر من غير ترتيب" data-en="Studying without order">تذاكر من غير ترتيب</s></div>
+   <p class="gft">ZYAD MAMDOUH</p>
+  </div>
+  <div class="am adlg" id="authDlg" role="dialog" aria-modal="true" aria-label="Sign in">
+   <div class="ac">
+    <button class="ib x" id="gX" type="button" aria-label="إغلاق">✕</button>
+    <div id="amGuest">
+     <h3 id="gT"><span data-m="in" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</span><span data-m="up" data-ar="إنشاء حساب جديد" data-en="Create account">إنشاء حساب جديد</span></h3>
+     <p class="sub" data-ar="سجّل دخولك عشان تفتح الموقع." data-en="Sign in to open the site.">سجّل دخولك عشان تفتح الموقع.</p>
+     <button class="btn gbtn" id="gBtn" type="button">
+    <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+    <span data-ar="المتابعة بحساب جوجل" data-en="Continue with Google">المتابعة بحساب جوجل</span>
+   </button>
+
+   <div class="or"><span data-ar="أو بالإيميل" data-en="or with email">أو بالإيميل</span></div>
+
+   <form id="amForm" novalidate>
+    <div class="fld">
+     <input class="inp" id="amName" data-m="up" type="text" autocomplete="name" data-phar="الاسم" data-phen="Name" placeholder="الاسم">
+     <input class="inp" id="amEmail" type="email" autocomplete="email" dir="ltr" data-phar="الإيميل" data-phen="Email" placeholder="الإيميل">
+     <input class="inp" id="amPass" type="password" autocomplete="current-password" dir="ltr" data-phar="الباسورد (٦ حروف على الأقل)" data-phen="Password (6+ characters)" placeholder="الباسورد (٦ حروف على الأقل)">
+    </div>
+    <div class="row" data-m="in"><button class="lk" id="amForgot" type="button" data-ar="نسيت الباسورد؟" data-en="Forgot password?">نسيت الباسورد؟</button></div>
+    <div class="msg" id="amMsg" role="status" aria-live="polite"></div>
+    <button class="btn pr" id="amGo" type="submit">
+     <span data-m="in" data-ar="دخول" data-en="Sign in">دخول</span><span data-m="up" data-ar="إنشاء الحساب" data-en="Create account">إنشاء الحساب</span>
+    </button>
+   </form>
+     <div style="text-align:center;margin-top:12px">
+    <button class="lk" id="amSwap" type="button">
+     <span data-m="in" data-ar="معندكش حساب؟ سجّل دلوقتي" data-en="No account? Sign up">معندكش حساب؟ سجّل دلوقتي</span><span data-m="up" data-ar="عندك حساب؟ ادخل" data-en="Have an account? Sign in">عندك حساب؟ ادخل</span>
+    </button>
+   </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<script>setTimeout(function(){if(document.body.classList.contains('pending')){var e=document.getElementById('gErr');if(e)e.style.display='block';var s=document.querySelector('#gLoad .spin');if(s)s.style.display='none'}},9000)</script>
+<div class="toast" id="toast"></div>
+<button class="ib totop" id="toTop" aria-label="لفوق">↑</button>
+
+<script>
+/* ================= DATA ================= */
+/* ---------- PROMPT LIBRARY ---------- */
+const PROMPTS=[
+{id:'study',ic:'📚',n:'المذاكرة والتعلّم',p:[
+['اشرحلي كأني مبتدئ','اشرحلي [الموضوع] كأني مبتدئ تمامًا. استخدم تشبيه من الحياة اليومية في مصر، وبعدين ٣ أمثلة عملية، وفي الآخر ٥ أسئلة أختبر بيها نفسي (والإجابات تحت لوحدها).'],
+['ملخص للمذاكرة','لخّص النص ده في شكل مذكرة مذاكرة: عناوين رئيسية، نقط قصيرة، المصطلحات المهمة بخط واضح، وجدول مقارنة لو فيه حاجات بتتقارن. استخدم النص بس ومتضيفش معلومات من برّه.\nالنص: [الصق النص]'],
+['خطة مذاكرة','عندي امتحان [المادة] بعد [عدد الأيام] يوم. المنهج: [الفصول/المواضيع]. بقدر أذاكر [عدد الساعات] ساعة في اليوم. اعملي جدول مذاكرة يوم بيوم فيه مراجعة متكررة (Spaced repetition) ويوم أخير للمراجعة الشاملة.'],
+['امتحنّي','اعمل امتحان على [الموضوع] فيه ١٠ أسئلة اختيار من متعدد بمستوى [سهل/متوسط/صعب]. اسألني سؤال واحد كل مرة، واستنى إجابتي، وبعد كل إجابة قولي صح ولا غلط وليه.'],
+['فلاش كاردز','حوّل المحتوى ده لـ ٢٠ فلاش كارد بالشكل ده: وش الكارت (سؤال قصير) | ضهر الكارت (إجابة في سطر). اعرضهم في جدول.\nالمحتوى: [الصق]'],
+['تقنية فاينمان','أنا هشرحلك [المفهوم] بكلامي. قيّم شرحي: إيه الصح، إيه الناقص، وإيه الغلط، وبعدين اديني نسخة مظبوطة أبسط.\nشرحي: [اكتب شرحك]'],
+['حل مسألة خطوة بخطوة','حل المسألة دي خطوة بخطوة واشرح سبب كل خطوة. متديش الإجابة النهائية على طول — ادّيني تلميح الأول وأنا أحاول.\nالمسألة: [المسألة]'],
+['خريطة ذهنية','اعمل خريطة ذهنية (Mind map) لموضوع [الموضوع] بصيغة نقاط متداخلة (Markdown) فيها الفكرة الرئيسية، ٥ فروع، وتحت كل فرع ٣ نقاط.'],
+['خطة تعلّم مهارة','عاوز أتعلم [المهارة] من الصفر لمستوى [المستوى] في [المدة]. اعملي خطة أسبوعية فيها: المفاهيم، مشروع صغير كل أسبوع، ومصادر مقترحة (وقولّي أتأكد إنها لسه موجودة).']]},
+{id:'write',ic:'✍️',n:'الكتابة والمحتوى',p:[
+['مقال كامل','اكتب مقال عن [الموضوع] لجمهور [الجمهور]، طوله حوالي [عدد الكلمات] كلمة، بأسلوب [رسمي/بسيط/مصري]. فيه: عنوان جذاب، مقدمة بخطّاف، ٣–٥ عناوين فرعية، وخاتمة فيها دعوة لفعل.'],
+['إعادة صياغة','أعد صياغة النص ده بأسلوب [أبسط/أرسمي/أقصر/أكثر إقناعًا] من غير ما تغيّر المعنى. اعرض ٣ نسخ مختلفة.\nالنص: [الصق]'],
+['تدقيق لغوي','صحّح الأخطاء الإملائية والنحوية في النص ده، واعرض جدول بالأخطاء: الكلمة الغلط | الصح | السبب. وبعدين النص المصحح كامل.\nالنص: [الصق]'],
+['عناوين جذابة','اكتب ١٥ عنوان مختلف لـ [الموضوع/المقال]، نوّع بين: سؤال، رقم، فضول، فايدة مباشرة. علّم على أحسن ٣ وقول ليه.'],
+['قصة قصيرة','اكتب قصة قصيرة عن [الفكرة] للـ [الفئة العمرية]، في حدود [عدد الكلمات] كلمة، فيها شخصية رئيسية واضحة، مشكلة، ونهاية فيها درس عن [القيمة].'],
+['سكريبت فيديو','اكتب سكريبت فيديو [المدة] ثانية عن [الموضوع] لـ [المنصة]. قسّمه: خطّاف أول ٣ ثواني، المحتوى، دعوة لفعل. وجنب كل جزء اكتب المشهد اللي يظهر على الشاشة.'],
+['اكتب بأسلوبي','دي ٣ نماذج من كتابتي: [الصق النماذج]. حلّل أسلوبي (طول الجمل، الكلمات اللي بكررها، النبرة). بعدين اكتب [المطلوب] بنفس الأسلوب بالظبط.'],
+['من نقاط لنص','حوّل النقاط دي لنص متماسك وسلس مناسب لـ [المكان: إيميل/تقرير/بوست]:\n[النقاط]']]},
+{id:'mkt',ic:'📣',n:'التسويق والسوشيال ميديا',p:[
+['خطة محتوى شهر','اعمل خطة محتوى لمدة ٣٠ يوم لصفحة [النشاط] على [المنصة]. الجمهور: [الجمهور]. الهدف: [زيادة مبيعات/تفاعل/وعي]. اعرضها في جدول: اليوم | نوع البوست | الفكرة | الـ Hook | الـ CTA.'],
+['بوستات جاهزة','اكتب ٥ بوستات لـ [المنتج/الخدمة] بالعامية المصرية. كل بوست: Hook قوي + Caption + CTA + ٥ هاشتاجات. من غير مبالغة ولا وعود مش حقيقية.'],
+['إعلان ممول','اكتب ٣ نسخ إعلان فيسبوك لـ [العرض] موجّه لـ [الجمهور] في [المدينة]. كل نسخة بزاوية مختلفة (ألم/فايدة/دليل اجتماعي). اقترح كمان عنوان الإعلان ووصف الصورة.'],
+['شخصية العميل','اعمل Buyer Persona لعميل [المنتج]: السن، الشغل، الدخل التقريبي، المشاكل، الاعتراضات، بيقضي وقته فين أونلاين، وإيه الكلام اللي يقنعه.'],
+['تحليل منافسين','دي معلومات عن منافسيني: [الصق]. حللها بـ SWOT، وطلعلي ٥ فرص أتميز بيها عنهم. (اعتمد على اللي كتبته بس، ولو محتاج معلومة قولّي).'],
+['أفكار ريلز','اديني ١٠ أفكار ريلز لـ [النشاط]، كل فكرة: الفكرة في سطر، أول جملة تتقال، والمشهد. ركّز على الترندات اللي ممكن تتعمل بموبايل.'],
+['رد على كومنت سلبي','عميل كتب الكومنت ده على صفحتنا: "[الكومنت]". اكتب ٣ ردود مهذبة واحترافية تحتوي الموقف وتنقل الكلام للخاص.'],
+['اسم وشعار نصي','اقترح ٢٠ اسم لـ [فكرة المشروع] (عربي وإنجليزي)، قصيرة وسهلة النطق، وجنب كل اسم Slogan في ٥ كلمات. (أنا هتأكد إن الاسم مش مسجّل).']]},
+{id:'sales',ic:'🤝',n:'المبيعات وخدمة العملاء',p:[
+['سكريبت مكالمة بيع','اكتب سكريبت مكالمة بيع لـ [المنتج] لعميل [نوع العميل]: افتتاحية، أسئلة اكتشاف الاحتياج، عرض الفايدة، الرد على أشهر ٥ اعتراضات، والقفلة.'],
+['الرد على الاعتراضات','العملاء بيقولوا الاعتراضات دي على [المنتج]: [الاعتراضات]. اكتب لكل اعتراض ردين: واحد منطقي وواحد عاطفي، بأسلوب محترم مش ضاغط.'],
+['ردود واتساب جاهزة','اعمل ١٥ رد جاهز (Quick replies) لخدمة عملاء [النشاط] على واتساب: ترحيب، الأسعار، المواعيد، العنوان، الشكوى، المتابعة بعد الشراء… بالعامية وبشكل ودود.'],
+['رد على شكوى','العميل اشتكى: "[الشكوى]". اكتب رد يعتذر بصدق، يوضح الخطوة الجاية، ويقترح تعويض مناسب. طول الرد ٤ سطور بالكتير.'],
+['عرض سعر','اكتب عرض سعر احترافي لـ [العميل] على [الخدمة]: مقدمة، نطاق الشغل، المدة، السعر [السعر]، شروط الدفع، والخطوة الجاية.'],
+['متابعة عميل','عميل سأل عن [الخدمة] من [المدة] ومردّش. اكتب ٣ رسايل متابعة متدرجة (بعد يوم، ٣ أيام، أسبوع) من غير إلحاح.']]},
+{id:'biz',ic:'💼',n:'البيزنس وريادة الأعمال',p:[
+['تقييم فكرة مشروع','عندي فكرة: [الفكرة] في [المدينة]. قيّمها بصراحة: المشكلة اللي بتحلها، الجمهور، المنافسين المحتملين، طرق الربح، أكبر ٥ مخاطر، وأرخص طريقة أجرّبها بيها في أسبوعين.'],
+['خطة عمل مختصرة','اكتب Business Plan مختصرة (صفحة واحدة) لـ [المشروع] على نموذج Lean Canvas، واعرضها في جدول.'],
+['تسعير خدمة','بقدّم [الخدمة] لـ [الجمهور]، التكلفة عليّ حوالي [التكلفة]. اقترح ٣ باقات (أساسي/متوسط/مميز) بالمميزات، ومنطق التسعير، وإزاي أعرضهم.'],
+['تحليل SWOT','اعمل تحليل SWOT لـ [النشاط] بناءً على المعلومات دي: [المعلومات]. وبعدين اديني ٥ إجراءات عملية للشهر الجاي.'],
+['أهداف SMART','حوّل الهدف ده لأهداف SMART مع مؤشرات قياس (KPIs) وخطة ٩٠ يوم: [الهدف].'],
+['محضر اجتماع','حوّل ملاحظات الاجتماع دي لمحضر رسمي: الحضور، النقاط اللي اتناقشت، القرارات، المهام (مين/إيه/إمتى) في جدول.\nالملاحظات: [الصق]']]},
+{id:'mail',ic:'📧',n:'الإيميلات والتواصل المهني',p:[
+['إيميل رسمي','اكتب إيميل [رسمي/ودّي] لـ [المستلم] بخصوص [الموضوع]. الهدف: [المطلوب منه]. قصير، فيه Subject واضح، وطلب محدد في الآخر.'],
+['تذكير بفاتورة','اكتب إيميل مؤدب لـ [العميل/المورد] نفكّره بفاتورة رقم [الرقم] متأخرة [المدة]، بأسلوب ودّي وقصير ومحدد.'],
+['اعتذار احترافي','اكتب إيميل اعتذار لـ [الشخص] عن [المشكلة]: اعتراف بالمشكلة، السبب باختصار من غير تبرير، الحل، وإيه اللي هيتعمل عشان ماتتكررش.'],
+['رفض بلباقة','اكتب رد أرفض فيه [الطلب] بلباقة، وأقترح بديل [البديل لو فيه]، مع الحفاظ على العلاقة.'],
+['تلخيص سلسلة إيميلات','لخّص الإيميلات دي: إيه الموضوع، إيه اللي اتفقنا عليه، إيه المعلّق، وإيه المطلوب مني أنا تحديدًا.\n[الصق]'],
+['رسالة لينكدإن','اكتب رسالة تعارف قصيرة على لينكدإن لـ [الشخص/الوظيفة] أطلب فيها [الطلب]. ٥ سطور بالكتير، شخصية ومش محفوظة.']]},
+{id:'career',ic:'🎯',n:'الوظايف والـ CV والانترفيو',p:[
+['تحسين الـ CV','ده الـ CV بتاعي: [الصق]. والوظيفة دي: [الصق الإعلان]. عدّل الـ CV عشان يناسب الوظيفة ويعدّي أنظمة ATS: كلمات مفتاحية، إنجازات بأرقام، وصياغة بأفعال قوية. متألّفش خبرات مش عندي.'],
+['Cover letter','اكتب Cover Letter لوظيفة [الوظيفة] في [الشركة]، بناءً على خبرتي: [الخبرة]. ٣ فقرات، شخصية ومش عامة.'],
+['محاكاة انترفيو','اعمل معايا انترفيو لوظيفة [الوظيفة]. اسألني سؤال واحد كل مرة واستنى إجابتي، وبعد كل إجابة قيّمها من ١٠ وقولّي أحسّنها إزاي. ابدأ بسؤال "عرّفني بنفسك".'],
+['أسئلة متوقعة','اديني أكتر ٢٠ سؤال متوقع في انترفيو [الوظيفة] (تقني + سلوكي)، ولكل سؤال إجابة نموذجية بطريقة STAR.'],
+['بروفايل لينكدإن','اكتب Headline و About لبروفايل لينكدإن بتاعي. أنا [المجال]، خبرتي [الخبرة]، وعاوز أوصل لـ [الهدف].'],
+['تفاوض على المرتب','اتعرض عليّ [العرض]. اعملّي سكريبت تفاوض مهذب أطلب فيه [المطلوب]، مع الردود على الاعتراضات المتوقعة.']]},
+{id:'free',ic:'💻',n:'الفريلانس',p:[
+['وصف خدمة على خمسات','اكتب وصف خدمة على خمسات/مستقل لـ [الخدمة]: عنوان جذاب، وصف فيه المشكلة والحل، اللي هيستلمه العميل بالظبط، مدة التسليم، والتطويرات الإضافية. عربي واضح وبدون مبالغة.'],
+['عرض على مشروع','ده وصف مشروع على منصة عمل حر: [الصق]. اكتب عرض (Proposal) قصير وشخصي: إني فهمت المطلوب، خطة التنفيذ في ٣ خطوات، المدة، وسؤال ذكي للعميل.'],
+['بورتفوليو','عندي الشغل ده: [المشاريع]. اكتب لكل مشروع Case study قصيرة: المشكلة، اللي عملته، النتيجة.'],
+['تحديد السعر','أنا [المجال] مستوايا [المستوى]. ساعدني أحدد سعر [الخدمة] على منصات العمل الحر بمنطق: الوقت، القيمة، المنافسين. واقترح سعر بداية وسعر بعد أول ٥ تقييمات.'],
+['التعامل مع عميل صعب','العميل طلب تعديلات كتير برّه الاتفاق: [الموقف]. اكتب رد محترم يوضح نطاق الشغل ويقترح تسعير للتعديلات الإضافية.']]},
+{id:'code',ic:'🧑‍💻',n:'البرمجة والكود',p:[
+['اشرح الكود','اشرح الكود ده سطر بسطر لمبتدئ، وقولّي لو فيه أخطاء أو حاجات ممكن تتحسن:\n```\n[الصق الكود]\n```'],
+['صلّح الخطأ','الكود ده بيطلع الخطأ ده: [رسالة الخطأ]. اللغة: [اللغة]. فسّر سبب الخطأ، وادّيني الكود المصحح، وقولّي أتجنبه إزاي بعد كده.\n```\n[الكود]\n```'],
+['اكتب Function','اكتب Function بلغة [اللغة] بتعمل [الوظيفة]. المدخلات: [..]. المخرجات: [..]. ضيف تعليقات، تعامل مع الحالات الغلط، و٣ أمثلة اختبار.'],
+['Code review','راجع الكود ده كـ Senior developer: الأمان، الأداء، القراءة، التسمية. اعرض الملاحظات في جدول (الأولوية | المشكلة | الحل) وبعدين النسخة المحسنة.\n[الكود]'],
+['Regex / SQL','اكتب [Regex/SQL query] بيعمل: [المطلوب]. اشرحه جزء جزء، واديني أمثلة بتطابق وأمثلة مش بتطابق.'],
+['حوّل من لغة للغة','حوّل الكود ده من [اللغة الأولى] لـ [اللغة التانية] بأفضل الممارسات في اللغة الجديدة، مش ترجمة حرفية.\n[الكود]'],
+['اكتب سكريبت أتمتة','اكتب سكريبت Python يعمل [المهمة: مثلاً يغيّر أسماء ملفات/يدمج ملفات إكسيل]. اشرح أشغّله إزاي خطوة بخطوة على [ويندوز/ماك] لواحد مبتدئ.']]},
+{id:'data',ic:'📊',n:'تحليل البيانات والإكسيل',p:[
+['معادلة إكسيل','عاوز معادلة Excel/Google Sheets تعمل [المطلوب]. البيانات في الأعمدة: [وصف الأعمدة]. اشرح المعادلة واديني مثال.'],
+['تحليل جدول','دي بيانات [المبيعات/العملاء]: [الصق أو ارفع الملف]. حللها: أهم ٥ ملاحظات، اتجاهات، قيم شاذة، واقترح ٣ رسوم بيانية مناسبة. لو هتحسب أرقام، احسبها بالكود واعرض طريقتك.'],
+['داشبورد','اقترح تصميم Dashboard لمتابعة [النشاط]: المؤشرات (KPIs)، نوع الرسم لكل مؤشر، ومصدر البيانات. واعمل خطوات تنفيذه في [Excel/Power BI/Looker Studio].'],
+['تنظيف بيانات','البيانات دي فيها مشاكل (تكرار، مسافات، تواريخ بصيغ مختلفة): [الصق عينة]. اديني خطوات التنظيف في [Excel/Python] بالترتيب.'],
+['Pivot Table','اشرحلي أعمل Pivot Table تجاوب على السؤال ده: [السؤال] من البيانات اللي أعمدتها: [الأعمدة]، خطوة بخطوة.'],
+['من أرقام لقصة','حوّل الأرقام دي لـ ٥ استنتاجات بلغة بسيطة لمدير مش بتاع أرقام، مع توصية لكل استنتاج: [الأرقام]']]},
+{id:'img',ic:'🎨',n:'التصميم وتوليد الصور',p:[
+['برومبت صورة احترافي','Create a [style: photorealistic/3D/flat illustration] image of [subject], [action], in [setting]. Lighting: [soft/golden hour/studio]. Camera: [close-up/wide], [lens]. Colors: [palette]. Mood: [mood]. Aspect ratio [16:9/9:16/1:1]. No text, no watermark.'],
+['بوستر إعلاني','صمّم فكرة بوستر لـ [المنتج/العرض]: العنوان الرئيسي، النص الفرعي، الـ CTA، توزيع العناصر، الألوان، ونوع الصورة. وبعدين اكتب برومبت إنجليزي لتوليد الخلفية من غير كلام.'],
+['صورة منتج','Product photography of [product] on [surface], [background], soft studio lighting, high detail, commercial look, shallow depth of field, clean composition, 4k.'],
+['هوية بصرية','اقترح هوية بصرية لـ [النشاط]: ٣ اتجاهات مختلفة، كل اتجاه فيه: باليتة ألوان (HEX)، خطين (عربي وإنجليزي)، شكل اللوجو كفكرة، والإحساس العام.'],
+['تحسين برومبت صورة','حسّن برومبت الصورة ده عشان يطلع نتيجة أدق: [البرومبت]. ضيف: الأسلوب، الإضاءة، الكادر، الألوان، والحاجات اللي مش عاوزها (Negative prompt).'],
+['ثمبنيل يوتيوب','اقترح ٣ أفكار Thumbnail لفيديو عن [الموضوع]: النص (٣ كلمات بالكتير)، تعبير الوش، العناصر، والألوان. واكتب برومبت صورة لكل فكرة.']]},
+{id:'video',ic:'🎬',n:'الفيديو والصوت',p:[
+['برومبت فيديو AI','[Shot type: drone/close-up/tracking] of [subject] [action] in [location], [time of day], cinematic lighting, [camera movement], realistic, 24fps, [duration] seconds, mood: [mood].'],
+['Storyboard','قسّم فكرة الفيديو دي لـ Storyboard من [عدد] مشاهد: [الفكرة]. لكل مشهد: المدة، اللي يظهر، حركة الكاميرا، النص على الشاشة، والصوت.'],
+['تعليق صوتي','اكتب نص تعليق صوتي مدته [المدة] ثانية لإعلان [المنتج] بالعامية المصرية، بنبرة [حماسية/هادية]. علّم الوقفات بـ (…) والكلمات المهمة بخط.'],
+['أغنية/جنجل','اكتب كلمات Jingle قصير وأصلي لـ [النشاط] بالعامية، ٨ سطور، سهل الحفظ، وفيه اسم النشاط، واقترح ستايل الموسيقى لأداة توليد الموسيقى.'],
+['ترجمة وتفريغ','فرّغ/لخّص الفيديو ده من الـ Transcript: [الصق]. طلّع: ملخص، أهم ٥ نقاط بالتوقيت، و٣ مقاطع تنفع ريلز.'],
+['أفكار بودكاست','اقترح ١٠ حلقات بودكاست عن [المجال]، لكل حلقة: العنوان، الضيف المقترح (نوعه)، و٥ أسئلة.']]},
+{id:'teach',ic:'👨‍🏫',n:'التدريس والتدريب',p:[
+['تحضير درس','حضّرلي درس [المدة] دقيقة عن [الموضوع] لـ [الفئة]: الأهداف، تمهيد بسؤال، الشرح على مراحل، نشاط جماعي، تقييم سريع، وواجب.'],
+['أسئلة نقاش','اكتب ٨ أسئلة نقاش لموضوع [الموضوع] تحفّز التفكير مش الحفظ، ولكل سؤال الإجابة المتوقعة في سطرين.'],
+['بنك أسئلة','اعمل بنك أسئلة عن [الموضوع]: ١٠ اختيار من متعدد، ٥ صح وغلط، ٣ مقالي. مع نموذج الإجابة وتوزيع الدرجات.'],
+['روبريك تقييم','اعمل Rubric لتقييم [المشروع/المهمة] على ٤ مستويات و٥ معايير، في جدول.'],
+['تشبيهات للشرح','اقترح ٥ تشبيهات من الحياة في مصر تشرح [المفهوم الصعب] لناس مش متخصصين.'],
+['نشاط تفاعلي','اقترح ٥ أنشطة تفاعلية لمدة ١٠ دقايق لشرح [الموضوع] في قاعة فيها [عدد] متدرب ومعاهم موبايلات.']]},
+{id:'prod',ic:'⏱️',n:'الإنتاجية وتنظيم الوقت',p:[
+['خطة الأسبوع','رتّب المهام دي [القائمة] حسب الأثر والاستعجال والمجهود، واقترح جدول مرن لأسبوع. المواعيد الثابتة: [..]. قولّي إيه اللي أأجّله أو أشيله.'],
+['مصفوفة أيزنهاور','صنّف المهام دي في مصفوفة أيزنهاور (مهم/عاجل) واعرضها في جدول ٢×٢، ومع كل مهمة اقتراح: أعملها/أجدولها/أفوّضها/أشيلها.\n[المهام]'],
+['تقسيم مهمة كبيرة','قسّم [المهمة الكبيرة] لخطوات صغيرة كل خطوة متخدش أكتر من ٣٠ دقيقة، بالترتيب، مع أول خطوة أعملها النهارده.'],
+['روتين يومي','ساعدني أعمل روتين يومي واقعي. بصحى [الوقت]، شغلي [المواعيد]، وعاوز أضيف [عادة/مذاكرة/رياضة]. اقترح جدول ونصايح للالتزام.'],
+['قرار صعب','بفكر بين [الاختيار أ] و[الاختيار ب]. اسألني ٥ أسئلة توضح أولوياتي الأول، وبعدين اعمل مقارنة مزايا/عيوب ومصفوفة قرار بأوزان.']]},
+{id:'research',ic:'🔎',n:'البحث والتحقق',p:[
+['لخّص من مصدري بس','لخّص النص ده لـ [الجمهور] في ٥ نقاط، من النص بس. أي معلومة مش موجودة قول عنها «النص مايذكرش ده».\nالنص: [الصق]'],
+['اكتشف الهلوسة','راجع الفقرة دي وطلّع كل ادعاء محتاج يتأكد منه (أرقام، تواريخ، أسماء، قوانين، روابط) في جدول: الادعاء | ليه مشكوك فيه | أتأكد منه إزاي.\n[الفقرة]'],
+['خطة بحث','عاوز أبحث عن [الموضوع]. اديني: الأسئلة الأساسية، الكلمات المفتاحية للبحث (عربي وإنجليزي)، نوع المصادر الموثوقة، وإزاي أقيّم المصدر.'],
+['مقارنة','قارن بين [أ] و[ب] و[ج] من حيث [المعايير] في جدول، وبعدين قولّي مين يناسب [حالتي]. وضّح أي معلومة ممكن تكون اتغيرت مؤخرًا.'],
+['الناقد الصريح','راجع ردّك اللي فات كمحرر ناقد: حدّد الادعاءات من غير دليل والكلام العام، وبعدين اكتب نسخة أدق. ماتقولش إن حاجة اتأكدت إلا لو اتأكدت فعلًا.'],
+['اشرح بحث علمي','اشرح البحث ده بلغة بسيطة: السؤال، الطريقة، النتيجة، الحدود، وإيه اللي يهمني منه عمليًا.\n[الصق الملخص]']]},
+{id:'lang',ic:'🌍',n:'الترجمة واللغات',p:[
+['ترجمة احترافية','ترجم النص ده من [اللغة] لـ [اللغة] بأسلوب [رسمي/تسويقي/بسيط] مناسب لجمهور [الجمهور]. ترجمة بالمعنى مش حرفية، وعلّم على أي مصطلح محتاج قرار مني.\n[النص]'],
+['مدرس لغة','اتكلم معايا بالإنجليزي عن [الموضوع] كأنك مدرس. مستوايا [المستوى]. بعد كل رد مني صحّح أخطائي باختصار وكمّل المحادثة.'],
+['كلمات وجمل','اديني ٢٠ كلمة/جملة إنجليزي مهمة في مجال [المجال]، مع النطق التقريبي بالعربي ومثال في جملة.'],
+['تعريب محتوى','حوّل المحتوى الإنجليزي ده لمحتوى عربي مصري طبيعي للسوشيال (Localization) مش ترجمة: [النص]']]},
+{id:'money',ic:'💰',n:'المحاسبة والفلوس',p:[
+['ميزانية شخصية','دخلي الشهري حوالي [الدخل] ومصاريفي الثابتة [المصاريف]. اعملي ميزانية بقاعدة 50/30/20 في جدول، واقترح ٥ طرق أوفر بيها. (للتخطيط مش استشارة مالية).'],
+['اشرح مفهوم محاسبي','اشرحلي [المفهوم: مثلاً الإهلاك/القيود المزدوجة/IFRS 15] بمثال رقمي بسيط وقيود اليومية بتاعته.'],
+['قيود يومية','اعمل قيود اليومية للعمليات دي مع الشرح: [العمليات]. وراجع إن المدين = الدائن.'],
+['تحليل قوائم مالية','دي أرقام من القوائم المالية: [الأرقام]. احسب أهم النسب (سيولة، ربحية، مديونية) بالكود أو خطوة بخطوة، وفسّر كل نسبة.'],
+['دراسة جدوى مبدئية','اعمل دراسة جدوى مبدئية لـ [المشروع]: التكاليف التأسيسية، التشغيلية، الإيرادات المتوقعة بـ ٣ سيناريوهات، ونقطة التعادل. وضّح الافتراضات.']]},
+{id:'hr',ic:'👥',n:'الموارد البشرية والإدارة',p:[
+['وصف وظيفي','اكتب Job Description لوظيفة [الوظيفة] في [الشركة/المجال]: الملخص، المهام، المتطلبات الأساسية، الإضافية، والمميزات.'],
+['أسئلة مقابلة','اكتب ١٥ سؤال مقابلة لوظيفة [الوظيفة] تقيس [المهارات]، مع اللي يميز الإجابة القوية من الضعيفة.'],
+['خطة Onboarding','اعمل خطة استقبال موظف جديد [الوظيفة] لأول ٣٠ يوم: أسبوع بأسبوع.'],
+['تقييم أداء','ساعدني أكتب تقييم أداء متوازن لموظف: نقاط قوته [..]، اللي محتاج يتحسن [..]. بأسلوب محترم ومحدد مع أهداف للفترة الجاية.'],
+['سياسة داخلية','اكتب مسودة سياسة [الحضور/الإجازات/استخدام الـ AI] لشركة صغيرة، بنود واضحة ومختصرة. (تتراجع من مختص قانوني قبل الاعتماد).']]},
+{id:'auto',ic:'⚙️',n:'الأتمتة و n8n',p:[
+['فكرة أتمتة','أنا بعمل المهام دي يدويًا كل يوم: [المهام]. اقترح أتمتة لكل مهمة بـ [n8n/Zapier/Make]: الـ Trigger، الخطوات، والأدوات المطلوبة.'],
+['Workflow n8n','صمّملي Workflow في n8n يعمل: [المطلوب]. اكتب الـ Nodes بالترتيب، إعدادات كل Node، والتعامل مع الأخطاء.'],
+['برومبت لـ AI Agent','اكتب System prompt لـ AI Agent بيرد على عملاء [النشاط] على [المنصة]: الشخصية، المعلومات اللي يعرفها [المعلومات]، الممنوعات، وإمتى يحوّل لبني آدم.'],
+['شات بوت أسئلة شائعة','حوّل المعلومات دي لـ ٢٠ سؤال وجواب (FAQ) أستخدمهم في شات بوت: [المعلومات]'],
+['تصنيف رسايل','اكتب برومبت يصنّف رسايل العملاء لـ [استفسار/شكوى/طلب شراء/أخرى] ويرجّع النتيجة JSON بالشكل ده: {"type":"","urgency":"","summary":""}']]},
+{id:'jobs',ic:'🧰',n:'برومبتات لكل مهنة',p:[
+['صاحب مطعم/كافيه','اقترح منيو جديد لـ [المطعم] فيه ٥ أصناف موسمية، أوصاف جذابة لكل صنف، وأفكار عروض للأيام الهادية.'],
+['محل صيانة كمبيوتر','اكتب Checklist لفحص لابتوب [المشكلة] خطوة بخطوة، ورسالة للعميل تشرح العطل والتكلفة بلغة بسيطة.'],
+['مدرس','حوّل الدرس ده لـ ٣ مستويات (ضعيف/متوسط/متفوق) بأنشطة مختلفة لكل مستوى: [الدرس]'],
+['مهندس','اكتب تقرير فني مختصر عن [المشكلة/المعاينة]: الوصف، الأسباب المحتملة، الحلول، التكلفة التقديرية، والتوصية.'],
+['محامي','لخّص العقد ده في نقاط، وطلّع البنود اللي محتاجة انتباه أو غامضة. (للمراجعة الأولية فقط — القرار للمحامي).\n[العقد]'],
+['صيدلي/طبيب','اكتب نشرة توعية بسيطة للمرضى عن [الموضوع الصحي] بلغة سهلة، مع "متى تروح للدكتور". (تتراجع من مختص قبل النشر).'],
+['عقارات','اكتب إعلان لـ [الوحدة: المساحة/المكان/المميزات] بـ ٣ أساليب، وقائمة أسئلة أسألها للعميل عشان أفهم احتياجه.'],
+['صاحب متجر أونلاين','اكتب وصف منتج لـ [المنتج] يبيع: المشكلة اللي بيحلها، المميزات كفوايد، المواصفات في جدول، وأسئلة شائعة.']]},
+{id:'think',ic:'🧠',n:'حل المشاكل والتفكير',p:[
+['تحليل السبب الجذري','عندي مشكلة: [المشكلة]. استخدم طريقة الـ 5 Whys وعظمة السمكة (Fishbone) عشان نوصل للسبب الجذري، واسألني لو محتاج معلومة.'],
+['عصف ذهني','اديني ٣٠ فكرة لـ [التحدي]: ١٠ عادية، ١٠ جريئة، ١٠ مجنونة. بعدين اختار أحسن ٣ قابلة للتنفيذ بميزانية [الميزانية].'],
+['محامي الشيطان','دي خطتي: [الخطة]. العب دور محامي الشيطان وطلّع أقوى ١٠ اعتراضات عليها، وبعدين اقترح إزاي أسد كل ثغرة.'],
+['قبعات التفكير الست','حلل [القرار/الفكرة] بقبعات التفكير الست لإدوارد دي بونو، فقرة لكل قبعة.'],
+['من وجهة نظر العميل','اتقمص دور [نوع العميل] واقرأ [العرض/الصفحة]: إيه اللي مش واضح؟ إيه اللي يخليك متشتريش؟ إيه اللي يقنعك؟\n[الصق]']]},
+{id:'meta',ic:'✨',n:'برومبتات بتعمل برومبتات',p:[
+['حسّن برومبتي','قيّم البرومبت ده من ١٠ على: وضوح المهمة، السياق، الجمهور، الشكل، التحقق. اشرح كل درجة، وبعدين اكتب نسخة محسّنة.\nالبرومبت: [الصقه هنا]'],
+['اسألني الأول','قبل ما تنفّذ [المهمة]، اسألني ٥ أسئلة بس لو إجاباتها هتغيّر النتيجة فعلًا، واستنى ردي. لو مفيش نقص، ابدأ واذكر افتراضاتك.'],
+['اكتبلي البرومبت','أنا عاوز أعمل [الهدف]. اكتبلي أحسن برومبت ممكن أستخدمه لـ [الأداة]، بإطار CLEAR (سياق، قيود، هدف، جمهور، شكل)، وسيب أماكن [بين أقواس] للحاجات اللي أنا هملاها.'],
+['خطة قبل التنفيذ','قبل ما تكتب أي حاجة في [المهمة]، اعرض خطتك في نقاط واستنى موافقتي. بعد ما أوافق، نفّذ جزء جزء.'],
+['حوّل الشات لبرومبت','لخّص المحادثة دي كلها في برومبت واحد أقدر أبدأ بيه شات جديد ويوصل لنفس النتيجة على طول.'],
+['خلّيه خبير','اتصرف كـ [الخبير] بخبرة ١٥ سنة. قبل ما ترد، فكّر في الأخطاء الشائعة اللي المبتدئين بيقعوا فيها في [الموضوع] ونبّهني ليها.']]}
+];
+
+/* ---------- WEBSITE / SAAS BUILDER ---------- */
+const SITE_TYPES=[
+['landing','🚀','صفحة هبوط (Landing page)','صفحة تبيع منتج أو كورس: Hero بعنوان قوي، المميزات، آراء العملاء (Placeholder واضح إنه مثال)، الأسعار، أسئلة شائعة، وزرار تواصل واتساب.'],
+['portfolio','🧑‍🎨','بورتفوليو شخصي','بورتفوليو: نبذة، مهارات، معرض أعمال بفلتر حسب النوع، خدمات، ونموذج تواصل يفتح واتساب/إيميل.'],
+['menu','🍔','منيو مطعم/كافيه','منيو رقمي بأقسام وفلتر وبحث، صور Placeholder، سلة طلبات، وزرار يبعت الطلب على واتساب بتفاصيله والإجمالي.'],
+['store','🛍️','متجر/كتالوج منتجات','كتالوج منتجات بفلتر وبحث وترتيب بالسعر، صفحة تفاصيل في Modal، سلة محفوظة في localStorage، وإتمام الطلب على واتساب.'],
+['booking','📅','حجز مواعيد (عيادة/صالون)','نظام حجز: اختيار الخدمة، التاريخ والوقت المتاح، بيانات العميل، تأكيد، ولوحة للأدمن تعرض الحجوزات (محفوظة في localStorage) مع تصدير CSV.'],
+['dashboard','📊','داشبورد SaaS','داشبورد: Sidebar، كروت KPIs، رسوم بيانية بـ Canvas/SVG من غير مكتبات، جدول بيانات فيه بحث وترتيب وPagination، وبيانات تجريبية.'],
+['crm','📇','CRM صغير للعملاء','إدارة عملاء: إضافة/تعديل/حذف، حالات (جديد/متابعة/تم البيع) بشكل Kanban بالسحب والإفلات، ملاحظات، بحث، واستيراد/تصدير JSON.'],
+['invoice','🧾','مولّد فواتير/عروض أسعار','مولّد فواتير: بيانات الشركة والعميل، بنود بكمية وسعر، خصم وضريبة، حساب تلقائي، رقم فاتورة تلقائي، وطباعة/حفظ PDF من المتصفح.'],
+['quiz','❓','تطبيق امتحانات/كويز','كويز: أسئلة من مصفوفة JSON سهل تعديلها، تايمر، شريط تقدم، نتيجة نهائية مع مراجعة الإجابات، وحفظ أعلى نتيجة.'],
+['tasks','✅','تطبيق مهام / Kanban','مدير مهام: أعمدة (للعمل/جاري/خلص)، سحب وإفلات، أولويات بالألوان، تواريخ تسليم، فلاتر، وحفظ في localStorage.'],
+['course','🎓','صفحة كورس/أكاديمية','صفحة كورس: المحتوى بالموديولات (Accordion)، المدرب، المواعيد، السعر، نموذج تسجيل يبعت على واتساب، وعداد تنازلي لآخر موعد.'],
+['linkbio','🔗','Link in bio','صفحة لينكات واحدة: صورة، اسم، وصف، أزرار للمنصات، وأيقونات SVG، بتصميم موبايل أولًا.'],
+['calc','🧮','حاسبة/أداة ذكية','حاسبة [النوع: قرض/BMI/تسعير/زكاة/أرباح] بمدخلات واضحة، تحقق من القيم، نتيجة فورية، رسم بياني بسيط، وشرح للنتيجة.'],
+['school','🏫','نتائج طلاب / نظام مدرسة','نظام نتائج: إدخال درجات، حساب المجموع والتقدير تلقائيًا، بحث برقم الجلوس، ترتيب الأوائل، وطباعة شهادة.'],
+['pos','💵','نقطة بيع (POS) بسيطة','كاشير: منتجات بأزرار، سلة، خصم، حساب الباقي، طباعة إيصال، وتقرير مبيعات يومي محفوظ.'],
+['inventory','📦','إدارة مخزون','مخزون: أصناف بكميات، إضافة/صرف، تنبيه لما الكمية تقل عن حد معين، سجل حركات، وتصدير Excel (CSV).']];
+const SITE_FEATS=[
+['dark','وضع غامق/فاتح مع حفظ الاختيار'],['rtl','عربي RTL مع زرار تبديل للإنجليزي'],['resp','Responsive كامل للموبايل والتابلت'],['store','حفظ البيانات في localStorage'],['search','بحث وفلاتر'],['anim','أنيميشن ناعم عند السكرول'],['wa','زرار واتساب عائم'],['charts','رسوم بيانية بدون مكتبات'],['print','طباعة / تصدير PDF'],['export','تصدير واستيراد البيانات (CSV/JSON)'],['a11y','Accessibility: تباين، تركيز بالكيبورد، aria'],['seo','SEO: meta tags و Open Graph'],['pwa','PWA: يشتغل كتطبيق على الموبايل']];
+const BUILD_PROMPTS=[
+['ابدأ أي موقع صح','أنت Senior Front-end Developer ومصمم UI. ابنِ [نوع الموقع] لـ [النشاط/الاسم] في ملف HTML واحد (HTML + CSS + JavaScript جوه نفس الملف، من غير مكتبات خارجية إلا Google Fonts).\nالجمهور: [الجمهور]. اللغة: [عربي RTL/إنجليزي].\nالأقسام: [الأقسام].\nالألوان: [الألوان] — الإحساس: [حديث/فخم/مرح].\nالمتطلبات: Responsive، كود منظم بتعليقات، متغيرات CSS للألوان، وبيانات تجريبية واضحة إنها مثال.\nقبل ما تكتب الكود: اعرض الهيكل في نقاط واستنى موافقتي.'],
+['خطة SaaS كاملة','عندي فكرة SaaS: [الفكرة]. قبل أي كود، اكتبلي: المستخدمين وأدوارهم، الـ MVP (أقل مميزات تخليه مفيد)، الشاشات المطلوبة، هيكل البيانات (Entities والعلاقات)، ونموذج التسعير. وبعدين اقترح ترتيب البناء على ٤ مراحل.'],
+['ابنِ شاشة شاشة','نكمّل على نفس الملف. ضيف شاشة [اسم الشاشة] فيها [المكونات]. حافظ على نفس التصميم والمتغيرات. ابعتلي الأجزاء اللي اتغيرت بس مع توضيح مكانها بالظبط.'],
+['صلّح المشكلة','الموقع فيه مشكلة: [وصف المشكلة بالظبط: إيه اللي بيحصل وإيه المفروض يحصل]. رسالة الـ Console: [الخطأ]. اشرح السبب وصلّحها من غير ما تكسر أي حاجة تانية، وابعت الكود المعدّل بس.'],
+['خليه Responsive','راجع الكود ده وخليه يشتغل مثالي على الموبايل (360px) والتابلت والديسكتوب: القوائم، الجداول، الصور، والخطوط. استخدم Mobile-first و clamp() للخطوط.\n[الكود]'],
+['حوّله لعربي RTL','حوّل الموقع ده لعربي RTL صح: dir="rtl"، خط عربي مناسب (Cairo/Tajawal)، عكس الأيقونات الاتجاهية، الأرقام، ومحاذاة النصوص. ومن غير ما تبوّظ التصميم.\n[الكود]'],
+['حسّن التصميم','التصميم ده شكله عادي: [الكود أو وصف]. حسّنه كمصمم محترف: مسافات (Spacing system)، هرمية الخطوط، تباين الألوان، ظلال خفيفة، Hover states، و Micro-interactions. من غير ما تغيّر المحتوى.'],
+['ضيف لوحة أدمن','ضيف للموقع لوحة أدمن محمية بباسورد بسيط (للتجربة بس — وضّح إنه مش أمان حقيقي) أقدر منها أضيف وأعدل وأحذف [العناصر]، والبيانات تتحفظ في localStorage وتظهر في الموقع.'],
+['ربطه بقاعدة بيانات حقيقية','الموقع شغال بـ localStorage. اشرحلي خطوة بخطوة أنقله لـ [Supabase/Firebase] لمبتدئ: إنشاء المشروع، الجداول، المفاتيح (وفين أحطها بأمان)، وتعديل الكود.'],
+['انشر الموقع','اشرحلي أنشر ملف index.html ده مجانًا على [GitHub Pages/Netlify/Vercel] خطوة بخطوة لواحد أول مرة، وإزاي أربطه بدومين خاص.'],
+['اختبار ومراجعة نهائية','راجع الكود ده قبل الإطلاق: الأخطاء، الأمان (XSS في المدخلات)، الأداء، الـ Accessibility، والـ SEO. اعمل Checklist بالمشاكل مرتبة بالأولوية، وبعدين صلّحها.\n[الكود]'],
+['Landing بـ Tailwind','ابنِ Landing page لـ [المنتج] بـ HTML و Tailwind CSS (CDN) في ملف واحد: Hero، Social proof، Features grid، Pricing بـ ٣ باقات، FAQ accordion، Footer. عربي RTL وزرار Dark mode.']];
+
+/* ---------- AI TOOLS ---------- */
+const TOOL_CATS=[['chat','💬','مساعدين شات'],['research','🔎','بحث ومذاكرة'],['image','🖼️','صور وتصميم'],['video','🎥','فيديو'],['audio','🎙️','صوت وموسيقى'],['code','👨‍💻','برمجة وبناء مواقع'],['slides','📑','عروض ومستندات'],['work','🗂️','إنتاجية واجتماعات'],['auto','⚙️','أتمتة وإيجنتس'],['data','📈','بيانات وتحليل']];
+const TOOLS=[
+['ChatGPT','chat','https://chatgpt.com','مساعد شامل من OpenAI: كتابة، تحليل ملفات، صور، بحث على الويب، وصوت.',['كتابة','تحليل ملفات','صور','بحث']],
+['Claude','chat','https://claude.ai','مساعد من Anthropic قوي في الكتابة الطويلة والتحليل والكود وقراءة الملفات الكبيرة، وبيعمل مستندات ومواقع.',['كتابة','كود','ملفات طويلة','مواقع']],
+['Gemini','chat','https://gemini.google.com','مساعد جوجل، مربوط بخدمات Google (Gmail و Drive و YouTube)، وبيدعم الصور والفيديو.',['بحث','Google','صور']],
+['Microsoft Copilot','chat','https://copilot.microsoft.com','مساعد مايكروسوفت، ونسخته في Office بتشتغل جوه Word و Excel و PowerPoint.',['Office','كتابة','بحث']],
+['DeepSeek','chat','https://chat.deepseek.com','موديل صيني قوي في التفكير المنطقي والرياضيات والكود.',['منطق','كود','رياضيات']],
+['Grok','chat','https://grok.com','مساعد من xAI مربوط بمنصة X ومتابع للأخبار اللحظية.',['أخبار','X']],
+['Meta AI','chat','https://www.meta.ai','مساعد موجود جوه واتساب وماسنجر وإنستجرام.',['واتساب','سوشيال']],
+['Le Chat (Mistral)','chat','https://chat.mistral.ai','مساعد أوروبي سريع من Mistral.',['سريع','كتابة']],
+['Qwen Chat','chat','https://chat.qwen.ai','موديلات علي بابا، كويسة في العربي والكود والصور.',['كود','متعدد اللغات']],
+['Perplexity','research','https://www.perplexity.ai','محرك بحث بالـ AI بيرد بمصادر ولينكات تقدر تراجعها.',['بحث','مصادر','أخبار']],
+['NotebookLM','research','https://notebooklm.google.com','ارفع ملفاتك ويرد منها هي بس، ويعمل ملخصات وبودكاست صوتي وخرائط ذهنية من مصادرك.',['مذاكرة','ملخصات','بودكاست']],
+['Consensus','research','https://consensus.app','بحث في الأبحاث العلمية المحكّمة مع ملخص لاتجاه النتائج.',['أبحاث علمية']],
+['Elicit','research','https://elicit.com','مساعد مراجعة أدبيات: يطلّع أبحاث ويستخرج منها البيانات في جداول.',['أبحاث','رسالة ماجستير']],
+['SciSpace','research','https://scispace.com','اقرأ واشرح الأبحاث العلمية واسأل عليها.',['أبحاث','شرح']],
+['Khanmigo','research','https://www.khanmigo.ai','مدرس خصوصي بالـ AI من Khan Academy بيوجّهك بدل ما يديك الإجابة.',['مذاكرة','تعليم']],
+['Midjourney','image','https://www.midjourney.com','من أقوى أدوات الصور الفنية والسينمائية.',['صور فنية','إعلانات']],
+['Ideogram','image','https://ideogram.ai','ممتاز في الصور اللي فيها كتابة (بوسترات، لوجوهات).',['بوسترات','نص في الصورة']],
+['Adobe Firefly','image','https://firefly.adobe.com','توليد وتعديل صور من Adobe ومدمج في فوتوشوب.',['تعديل صور','فوتوشوب']],
+['Leonardo AI','image','https://leonardo.ai','صور وتصميمات للألعاب والمنتجات مع أدوات تحكم كتير.',['منتجات','ستايلات']],
+['Canva AI','image','https://www.canva.com','تصميم سوشيال وبوسترات وعروض بأدوات AI جوه Canva.',['سوشيال','قوالب','مبتدئين']],
+['Krea','image','https://www.krea.ai','توليد صور وفيديو لحظي وتكبير جودة الصور (Upscale).',['Upscale','لحظي']],
+['Recraft','image','https://www.recraft.ai','أيقونات ورسومات Vector وهوية بصرية متناسقة.',['Vector','أيقونات','لوجو']],
+['Remove.bg','image','https://www.remove.bg','شيل خلفية أي صورة في ثانية.',['شيل الخلفية']],
+['Runway','video','https://runwayml.com','توليد وتعديل فيديو بالـ AI وأدوات مونتاج احترافية.',['توليد فيديو','مونتاج']],
+['Kling AI','video','https://klingai.com','توليد فيديو واقعي من نص أو صورة.',['نص لفيديو','صورة لفيديو']],
+['Google Flow / Veo','video','https://labs.google/flow','أداة جوجل لصناعة مشاهد سينمائية بموديل Veo.',['سينمائي','مشاهد']],
+['Sora','video','https://sora.chatgpt.com','موديل OpenAI لتوليد الفيديو.',['نص لفيديو']],
+['Luma Dream Machine','video','https://lumalabs.ai/dream-machine','فيديو من نص وصورة بحركة كاميرا سلسة.',['حركة كاميرا']],
+['Hailuo (MiniMax)','video','https://hailuoai.video','توليد فيديو بجودة عالية من نص وصورة.',['نص لفيديو']],
+['HeyGen','video','https://www.heygen.com','أفاتار بيتكلم وترجمة فيديو بنفس صوتك وحركة الشفايف.',['أفاتار','ترجمة فيديو']],
+['Synthesia','video','https://www.synthesia.io','فيديوهات تدريبية بمقدّم افتراضي.',['تدريب','أفاتار']],
+['CapCut','video','https://www.capcut.com','مونتاج ريلز مع ترجمة تلقائية وأدوات AI.',['ريلز','ترجمة تلقائية']],
+['Descript','video','https://www.descript.com','عدّل الفيديو والبودكاست كأنك بتعدّل نص.',['بودكاست','مونتاج']],
+['ElevenLabs','audio','https://elevenlabs.io','أصوات واقعية جدًا، تعليق صوتي، ودبلجة لغات كتير منها العربي.',['تعليق صوتي','دبلجة']],
+['Suno','audio','https://suno.com','اعمل أغنية كاملة بالكلام والموسيقى من وصف.',['أغاني','جنجل']],
+['Udio','audio','https://www.udio.com','توليد موسيقى وأغاني بجودة عالية.',['موسيقى']],
+['Adobe Podcast','audio','https://podcast.adobe.com','نضّف صوت التسجيل وشيل الدوشة وكأنه في استوديو.',['تنضيف صوت']],
+['Murf AI','audio','https://murf.ai','تعليق صوتي احترافي للعروض والفيديوهات.',['تعليق صوتي']],
+['GitHub Copilot','code','https://github.com/features/copilot','مساعد كود جوه المحرر بيكمّل ويشرح ويصلّح.',['كود','VS Code']],
+['Cursor','code','https://cursor.com','محرر كود بالـ AI بيفهم المشروع كله ويعدّل في ملفات كتير.',['محرر','مشاريع']],
+['Claude Code','code','https://claude.com/claude-code','وكيل برمجة بيشتغل على مشروعك ينفّذ ويعدّل ويختبر.',['وكيل برمجة','مشاريع']],
+['Windsurf','code','https://windsurf.com','محرر كود بوكيل AI.',['محرر']],
+['Replit','code','https://replit.com','ابنِ وانشر تطبيقات من المتصفح بوصف بالكلام.',['تطبيقات','نشر']],
+['Bolt.new','code','https://bolt.new','اكتب فكرتك يبنيلك تطبيق ويب كامل في المتصفح.',['مواقع','SaaS']],
+['Lovable','code','https://lovable.dev','ابنِ تطبيقات ومواقع بالكلام مع قاعدة بيانات.',['SaaS','مواقع']],
+['v0','code','https://v0.app','من Vercel: يحوّل الوصف لواجهات React جاهزة.',['واجهات','React']],
+['Gamma','slides','https://gamma.app','اعمل عرض تقديمي أو مستند أو موقع بسيط من نص في دقايق.',['عروض','مستندات']],
+['Napkin AI','slides','https://www.napkin.ai','حوّل النص لرسومات توضيحية وإنفوجرافيك.',['إنفوجرافيك']],
+['Beautiful.ai','slides','https://www.beautiful.ai','عروض بتصميم بيظبط نفسه تلقائيًا.',['عروض']],
+['Notion AI','work','https://www.notion.com','ملاحظات ومستندات وقواعد بيانات مع مساعد AI.',['ملاحظات','تنظيم']],
+['Otter.ai','work','https://otter.ai','تفريغ وتلخيص الاجتماعات أوتوماتيك.',['اجتماعات','تفريغ']],
+['Fireflies','work','https://fireflies.ai','يحضر اجتماعاتك ويكتب المحضر والمهام.',['اجتماعات','محضر']],
+['Grammarly','work','https://www.grammarly.com','تدقيق وتحسين الكتابة بالإنجليزي.',['إنجليزي','تدقيق']],
+['QuillBot','work','https://quillbot.com','إعادة صياغة وتلخيص وتدقيق.',['إعادة صياغة']],
+['DeepL','work','https://www.deepl.com','ترجمة طبيعية جدًا لنصوص وملفات.',['ترجمة']],
+['n8n','auto','https://n8n.io','أتمتة مفتوحة المصدر مع AI Agents وتقدر تستضيفها بنفسك.',['أتمتة','Agents','شات بوت']],
+['Zapier','auto','https://zapier.com','اربط آلاف التطبيقات ببعض من غير كود.',['أتمتة','سهل']],
+['Make','auto','https://www.make.com','أتمتة مرئية بسيناريوهات معقدة.',['أتمتة','مرئي']],
+['ManyChat','auto','https://manychat.com','شات بوت لإنستجرام وماسنجر وواتساب.',['شات بوت','سوشيال']],
+['Manus','auto','https://manus.im','وكيل AI بينفذ مهام طويلة لوحده (بحث، تقارير، مواقع).',['وكيل','مهام طويلة']],
+['Julius AI','data','https://julius.ai','ارفع ملف إكسيل واسأله يحلل ويرسم.',['إكسيل','رسوم بيانية']],
+['Power BI Copilot','data','https://www.microsoft.com/power-platform/products/power-bi','داشبوردات وتقارير مع مساعد AI.',['داشبورد','تقارير']],
+['Looker Studio','data','https://lookerstudio.google.com','داشبوردات مجانية من جوجل مربوطة بـ Sheets.',['داشبورد','Google Sheets']]];
+
+/* ---------- LEARN ---------- */
+const LESSONS=[
+{id:'m1',ic:'🤖',t:'الجلسة ١: يعني إيه AI أصلًا؟',s:'من غير كلام معقد',sec:[
+['الـ AI في جيبك دلوقتي','من غير ما تاخد بالك استخدمته النهارده: فتحت الموبايل بوشّك، يوتيوب اقترحلك فيديو، الخريطة قالتلك الطريق زحمة، الإيميل رمى الرسايل المزعجة، الكيبورد كمّلك الكلمة، وفيسبوك اختارلك البوستات.'],
+['التعريف في جملة','<b>الـ AI = برنامج اتعلّم من أمثلة كتير</b>، فبقى يعرف يتصرف لوحده في حاجات جديدة عمره ما شافها. زي الطفل اللي شاف قطط كتير (بيضا وسودا، كبيرة وصغيرة) فعقله لقط الشكل وبقى يعرف أي قطة حتى لو أول مرة يشوفها.'],
+['برنامج عادي ولا AI؟','الفرق: <b>مين اللي كتب الخطوات؟</b><br>• البرنامج العادي زي وصفة الأكل: بينفذ خطوات مكتوبة بالحرف (منبّه الموبايل، الإكسيل وهو بيجمع).<br>• الـ AI زي الشيف الشاطر: اتعلم من التجربة وبيتصرف في الجديد (فلتر السبام، ترجمة جوجل).<br>الآلة الحاسبة مش AI: سريعة ومابتغلطش بس بتنفذ قاعدة ثابتة ومابتتعلمش.'],
+['عيلة الـ AI: AI ⊃ ML ⊃ DL','زي العلب اللي جوه بعض:<br>• <b>AI</b> الاسم الكبير: أي جهاز بيتصرف بذكاء.<br>• <b>ML تعلّم الآلة</b>: بيتعلم من أمثلة بدل ما نكتبله كل حاجة (بيانات ← يتعلم ← يتوقع) — نتفليكس بيعرف ذوقك، البنك يكشف عملية مشبوهة.<br>• <b>DL التعلّم العميق</b>: الـ ML بس بعضلات؛ بيشوف ويسمع ويتكلم ويترجم. بقى قوي بسبب: بيانات أكتر + أجهزة أقوى + طرق أذكى.'],
+['تاريخ في سطر','الخمسينات: هل الآلة تفكر؟ ← التمانينات: برامج بخبرة البشر ← الألفينات: بدأ يتعلم من البيانات ← 2010: بقى يشوف ويسمع ← من 2022: ChatGPT وبقى في إيد الكل.'],
+['بيفيدنا في إيه؟','يلخّص، يكتب أول مسودة، يعيد الصياغة، يترجم، يطلّع أفكار، يرتّب ويصنّف. <b>هو يعمل المسودة.. وانت تعمل اللمسة الأخيرة.</b> والخطوة الأخيرة "انت تراجع وتعتمد" عمرها ما تتشال.'],
+['بيغلط في إيه؟','<b>الهلوسة</b>: يألّف إجابة مقنعة جدًا بس غلط — زي الطالب اللي مذاكرش وبيكتب بثقة. كمان: مش فاهم الموقف كله، ممكن يكون منحاز، معلوماته ممكن تكون قديمة، بياخد كلامك بالحرف، وواثق حتى وهو غلطان. <b>كلامه حلو ≠ كلامه صح.</b>'],
+['هياخد شغلنا؟','الـ AI مش هياخد شغلك.. <b>اللي بيعرف يستخدم الـ AI هو اللي ممكن ياخده.</b> مش بيعرف كل حاجة (بيخمّن)، مش هيلغي كل الوظائف (بيشيل الجزء الممل)، ومش بيفهم زي البني آدم (بيقلّد طريقة كلامنا).'],
+['إشارة المرور + ٥ قواعد ذهبية','🟢 اعمل عادي: ملخص اجتماع · 🟡 اعمل وراجع: إيميل لعميل، ترجمة إعلان · 🔴 متسيبوش لوحده: تشخيص مرض، موافقة على قرض.<br>القواعد: اطلب بوضوح · اديله تفاصيل · راجع المهم · احمي أسرارك · القرار قرارك. <b>الـ AI مساعد طيار.. مش الطيار.</b>']],
+q:[['الآلة الحاسبة في الموبايل…',['ذكاء اصطناعي','برنامج عادي بقواعد ثابتة','تعلّم عميق'],1],['فتح الموبايل بالوش مثال على…',['ML بس','DL','مش AI'],1],['"الهلوسة" معناها…',['الـ AI بيرفض يرد','بيألّف معلومة مقنعة وغلط','بطء في الرد'],1],['تحليل مرتبات على أداة مجانية يبقى…',['أخضر','أصفر','أحمر'],2]]},
+{id:'m2',ic:'✨',t:'الجلسة ٢: الذكاء الاصطناعي التوليدي',s:'الصبي الشاطر في الورشة.. والأسطى يراجع',sec:[
+['يعني إيه «توليدي»؟','الـ AI العادي = <b>الكاشير</b>: بيحسب ويفرز ويتوقع من حاجات موجودة.<br>الـ AI التوليدي = <b>الشيف</b>: بيعمل حاجة جديدة من الأول (إيميل، صورة). «توليدي» يعني بيولّد محتوى جديد لما تطلب منه.'],
+['بيطلّع إيه؟','نص (رد على عميل) · صور (بوستر) · صوت (تعليق صوتي) · فيديو (ريلز) · كود (سكربت). كل نوع محتاج طلب واضح ومراجعة قبل النشر — وساعات المهمة الواحدة فيها أكتر من نوع.'],
+['بيشتغل إزاي؟','١) اتعلّم من أمثلة كتير جدًا ← ٢) انت تديله طلبك وتفاصيلك ← ٣) يطلّع أقرب إجابة متوقعة. زي اللي اتربّى في مطبخ أمه: تقوله «اعمل محشي» يعمله من كتر ما شاف، مش لأنه حافظ وصفة.'],
+['السياق = التفاصيل','للتاكسي: «وديني مدينة نصر» هيلف بيك ويسألك ١٠ أسئلة.. «عباس العقاد قدام سيتي ستارز» هيوصّلك على طول. قوله دايمًا: <b>عايز إيه · مين هيقرا · المعلومات · الطول والأسلوب · مثال.</b>'],
+['التوكنز ونافذة السياق','<b>التوكن</b> = حتة صغيرة من الكلام (زي الطوب). الـ AI بيقرا ويكتب حتة حتة.<br><b>نافذة السياق</b> = كمية الكلام اللي يقدر يفتكرها مرة واحدة، زي سبورة الفصل: لما تتملي بيمسح القديم. عشان كده في الشات الطويل أوي ممكن ينسى أول تفاصيل.'],
+['هو مش بيقرا أفكارك','ناقص: «اكتب إيميل.»<br>واضح: «اكتب إيميل مؤدب لمورّد، نفكّره بفاتورة متأخرة ١٥ يوم، بأسلوب ودّي وقصير.» — لمين؟ ليه؟ بأي أسلوب؟ قد إيه؟ تغيير بسيط = نتيجة أحسن بكتير.'],
+['الهلوسة بتبان في إيه؟','أرقام وإحصائيات · أسماء ناس · روابط ومصادر · قوانين ومواد. <b>أي حاجة شكلها دقيقة جدًا اتأكد منها.</b> الخطر عالي في الفلوس والقانون والتواريخ، متوسط في السياسات والخطوات التقنية، وقليل في الأفكار والمسودات لنفسك.'],
+['التحيّز والخصوصية والحقوق','• <b>التحيّز</b>: بيكرر اللي اتعوّد يشوفه (المدير دايمًا راجل ببدلة). اسأل: فيه صورة نمطية؟<br>• <b>الخصوصية</b>: لا بيانات عملاء ولا باسوردات ولا أسرار شغل — ولو لازم شيل الأسامي والأرقام.<br>• <b>الحقوق</b>: متستخدمش لوجو أو صوت أو وش حد حقيقي من غير إذن.'],
+['الإنسان في الحلقة','إنت تحدد الهدف ← الـ AI يجهّز مسودة ← إنت تراجع وتقرر وتمضي. زي الـ GPS: بيقترح الطريق، بس لو قالك «ادخل في الترعة» مش هتدخل! الآلة الحاسبة مقعدتش المحاسب في البيت.. خلّته أسرع.']],
+q:[['الـ AI التوليدي أقرب لـ…',['الكاشير','الشيف','الآلة الحاسبة'],1],['"نافذة السياق" معناها…',['حجم الشاشة','كمية الكلام اللي يفتكرها مرة واحدة','عدد المستخدمين'],1],['أنهي حاجة لازم تتأكد منها أكتر؟',['فكرة بوست','رقم إحصائي من غير مصدر','عنوان مقترح'],1],['إيميل اعتذار لعميل زعلان…',['أخضر','أصفر','أحمر'],1]]},
+{id:'m4',ic:'🧩',t:'الجلسة ٤: هندسة البرومبت',s:'البرومبت مش جملة سحرية — هو توصيل واضح، واختبار، وتحسين',sec:[
+['ليه الردود بتطلع عامة؟','«اكتبلي عن التسويق» ← رد عام وسطحي، لأن مفيش جمهور ولا هدف ولا شكل. ٤ أسباب بتتكرر: <b>غموض · سياق ناقص · معيار نجاح مفقود · مفيش مراجعة</b> — وكلها في إيدك.'],
+['إطار CLEAR','<b>C</b>ontext سياق · <b>L</b>imitations قيود · <b>E</b>nd goal هدف · <b>A</b>udience جمهور · <b>R</b>esponse format شكل الرد. خمس حروف تفتكرها قبل أي برومبت.'],
+['تشريح برومبت قوي','<code>Act as a marketing strategist.</code> (الدور)<br>كافيه قهوة مصري لطلبة جامعة ١٨–٢٤ (السياق والجمهور)<br>٥ بوستات: hook + caption + CTA (الهدف)<br>عامية مصرية · بدون مبالغة (القيود)<br>اعرض النتيجة في جدول (الشكل)<br>كل سطر بيقفل غموض.'],
+['٤ تقنيات بتفرق','• <b>Role</b>: الدور يضيف زاوية.<br>• <b>Examples</b>: مثال يثبّت الأسلوب.<br>• <b>Plan-first</b>: خطة قبل التنفيذ.<br>• <b>Critique</b>: ناقد بعد التنفيذ.'],
+['المهمة الكبيرة على مراحل','وضّح الهدف ← اعمل خطة ← ابني جزء جزء ← راجع بمعايير ← تحقّق وأقفل. حسّن الرد اللي قدامك بدل ما تبدأ من الصفر.'],
+['أخطاء شائعة واستخدام آمن','✕ «حسّنه» من غير معايير · مهمة ضخمة في برومبت واحد · ثقة في «تصرّف كخبير» أو مصادر ماتراجعتش.<br>✓ راجع الأرقام والمعلومات المهمة · ماتلصقش باسوردات أو بيانات عملاء · الرد مسودة لحد ما يتراجع.'],
+['قيّم برومبتك من ١٠','وضوح المهمة (٠–٢) · السياق (٠–٢) · الجمهور وشكل الرد (٠–٢) · قيود ومعايير نجاح (٠–٢) · تحقّق وأمان (٠–٢). جرّب "مقيّم البرومبت" في الموقع ده.'],
+['المعادلة في سطر','هدف واضح + سياق مناسب + قيود + شكل الرد + تحقّق = مساعدة أنفع من الـ AI. <b>الأقوى مش الأطول — الأقوى اللي نتيجته تتراجع وتتستخدم.</b>']],
+q:[['حرف E في CLEAR معناه…',['Example','End goal','Edit'],1],['تقنية "Plan-first" يعني…',['يكتب على طول','يعرض خطة قبل التنفيذ','يختصر الرد'],1],['أقوى برومبت هو…',['الأطول','اللي فيه كلمات سحرية','اللي نتيجته تتراجع وتتستخدم'],2],['«حسّنه» من غير معايير…',['ممارسة كويسة','غلطة شائعة','مطلوبة دايمًا'],1]]},
+{id:'m3',ic:'🧭',t:'إزاي تختار الأداة الصح؟',s:'متتوهش بين الأدوات — المهمة هي اللي بتختار',sec:[
+['القاعدة الذهبية','مش محتاج تعرف ١٠٠ أداة. اتقن <b>مساعد شات واحد</b> كويس (ChatGPT أو Claude أو Gemini) وده هيغطي ٨٠٪ من شغلك. ضيف أداة متخصصة بس لما المهمة تحتاج.'],
+['اختار حسب المهمة','• كتابة وتلخيص وتحليل ← مساعد شات.<br>• بحث بمصادر ← Perplexity.<br>• مذاكرة من ملفاتك ← NotebookLM.<br>• صور ← Midjourney / Ideogram / Canva.<br>• فيديو ← Runway / Kling / CapCut.<br>• صوت ← ElevenLabs.<br>• مواقع وتطبيقات ← Claude / Bolt / Lovable.<br>• أتمتة ← n8n / Zapier.'],
+['٤ أسئلة قبل ما تجرّب أداة','١) بتحل مشكلة عندي فعلًا؟ ٢) بياناتي بتروح فين؟ ٣) فيه نسخة تجريبية؟ ٤) أقدر أصدّر شغلي منها؟'],
+['البرومبت أهم من الأداة','نفس البرومبت الكويس بيشتغل في أي أداة. عشان كده المكتبة والمُنشئ في الموقع ده معمولين يشتغلوا مع كل الأدوات.']],
+q:[['عاوز ترد من ملفاتك بس…',['NotebookLM','Suno','CapCut'],0],['عاوز بحث بمصادر ولينكات…',['Midjourney','Perplexity','Remove.bg'],1]]}];
+
+const GLOSS=[["Artificial Intelligence (AI)", "الذكاء الاصطناعي: أنظمة بتعمل مهام محتاجة ذكاء بشري زي الفهم والقرار", 0], ["Machine Learning (ML)", "الآلة بتتعلم من الداتا بدل ما حد يبرمجها قاعدة قاعدة", 0], ["Deep Learning", "تعلّم عميق: شبكات عصبية بطبقات كتير للمهام المعقدة", 0], ["Neural Network", "شبكة عصبية: مستوحاة من المخ، وحدات متصلة بتتعلم أنماط", 0], ["Algorithm", "خطوات محددة لحل مشكلة أو تنفيذ مهمة", 0], ["Model", "النموذج: الناتج بعد التدريب، هو اللي بيدّي التوقعات", 0], ["Dataset", "مجموعة البيانات اللي النموذج بيتدرب عليها", 1], ["Training", "تدريب: عملية تعليم النموذج من الداتا", 1], ["Inference", "الاستدلال: استخدام النموذج المدرَّب لإنتاج إجابة", 1], ["Fine-tuning", "ضبط دقيق: تكميل تدريب نموذج جاهز على داتا متخصصة", 1], ["Overfitting", "النموذج حافظ الداتا ومش بيعمّم على بيانات جديدة", 1], ["Bias", "تحيّز: نتايج مائلة بسبب داتا أو تصميم غير متوازن", 1], ["Supervised Learning", "تعلّم بإشراف: داتا عليها إجابات صحيحة (Labels)", 2], ["Unsupervised Learning", "تعلّم بدون إشراف: النموذج يكتشف أنماط لوحده", 2], ["Reinforcement Learning", "تعلّم بالتعزيز: مكافأة وعقاب لحد ما يتعلم السلوك الصح", 2], ["Transfer Learning", "نقل المعرفة من مهمة لمهمة تانية", 2], ["Classification", "تصنيف: تحديد الفئة زي سبام أو مش سبام", 2], ["Regression", "انحدار: توقع رقم زي السعر", 2], ["Generative AI", "ذكاء بيولّد محتوى جديد: نص وصور وصوت وفيديو", 3], ["LLM", "نموذج لغوي كبير زي Claude وGPT وGemini", 3], ["Token", "وحدة النص اللي النموذج بيقراها، كلمة أو جزء منها", 3], ["Context Window", "كمية النص اللي النموذج يقدر يشوفها مرة واحدة", 3], ["Transformer", "معمارية أغلب النماذج الحديثة، بتعتمد على Attention", 3], ["NLP", "معالجة اللغة الطبيعية: فهم الحاسب للغة البشر", 3], ["Prompt", "التعليمة أو السؤال اللي بتديه للنموذج", 4], ["Prompt Engineering", "فن صياغة التعليمات للحصول على أفضل نتيجة", 4], ["System Prompt", "تعليمات خلفية بتحدد شخصية وسلوك النموذج", 4], ["Temperature", "درجة العشوائية: واطية = ثابت، عالية = إبداعي", 4], ["Few-shot / Zero-shot", "تديله أمثلة (few) أو من غير أمثلة (zero)", 4], ["Chain of Thought", "خليه يفكر خطوة بخطوة قبل الإجابة", 4], ["Hallucination", "هلوسة: النموذج يألّف معلومة غلط بثقة", 5], ["Alignment", "ضبط النموذج على قيم وأهداف البشر", 5], ["Guardrails", "حواجز أمان بتمنع مخرجات ضارة", 5], ["Deepfake", "فيديو أو صوت مزيّف بالـ AI شبه حقيقي", 5], ["Data Privacy", "حماية البيانات الشخصية المستخدمة في الـ AI", 5], ["Explainability", "قدرة نفهم ليه النموذج وصل لقرار معين", 5], ["RAG", "النموذج يجيب معلومات من مصادرك قبل ما يرد", 6], ["Embeddings", "تحويل النص لأرقام بتعبّر عن المعنى", 6], ["Vector Database", "قاعدة بيانات للبحث بالمعنى مش بالكلمة", 6], ["Multimodal", "نموذج بيفهم نص وصورة وصوت مع بعض", 6], ["Diffusion Model", "طريقة توليد الصور من تشويش بيتنضّف تدريجي", 6], ["Parameters", "الأوزان الداخلية للنموذج، كل ما زادت زادت قدرته", 6], ["AI Agent", "وكيل ذكي بيخطط وينفذ مهام بنفسه", 7], ["Tool Use", "النموذج يستخدم أدوات زي البحث والكود", 7], ["MCP", "بروتوكول بيوصّل النماذج بالأدوات والتطبيقات", 7], ["API", "واجهة برمجية تخليك تستخدم النموذج في تطبيقك", 7], ["Workflow / Automation", "سلسلة مهام آلية بتشغّلها الـ AI", 7], ["Open Source", "نماذج كودها وأوزانها متاحة للكل", 7], ["Accuracy", "نسبة التوقعات الصحيحة", 8], ["Computer Vision", "الحاسب يفهم الصور والفيديو", 8], ["Speech Recognition", "تحويل الكلام لنص", 8], ["Recommendation System", "توصيات زي نتفليكس ويوتيوب", 8], ["Chatbot", "روبوت محادثة بيرد على الناس", 8], ["AGI", "ذكاء عام: مستوى بشري في أي مهمة (لسه نظري)", 8]];
+const GLOSS_SECS=["أساسيات الـ AI", "الداتا والتدريب", "أنواع التعلّم", "الـ AI التوليدي واللغات", "التعامل مع النماذج", "المشاكل والأمان", "تقنيات متقدمة", "الـ Agents والأدوات", "مقاييس وتطبيقات"],GLOSS_SECS_EN=["AI Basics", "Data & Training", "Types of Learning", "Generative AI & Language", "Working with Models", "Problems & Safety", "Advanced Techniques", "Agents & Tools", "Metrics & Applications"];
+
+</script>
+<script>
+/* ================= LANGUAGE (EN default / AR) ================= */
+const EN_DICT={"الرئيسية": "Home", "📖 اتعلّم": "📖 Learn", "📚 مكتبة البرومبتات": "📚 Prompt Library", "🪄 اعمل برومبتك": "🪄 Build a Prompt", "🧱 ابنِ موقع / SaaS": "🧱 Build a Site / SaaS", "🧰 أدوات الـ AI": "🧰 AI Tools", "⭐ محفوظاتي": "⭐ My Saved", "ابحث في كل حاجة": "Search everything", "✦ منصة واحدة بدل ١٠٠ تاب مفتوحة": "✦ One platform instead of 100 open tabs", "أطلس": "Atlas of", "الذكاء الاصطناعي": "Artificial Intelligence", "اتعلّم · اكتب البرومبت الصح · اختار الأداة الصح · ابنِ موقعك": "Learn · Write the right prompt · Pick the right tool · Build your site", "كل اللي محتاجه عشان تشتغل بالـ AI صح في مكان واحد: شرح مبسّط بالمصري، مئات البرومبتات الجاهزة لكل شغلانة، مُنشئ برومبت بالأسئلة، برومبتات بناء مواقع و SaaS، ودليل لأشهر أدوات الـ AI.": "Everything you need to work with AI properly, in one place: simple explanations, hundreds of ready-made prompts for every job, a question-based prompt builder, prompts for building sites & SaaS, and a guide to the most popular AI tools.", "🪄 اعمل برومبتك دلوقتي": "🪄 Build your prompt now", "📚 تصفّح المكتبة": "📚 Browse the library", "📖 ابدأ المذاكرة": "📖 Start studying", "✦ تعمل إيه هنا؟": "✦ What can you do here?", "📖 المذاكرة": "📖 Study", "اتعلّم الـ AI": "Learn AI", "خطوة بخطوة": "step by step", "ملخص الجلسات بالمصري — افتح كل درس، علّم عليه إنك خلّصته، واختبر نفسك في الآخر.": "Session summaries — open each lesson, mark it as done, and test yourself at the end.", "📚 المكتبة": "📚 Library", "برومبت جاهز": "A ready-made prompt", "لكل شغلانة": "for every job", "اختار التصنيف، دوس «املأ واستخدم» واكتب بياناتك مكان اللي بين [أقواس] — البرومبت يتظبط لوحده وتنسخه.": "Pick a category, press “Fill & use”, and type your details in place of anything in [brackets] — the prompt adjusts itself and you copy it.", "🪄 مُنشئ البرومبت": "🪄 Prompt Builder", "جاوب على كام سؤال..": "Answer a few questions..", "وخد برومبت محترف": "and get a pro prompt", "البرومبت بيتبني قدامك بإطار CLEAR وانت بتجاوب. أو قيّم برومبت كتبته بنفسك.": "The prompt is built in front of you with the CLEAR framework as you answer. Or rate a prompt you wrote yourself.", "🪄 ابنِ برومبت بالأسئلة": "🪄 Build a prompt with questions", "🎯 قيّم برومبتي": "🎯 Rate my prompt", "→ السابق": "← Previous", "التالي ←": "Next →", "ابدأ من جديد": "Start over", "✨ البرومبت بتاعك": "✨ Your prompt", "📋 انسخ": "📋 Copy", "⭐ احفظ": "⭐ Save", "افتح في ChatGPT ↗": "Open in ChatGPT ↗", "افتح في Claude ↗": "Open in Claude ↗", "الصق البرومبت بتاعك": "Paste your prompt", "🎯 قيّم": "🎯 Rate", "✨ هات برومبت يحسّنه": "✨ Get a prompt that improves it", "التقييم هيظهر هنا: درجة من ١٠ على معايير CLEAR، ونصايح تحسين.": "Your rating will appear here: a score out of 10 on the CLEAR criteria, plus improvement tips.", "🧱 بناء المواقع و SaaS": "🧱 Building Sites & SaaS", "ابنِ موقع كامل": "Build a full site", "في ملف HTML واحد": "in a single HTML file", "اختار نوع الموقع والمميزات، والموقع يكتبلك \"برومبت المطوّر\" كامل تحطه في Claude أو ChatGPT ويطلعلك موقع شغال. وتحت برومبتات للتعديل والتصليح والنشر.": "Pick the site type and features, and the page writes you a complete “developer prompt” to drop into Claude or ChatGPT and get a working site. Below are prompts for editing, fixing and publishing.", "١) نوع الموقع": "1) Site type", "٢) اسم المشروع": "2) Project name", "الجمهور": "Audience", "٣) اللغة": "3) Language", "٤) الألوان والإحساس": "4) Colors & feel", "حديث ونظيف": "Modern & clean", "فخم وراقي": "Elegant & premium", "مرح وملوّن": "Playful & colorful", "تقني ومستقبلي": "Techy & futuristic", "بسيط ومينيمال": "Simple & minimal", "٥) المميزات": "5) Features", "٦) تفاصيل إضافية": "6) Extra details", "(محتوى، أقسام، خدمات، أسعار…)": "(content, sections, services, prices…)", "🧾 برومبت المطوّر الجاهز": "🧾 Ready developer prompt", "📋 انسخ البرومبت": "📋 Copy prompt", "💡 بعد ما الكود يطلع: احفظه في ملف اسمه": "💡 Once the code is ready: save it in a file named", "وافتحه في المتصفح. أي تعديل اطلبه بالبرومبتات اللي تحت.": "and open it in your browser. Ask for any change with the prompts below.", "🔧 برومبتات البناء والتعديل والنشر": "🔧 Build, edit & publish prompts", "🧰 دليل الأدوات": "🧰 Tools Guide", "كل أدوات الـ AI": "All AI tools", "مترتبة حسب الاستخدام": "organized by use", "قول عاوز تعمل إيه، والدليل يقولك الأداة المناسبة. متتوهش — اتقن أداة شات واحدة وضيف المتخصص لما تحتاجه.": "Say what you want to do and the guide points you to the right tool. Don’t get lost — master one chat tool and add a specialist only when you need it.", "⚠️ أدوات الـ AI بتتغير بسرعة (أسعار، مميزات، أسماء). افتح موقع الأداة واتأكد قبل ما تعتمد عليها، ومتحطش بيانات سرية في أي أداة.": "⚠️ AI tools change fast (prices, features, names). Open the tool’s site and double-check before relying on it, and never put confidential data into any tool.", "البرومبتات": "The prompts", "اللي حفظتها": "you saved", "بتتحفظ على المتصفح ده. تقدر تصدّرها ملف نصي.": "Saved in this browser. You can export them as a text file.", "⬇️ صدّر المحفوظات": "⬇️ Export saved", "🗑️ امسح الكل": "🗑️ Clear all", "تنفيذ": "Built by", "الـ AI مساعد طيار.. مش الطيار — القرار الأخير قرارك ✈️": "AI is the co-pilot, not the pilot — the final call is yours ✈️", "المعاينة": "Preview", "⭐ احفظ النسخة دي": "⭐ Save this version", "🤖 مش فاهم؟ اسأل المساعد": "🤖 Stuck? Ask the assistant", "🤖 مساعد المذاكرة": "🤖 Study assistant", "المساعد بيشتغل": "The assistant runs", "جوه جهازك": "on your device", "بـ WebGPU — مفيش حاجة بتتبعت لحد. أول مرة بيحمّل الموديل (مرة واحدة وبيتخزن). ممكن يغلط، فراجع المهم.": "using WebGPU — nothing is sent to anyone. The first time it downloads the model (once, then it’s cached). It can make mistakes, so double-check anything important.", "خفيف — تقريبًا ٤٠٠ ميجا (أضعف في العربي)": "Light — about 400 MB (weaker in Arabic)", "متوازن — تقريبًا ١ جيجا (مُوصى به)": "Balanced — about 1 GB (recommended)", "أقوى — تقريبًا ٢ جيجا (جهاز قوي)": "Stronger — about 2 GB (powerful device)", "⚡ شغّل المساعد": "⚡ Start the assistant", "🧸 بسّطها": "🧸 Simplify", "💡 مثال": "💡 Example", "🧪 اختبرني": "🧪 Quiz me", "↗ كمّل في Claude": "↗ Continue in Claude", "إرسال": "Send", "القائمة": "Menu", "المحفوظات": "Saved", "تبديل الوضع": "Toggle theme", "ابحث: إيميل، CV، إعلان، إكسيل، كود…": "Search: email, CV, ad, Excel, code…", "مثال: اكتبلي عن التسويق": "Example: write me something about marketing", "مثلاً: كافيه بن البلد": "e.g. A neighborhood coffee shop", "مثلاً: طلبة جامعة في أسوان": "e.g. University students in Aswan", "مثلاً: عندنا ٣ فروع، أرقام التواصل…، عاوز قسم للعروض الأسبوعية": "e.g. We have 3 branches, contact numbers…, I want a weekly offers section", "ابحث: فيديو، تعليق صوتي، ترجمة، موقع، إكسيل…": "Search: video, voice-over, translation, website, Excel…", "ابحث في البرومبتات والأدوات والدروس…": "Search prompts, tools and lessons…", "مساعد المذاكرة": "Study assistant", "إغلاق": "Close", "اكتب اللي مفهمتوش…": "Type what you didn’t understand…", "لفوق": "Back to top", "احفظ": "Save", "✏️ املأ واستخدم": "✏️ Fill & use", "شوف المكتبة كلها ←": "Browse the whole library →", "اتنسخ ✓": "Copied ✓", "الوضع الغامق 🌙": "Dark mode 🌙", "الوضع الفاتح ☀️": "Light mode ☀️", "اتشال من المحفوظات": "Removed from saved", "اتحفظ ⭐": "Saved ⭐", "مفيش محفوظات": "Nothing saved yet", "البرومبت ده جاهز من غير خانات — انسخه على طول.": "This prompt is ready as-is — just copy it.", "مفيش نتايج 🤔 — جرّب كلمة تانية، أو": "No results 🤔 — try another word, or", "اعمل برومبتك بنفسك": "build your own prompt", "لسه محفظتش حاجة — دوس ⭐ على أي برومبت يعجبك.": "You haven’t saved anything yet — tap ⭐ on any prompt you like.", "تصفّح المكتبة": "Browse the library", "اكتب أي كلمة: إيميل، فيديو، CV، هلوسة، n8n…": "Type any word: email, video, CV, hallucination, n8n…", "مفيش نتايج.": "No results.", "برومبت": "Prompt", "أداة": "Tool", "درس": "Lesson", "مصطلح": "Term", "بناء المواقع": "Site building", "الكل": "All", "📘 قاموس المصطلحات": "📘 Glossary of terms", "مفيش أداة بالاسم ده 🤔": "No tool with that name 🤔", "تمام ✓": "Done ✓"};
+const TOOL_EN={"مساعد شامل من OpenAI: كتابة، تحليل ملفات، صور، بحث على الويب، وصوت.": "All-round assistant from OpenAI: writing, file analysis, images, web search and voice.", "مساعد من Anthropic قوي في الكتابة الطويلة والتحليل والكود وقراءة الملفات الكبيرة، وبيعمل مستندات ومواقع.": "Assistant from Anthropic, strong at long-form writing, analysis, code and reading large files; it also creates documents and sites.", "مساعد جوجل، مربوط بخدمات Google (Gmail و Drive و YouTube)، وبيدعم الصور والفيديو.": "Google’s assistant, connected to Google services (Gmail, Drive, YouTube), with image and video support.", "مساعد مايكروسوفت، ونسخته في Office بتشتغل جوه Word و Excel و PowerPoint.": "Microsoft’s assistant; the Office version works inside Word, Excel and PowerPoint.", "موديل صيني قوي في التفكير المنطقي والرياضيات والكود.": "A Chinese model that is strong at logical reasoning, math and code.", "مساعد من xAI مربوط بمنصة X ومتابع للأخبار اللحظية.": "Assistant from xAI, connected to the X platform and up to date with live news.", "مساعد موجود جوه واتساب وماسنجر وإنستجرام.": "An assistant built into WhatsApp, Messenger and Instagram.", "مساعد أوروبي سريع من Mistral.": "A fast European assistant from Mistral.", "موديلات علي بابا، كويسة في العربي والكود والصور.": "Alibaba’s models, good at Arabic, code and images.", "محرك بحث بالـ AI بيرد بمصادر ولينكات تقدر تراجعها.": "An AI search engine that answers with sources and links you can check.", "ارفع ملفاتك ويرد منها هي بس، ويعمل ملخصات وبودكاست صوتي وخرائط ذهنية من مصادرك.": "Upload your files and it answers only from them, creating summaries, audio podcasts and mind maps from your sources.", "بحث في الأبحاث العلمية المحكّمة مع ملخص لاتجاه النتائج.": "Searches peer-reviewed research and summarizes where the findings point.", "مساعد مراجعة أدبيات: يطلّع أبحاث ويستخرج منها البيانات في جداول.": "A literature-review assistant: finds papers and extracts their data into tables.", "اقرأ واشرح الأبحاث العلمية واسأل عليها.": "Read and explain scientific papers, and ask questions about them.", "مدرس خصوصي بالـ AI من Khan Academy بيوجّهك بدل ما يديك الإجابة.": "An AI tutor from Khan Academy that guides you instead of handing you the answer.", "من أقوى أدوات الصور الفنية والسينمائية.": "One of the strongest tools for artistic and cinematic images.", "ممتاز في الصور اللي فيها كتابة (بوسترات، لوجوهات).": "Excellent for images that contain text (posters, logos).", "توليد وتعديل صور من Adobe ومدمج في فوتوشوب.": "Image generation and editing from Adobe, built into Photoshop.", "صور وتصميمات للألعاب والمنتجات مع أدوات تحكم كتير.": "Images and designs for games and products, with lots of controls.", "تصميم سوشيال وبوسترات وعروض بأدوات AI جوه Canva.": "Social posts, posters and presentations with AI tools inside Canva.", "توليد صور وفيديو لحظي وتكبير جودة الصور (Upscale).": "Real-time image and video generation, plus image upscaling.", "أيقونات ورسومات Vector وهوية بصرية متناسقة.": "Icons, vector graphics and consistent visual identity.", "شيل خلفية أي صورة في ثانية.": "Remove the background from any image in a second.", "توليد وتعديل فيديو بالـ AI وأدوات مونتاج احترافية.": "AI video generation and editing with pro editing tools.", "توليد فيديو واقعي من نص أو صورة.": "Realistic video generation from text or an image.", "أداة جوجل لصناعة مشاهد سينمائية بموديل Veo.": "Google’s tool for making cinematic scenes with the Veo model.", "موديل OpenAI لتوليد الفيديو.": "OpenAI’s video generation model.", "فيديو من نص وصورة بحركة كاميرا سلسة.": "Video from text and images with smooth camera motion.", "توليد فيديو بجودة عالية من نص وصورة.": "High-quality video generation from text and images.", "أفاتار بيتكلم وترجمة فيديو بنفس صوتك وحركة الشفايف.": "Talking avatars and video translation that keeps your voice and lip movement.", "فيديوهات تدريبية بمقدّم افتراضي.": "Training videos with a virtual presenter.", "مونتاج ريلز مع ترجمة تلقائية وأدوات AI.": "Reels editing with auto-captions and AI tools.", "عدّل الفيديو والبودكاست كأنك بتعدّل نص.": "Edit video and podcasts as if you were editing text.", "أصوات واقعية جدًا، تعليق صوتي، ودبلجة لغات كتير منها العربي.": "Very realistic voices, voice-over, and dubbing in many languages including Arabic.", "اعمل أغنية كاملة بالكلام والموسيقى من وصف.": "Create a full song with lyrics and music from a description.", "توليد موسيقى وأغاني بجودة عالية.": "High-quality music and song generation.", "نضّف صوت التسجيل وشيل الدوشة وكأنه في استوديو.": "Clean up your recording and remove noise so it sounds studio-made.", "تعليق صوتي احترافي للعروض والفيديوهات.": "Professional voice-over for presentations and videos.", "مساعد كود جوه المحرر بيكمّل ويشرح ويصلّح.": "A coding assistant inside your editor that completes, explains and fixes code.", "محرر كود بالـ AI بيفهم المشروع كله ويعدّل في ملفات كتير.": "An AI code editor that understands your whole project and edits many files.", "وكيل برمجة بيشتغل على مشروعك ينفّذ ويعدّل ويختبر.": "A coding agent that works on your project: it builds, edits and tests.", "محرر كود بوكيل AI.": "A code editor with an AI agent.", "ابنِ وانشر تطبيقات من المتصفح بوصف بالكلام.": "Build and deploy apps from your browser just by describing them.", "اكتب فكرتك يبنيلك تطبيق ويب كامل في المتصفح.": "Type your idea and it builds a full web app in the browser.", "ابنِ تطبيقات ومواقع بالكلام مع قاعدة بيانات.": "Build apps and sites by chatting, with a database included.", "من Vercel: يحوّل الوصف لواجهات React جاهزة.": "From Vercel: turns a description into ready React interfaces.", "اعمل عرض تقديمي أو مستند أو موقع بسيط من نص في دقايق.": "Make a presentation, document or simple site from text in minutes.", "حوّل النص لرسومات توضيحية وإنفوجرافيك.": "Turn text into explanatory visuals and infographics.", "عروض بتصميم بيظبط نفسه تلقائيًا.": "Presentations whose design adjusts itself automatically.", "ملاحظات ومستندات وقواعد بيانات مع مساعد AI.": "Notes, documents and databases with an AI assistant.", "تفريغ وتلخيص الاجتماعات أوتوماتيك.": "Automatic meeting transcription and summaries.", "يحضر اجتماعاتك ويكتب المحضر والمهام.": "Joins your meetings and writes the minutes and action items.", "تدقيق وتحسين الكتابة بالإنجليزي.": "Proofreading and improving your English writing.", "إعادة صياغة وتلخيص وتدقيق.": "Paraphrasing, summarizing and proofreading.", "ترجمة طبيعية جدًا لنصوص وملفات.": "Very natural translation of text and files.", "أتمتة مفتوحة المصدر مع AI Agents وتقدر تستضيفها بنفسك.": "Open-source automation with AI agents that you can self-host.", "اربط آلاف التطبيقات ببعض من غير كود.": "Connect thousands of apps together with no code.", "أتمتة مرئية بسيناريوهات معقدة.": "Visual automation with complex scenarios.", "شات بوت لإنستجرام وماسنجر وواتساب.": "Chatbots for Instagram, Messenger and WhatsApp.", "وكيل AI بينفذ مهام طويلة لوحده (بحث، تقارير، مواقع).": "An AI agent that carries out long tasks on its own (research, reports, sites).", "ارفع ملف إكسيل واسأله يحلل ويرسم.": "Upload an Excel file and ask it to analyze and chart.", "داشبوردات وتقارير مع مساعد AI.": "Dashboards and reports with an AI assistant.", "داشبوردات مجانية من جوجل مربوطة بـ Sheets.": "Free Google dashboards connected to Sheets.", "كتابة": "Writing", "تحليل ملفات": "File analysis", "صور": "Images", "بحث": "Search", "كود": "Code", "ملفات طويلة": "Long files", "مواقع": "Sites", "منطق": "Logic", "رياضيات": "Math", "أخبار": "News", "واتساب": "WhatsApp", "سوشيال": "Social", "سريع": "Fast", "متعدد اللغات": "Multilingual", "مصادر": "Sources", "مذاكرة": "Study", "ملخصات": "Summaries", "بودكاست": "Podcast", "أبحاث علمية": "Research papers", "أبحاث": "Research", "رسالة ماجستير": "Master’s thesis", "شرح": "Explanations", "تعليم": "Education", "صور فنية": "Artistic images", "إعلانات": "Ads", "بوسترات": "Posters", "نص في الصورة": "Text in images", "تعديل صور": "Photo editing", "فوتوشوب": "Photoshop", "منتجات": "Products", "ستايلات": "Styles", "قوالب": "Templates", "مبتدئين": "Beginners", "لحظي": "Real-time", "أيقونات": "Icons", "لوجو": "Logo", "شيل الخلفية": "Background removal", "توليد فيديو": "Video generation", "مونتاج": "Editing", "نص لفيديو": "Text to video", "صورة لفيديو": "Image to video", "سينمائي": "Cinematic", "مشاهد": "Scenes", "حركة كاميرا": "Camera motion", "أفاتار": "Avatar", "ترجمة فيديو": "Video translation", "تدريب": "Training", "ريلز": "Reels", "ترجمة تلقائية": "Auto-captions", "تعليق صوتي": "Voice-over", "دبلجة": "Dubbing", "أغاني": "Songs", "جنجل": "Jingles", "موسيقى": "Music", "تنضيف صوت": "Audio cleanup", "محرر": "Editor", "مشاريع": "Projects", "وكيل برمجة": "Coding agent", "تطبيقات": "Apps", "نشر": "Deploy", "واجهات": "Interfaces", "عروض": "Presentations", "مستندات": "Documents", "إنفوجرافيك": "Infographics", "ملاحظات": "Notes", "تنظيم": "Organization", "اجتماعات": "Meetings", "تفريغ": "Transcription", "محضر": "Minutes", "إنجليزي": "English", "تدقيق": "Proofreading", "إعادة صياغة": "Paraphrasing", "ترجمة": "Translation", "أتمتة": "Automation", "شات بوت": "Chatbot", "سهل": "Easy", "مرئي": "Visual", "وكيل": "Agent", "مهام طويلة": "Long tasks", "إكسيل": "Excel", "رسوم بيانية": "Charts", "داشبورد": "Dashboard", "تقارير": "Reports"};
+const TOOLCAT_EN={"chat": "Chat assistants", "research": "Research & study", "image": "Images & design", "video": "Video", "audio": "Audio & music", "code": "Coding & web building", "slides": "Slides & documents", "work": "Productivity & meetings", "auto": "Automation & agents", "data": "Data & analytics"};
+const HOME_STATS_EN=["Ready-made prompts", "Categories & fields", "AI tools", "Study modules"];
+const SLANG_EN={"عربي RTL": "Arabic RTL", "English": "English", "عربي + إنجليزي": "Arabic + English"};
+let LANG=(()=>{try{return JSON.parse(localStorage.getItem('atlas-lang'))==='ar'?'ar':'en'}catch(e){return 'en'}})();
+const TR=s=>LANG==='en'?(TOOL_EN[s]||s):s;
+const ORIG=new Map(),ATT=new Map(),AR_RE=/[\u0600-\u06FF]/;
+function trStr(str){const m=str.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2].replace(/\s+/g,' ');if(!core||!AR_RE.test(core))return null;
+ let r=EN_DICT[core];
+ if(r===undefined){const p=core.match(/^([^\u0600-\u06FF\w]+)([\s\S]+)$/);if(p&&EN_DICT[p[2]]!==undefined)r=p[1]+EN_DICT[p[2]]}
+ return r===undefined?null:m[1]+r+m[3]}
+function trText(n){if(ORIG.has(n))return;const r=trStr(n.data);if(r!==null){ORIG.set(n,n.data);n.data=r}}
+function trAttrs(el){['placeholder','aria-label','title'].forEach(a=>{if(!el.hasAttribute||!el.hasAttribute(a))return;const o=ATT.get(el)||{};if(a in o)return;const r=trStr(el.getAttribute(a));if(r!==null){o[a]=el.getAttribute(a);ATT.set(el,o);el.setAttribute(a,r)}})}
+function trNode(root){if(LANG!=='en'||!root)return;
+ if(root.nodeType===3){trText(root);return}
+ if(root.nodeType!==1)return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ let n;while(n=w.nextNode())trText(n);
+ trAttrs(root);root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(trAttrs);
+ if(ORIG.size>20000)ORIG.forEach((v,k)=>{if(!k.isConnected)ORIG.delete(k)})}
+function restoreAr(){ORIG.forEach((v,n)=>{if(n.isConnected)n.data=v});ORIG.clear();ATT.forEach((o,el)=>{for(const a in o)el.setAttribute(a,o[a])});ATT.clear()}
+new MutationObserver(ms=>{if(LANG!=='en')return;ms.forEach(m=>m.addedNodes.forEach(trNode))}).observe(document.body,{childList:true,subtree:true});
+document.querySelectorAll('select option').forEach(o=>{if(!o.hasAttribute('value'))o.setAttribute('value',o.textContent)});
+const META_AR=document.querySelector('meta[name=description]').content;
+const META_EN='AI Atlas: explanations, a prompt library for every job, a question-based prompt builder, prompts for building sites & SaaS, and a guide to AI tools.';
+function setLang(l,init){LANG=l;try{localStorage.setItem('atlas-lang',JSON.stringify(l))}catch(e){}
+ const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+ document.title=l==='ar'?'AI ATLAS — أطلس الذكاء الاصطناعي | ZYAD MAMDOUH':'AI ATLAS — The AI Atlas | ZYAD MAMDOUH';
+ document.querySelector('meta[name=description]').content=l==='ar'?META_AR:META_EN;
+ const b=document.getElementById('lnBtn');b.textContent=l==='en'?'عربي':'EN';b.setAttribute('aria-label',l==='en'?'Switch to Arabic':'التبديل للإنجليزية');b.title=b.getAttribute('aria-label');
+ if(l==='ar')restoreAr();
+ if(!init){renderHome();renderTools();renderSites();renderLearn();updFav()}
+ if(l==='en')trNode(document.body)}
+document.getElementById('lnBtn').onclick=()=>setLang(LANG==='en'?'ar':'en');
+</script>
+<script>
+/* ================= APP ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const AR=n=>LANG==='en'?String(n):String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+function copy(txt){const done=()=>toast('اتنسخ ✓');try{navigator.clipboard.writeText(txt).then(done,()=>fb())}catch(e){fb()}
+ function fb(){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}}
+const gpt=t=>'https://chatgpt.com/?q='+encodeURIComponent(t),cla=t=>'https://claude.ai/new?q='+encodeURIComponent(t);
+const hl=s=>esc(s).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>');
+
+/* ---------- theme ---------- */
+let theme=store.get('atlas-theme',matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+const IC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'};
+function applyTheme(){document.documentElement.dataset.theme=theme;$('#thIc').innerHTML=theme==='dark'?IC.sun:IC.moon}
+$('#thBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';store.set('atlas-theme',theme);applyTheme();toast(theme==='dark'?'الوضع الغامق 🌙':'الوضع الفاتح ☀️')};
+
+/* ---------- favorites ---------- */
+let favs=store.get('atlas-favs',[]);
+const favKey=(t,x)=>t+'|'+x.slice(0,60);
+const isFav=(t,x)=>favs.some(f=>favKey(f.t,f.x)===favKey(t,x));
+function toggleFav(t,x,c){const k=favKey(t,x);if(favs.some(f=>favKey(f.t,f.x)===k)){favs=favs.filter(f=>favKey(f.t,f.x)!==k);toast('اتشال من المحفوظات')}else{favs.unshift({t,x,c:c||'',d:Date.now()});toast('اتحفظ ⭐')}store.set('atlas-favs',favs);updFav()}
+function updFav(){$('#favCnt').textContent=favs.length;if(cur==='favs')renderFavs()}
+
+/* ---------- prompt card ---------- */
+const REG=[];
+function pcard(t,x,cat){const i=REG.push({t,x,cat})-1;return `<div class="card pc hov"><div class="top">${cat?`<span class="tag">${esc(cat)}</span>`:''}<button class="fav ${isFav(t,x)?'on':''}" data-fav="${i}" title="احفظ">⭐</button></div><h3>${esc(t)}</h3><pre>${hl(x)}</pre><div class="acts"><button class="btn pr sm" data-fill="${i}">✏️ املأ واستخدم</button><button class="btn sm" data-cp="${i}">📋 انسخ</button></div></div>`}
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-fav]');if(f){const r=REG[+f.dataset.fav];toggleFav(r.t,r.x,r.cat);f.classList.toggle('on',isFav(r.t,r.x));return}
+ const c=e.target.closest('[data-cp]');if(c){copy(REG[+c.dataset.cp].x);return}
+ const fl=e.target.closest('[data-fill]');if(fl){openFill(REG[+fl.dataset.fill]);return}
+ const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go}
+});
+
+/* ---------- fill modal ---------- */
+let fillCur=null;
+function openFill(r){fillCur=r;const ph=[...new Set([...r.x.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]))];
+ $('#fmT').textContent='✏️ '+r.t;
+ $('#fmF').innerHTML=ph.length?ph.map((p,i)=>{const long=/الصق|النص|الكود|المحتوى|النقاط|الملاحظات|العقد|الدرس|المهام|القائمة|الفقرة|البرومبت|نماذج/.test(p);return `<label class="lb" ${i?'':'style="margin-top:0"'}>${esc(p)}</label>${long?`<textarea class="inp" data-ph="${esc(p)}"></textarea>`:`<input class="inp" data-ph="${esc(p)}">`}`}).join(''):'<p style="color:var(--mu)">البرومبت ده جاهز من غير خانات — انسخه على طول.</p>';
+ $('#fmF').oninput=updFill;updFill();openM('fm');const first=$('#fmF [data-ph]');first&&setTimeout(()=>first.focus(),50)}
+function filled(){let x=fillCur.x;$$('#fmF [data-ph]').forEach(el=>{const v=el.value.trim();if(v)x=x.split('['+el.dataset.ph+']').join(v)});return x}
+function updFill(){const x=filled();$('#fmP').innerHTML=hl(x);$('#fmG').href=gpt(x);$('#fmCl').href=cla(x)}
+$('#fmC').onclick=()=>copy(filled());$('#fmS').onclick=()=>toggleFav(fillCur.t,filled(),fillCur.cat);
+function openM(id){$('#'+id).classList.add('on');document.body.style.overflow='hidden'}
+function closeM(id){$('#'+id).classList.remove('on');document.body.style.overflow=''}
+$$('.md').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeM(m.id)}));
+
+/* ---------- HOME ---------- */
+const NP=PROMPTS.reduce((a,c)=>a+c.p.length,0)+BUILD_PROMPTS.length;
+function renderHome(){
+ $('#stats').innerHTML=[[NP,LANG==='en'?HOME_STATS_EN[0]:'برومبت جاهز'],[PROMPTS.length,LANG==='en'?HOME_STATS_EN[1]:'تصنيف ومجال'],[TOOLS.length,LANG==='en'?HOME_STATS_EN[2]:'أداة AI'],[LESSONS.length,LANG==='en'?HOME_STATS_EN[3]:'وحدات مذاكرة']].map(s=>`<div class="stat"><b class="gt">${AR(s[0])}+</b><span>${s[1]}</span></div>`).join('');
+ const all=PROMPTS.flatMap(c=>c.p.map(p=>[p,c.n]));const d=new Date(),[p,c]=all[(d.getFullYear()*400+d.getMonth()*31+d.getDate())%all.length];
+ $('#potd').innerHTML=`<span class="kick">${LANG==='en'?'🎁 Prompt of the day':'🎁 برومبت النهارده'} · ${esc(c)}</span><h3 style="font-size:20px;font-weight:900">${esc(p[0])}</h3><pre>${hl(p[1])}</pre><div class="acts"><button class="btn pr sm" data-fill="${REG.push({t:p[0],x:p[1],cat:c})-1}">✏️ املأ واستخدم</button><button class="btn sm" data-go="prompts">شوف المكتبة كلها ←</button></div>`;
+ $('#homeCards').innerHTML=(LANG==='en'?[['📖','Want to study','Session summaries + short quizzes + a glossary of terms.','learn'],['📚','Want a ready-made prompt',`${NP}+ prompts across ${PROMPTS.length} fields — fill in your details and copy.`,'prompts'],['🪄','Want to craft your own prompt','Answer a few simple questions and get a professional prompt using the CLEAR framework.','wizard'],['🧱','Want to build a site','A prompt generator for building any site or SaaS in a single HTML file.','sites'],['🧰','Looking for a tool',`${TOOLS.length} tools organized by use, with links.`,'tools'],['⭐','Your saved prompts','Every prompt you saved in one place, ready to export.','favs']]:[['📖','عاوز تذاكر','ملخصات الجلسات بالمصري + اختبارات قصيرة + قاموس مصطلحات.','learn'],['📚','عاوز برومبت جاهز',`${AR(NP)}+ برومبت لـ ${AR(PROMPTS.length)} مجال، تملاه بياناتك وتنسخه.`,'prompts'],['🪄','عاوز تعمل برومبتك','جاوب على أسئلة بسيطة ويطلعلك برومبت محترف بإطار CLEAR.','wizard'],['🧱','عاوز تبني موقع','مولّد برومبت لبناء أي موقع أو SaaS في ملف HTML واحد.','sites'],['🧰','بتدوّر على أداة',`${AR(TOOLS.length)} أداة مترتبة حسب الاستخدام بلينكاتها.`,'tools'],['⭐','محفوظاتك','كل برومبت حفظته في مكان واحد وتصدّره.','favs']]).map(c=>`<div class="card hov go" data-go="${c[3]}"><div class="em">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');
+}
+
+/* ---------- LEARN ---------- */
+let prog=store.get('atlas-prog',{}),curMod=null;
+function renderLearn(){const b=$('#learnBody');
+ if(!curMod){b.innerHTML=`<div class="grid g4">${LESSONS.map(m=>{const d=(prog[m.id]||[]).length,p=Math.round(d/m.sec.length*100);return `<div class="card hov mod" data-mod="${m.id}"><div class="em">${m.ic}</div><h3>${esc(m.t)}</h3><p>${esc(m.s)}</p><p style="margin-top:8px;font-size:13px">${AR(m.sec.length)} دروس · ${AR(m.q.length)} أسئلة · خلصت ${AR(p)}٪</p><div class="pbar"><i style="width:${p}%"></i></div></div>`}).join('')}</div>
+  <h2 class="st">📘 قاموس المصطلحات</h2>${GLOSS_SECS.map((sn,si)=>`<h3 class="gsec"><em>${AR(si+1)}</em> ${LANG==='en'?GLOSS_SECS_EN[si]:sn}</h3><div class="gl">${GLOSS.filter(g=>g[2]===si).map(g=>`<div><b>${g[0]}</b><span>${g[1]}</span></div>`).join('')}</div>`).join('')}`;
+  b.querySelectorAll('[data-mod]').forEach(c=>c.onclick=()=>{curMod=c.dataset.mod;renderLearn();scrollTo(0,0)});return}
+ const m=LESSONS.find(x=>x.id===curMod),done=prog[m.id]||[];
+ b.innerHTML=`<button class="btn sm" id="lBack" style="margin-bottom:16px">→ كل الوحدات</button><h2 style="font-size:26px;font-weight:900">${m.ic} ${esc(m.t)}</h2><p style="color:var(--mu);margin-bottom:18px">${esc(m.s)}</p>
+ <div class="lsn">${m.sec.map((s,i)=>`<details class="ls ${done.includes(i)?'done':''}" ${i===0?'open':''}><summary><span class="n">${done.includes(i)?'✓':AR(i+1)}</span>${esc(s[0])}</summary><div class="bd">${s[1]}<div style="margin-top:12px"><button class="btn sm" data-done="${i}">${done.includes(i)?'↺ علّمه مش مقروء':'✓ فهمت الدرس ده'}</button> <button class="btn sm" data-ask="${i}">🤔 مفهمتش؟ اسأل المساعد</button></div></div></details>`).join('')}</div>
+ <div class="quiz"><h2 class="st">🧪 اختبر نفسك</h2>${m.q.map((q,i)=>`<div class="qq"><h4>${AR(i+1)}. ${esc(q[0])}</h4><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</div></div>`).join('')}<p id="qRes" class="score"></p></div>
+ <h2 class="st">📚 برومبتات تساعدك تذاكر الوحدة دي</h2><div class="grid g3">${[['اشرحلي أكتر',`اشرحلي "${m.t.replace(/^.*?: /,'')}" كأني مبتدئ، بتشبيهات من الحياة في مصر، وفي الآخر ٥ أسئلة أختبر بيها نفسي.`],['امتحنّي فيها',`اعمل معايا امتحان من ١٠ أسئلة على موضوع "${m.t.replace(/^.*?: /,'')}". سؤال واحد كل مرة، واستنى إجابتي، وصحّحلي بعد كل سؤال.`]].map(p=>pcard(p[0],p[1],'مذاكرة')).join('')}</div>`;
+ $('#lBack').onclick=()=>{curMod=null;renderLearn()};b.querySelectorAll('[data-ask]').forEach(x=>x.onclick=e=>{e.preventDefault();askAbout(m.id,+x.dataset.ask)});
+ b.querySelectorAll('[data-done]').forEach(x=>x.onclick=e=>{e.preventDefault();const i=+x.dataset.done,a=new Set(prog[m.id]||[]);a.has(i)?a.delete(i):a.add(i);prog[m.id]=[...a];store.set('atlas-prog',prog);const op=[...b.querySelectorAll('details')].map(d=>d.open);renderLearn();b.querySelectorAll('details').forEach((d,k)=>d.open=op[k]);if(!a.has(i))return;toast('برافو 👏')});
+ let score=0,ans=0;b.querySelectorAll('[data-q]').forEach(x=>x.onclick=()=>{const q=m.q[+x.dataset.q],box=x.parentElement;if(box.dataset.a)return;box.dataset.a=1;ans++;const ok=+x.dataset.o===q[2];if(ok)score++;x.classList.add(ok?'r':'w');box.children[q[2]].classList.add('r');if(ans===m.q.length)$('#qRes').textContent=`نتيجتك: ${AR(score)} من ${AR(m.q.length)} ${score===m.q.length?'🏆 ممتاز!':score>=m.q.length/2?'👍 كويس':'📖 راجع الدروس تاني'}`});
+}
+
+/* ---------- PROMPTS ---------- */
+let pcat='all';
+function renderPrompts(){const q=$('#pq').value.trim().toLowerCase();
+ $('#pcats').innerHTML=`<button class="${pcat==='all'?'on':''}" data-c="all">🌐 الكل<em>${AR(NP-BUILD_PROMPTS.length)}</em></button>`+PROMPTS.map(c=>`<button class="${pcat===c.id?'on':''}" data-c="${c.id}">${c.ic} ${c.n}<em>${AR(c.p.length)}</em></button>`).join('');
+ $('#pcats').querySelectorAll('button').forEach(b=>b.onclick=()=>{pcat=b.dataset.c;renderPrompts()});
+ const items=PROMPTS.filter(c=>pcat==='all'||c.id===pcat).flatMap(c=>c.p.map(p=>[p,c])).filter(([p,c])=>!q||(p[0]+' '+p[1]+' '+c.n).toLowerCase().includes(q));
+ $('#plist').innerHTML=items.length?items.map(([p,c])=>pcard(p[0],p[1],c.ic+' '+c.n)).join(''):`<div class="empty">مفيش نتايج 🤔 — جرّب كلمة تانية، أو <a href="#wizard">اعمل برومبتك بنفسك</a>.</div>`}
+$('#pq').oninput=renderPrompts;
+
+/* ---------- WIZARD ---------- */
+const W={task:'',topic:'',role:'',ctx:'',aud:'',goal:'',lang:'عامية مصرية',tone:'',len:'',avoid:'',fmt:'',ex:'',tech:[]};
+const WQ=[
+ {h:'عاوز تعمل إيه؟',p:'اختار نوع المهمة واكتب موضوعها في سطر.',f:[['chips','task',['كتابة محتوى','بوست/إعلان','إيميل/رسالة','تلخيص','شرح ومذاكرة','تحليل بيانات','خطة','كود/موقع','أفكار','صورة','ترجمة','أخرى']],['input','topic','الموضوع بالظبط','مثلاً: بوستات لكافيه جديد جنب الجامعة']]},
+ {h:'مين الخبير اللي يساعدك؟',p:'الدور بيضيف زاوية — اختار أقرب واحد أو اكتب دور.',f:[['chips','role',['خبير تسويق','مدرس شاطر','مبرمج Senior','محاسب','محرر محترف','مستشار بيزنس','مصمم','مترجم محترف','بدون دور']],['input','role','أو اكتب دور مخصص','مثلاً: صاحب مطعم ناجح بخبرة ١٠ سنين']]},
+ {h:'إيه السياق؟ ومين الجمهور؟',p:'التفاصيل اللي في دماغك ومحدش يعرفها غيرك.',f:[['text','ctx','السياق والمعلومات','مثلاً: كافيه صغير في أسوان، الأسعار مناسبة للطلبة، عندنا واي فاي وأماكن مذاكرة'],['input','aud','الجمهور','مثلاً: طلبة جامعة ١٨–٢٤ سنة']]},
+ {h:'إيه الهدف بالظبط؟',p:'النجاح شكله إيه؟ هتستخدم النتيجة في إيه؟',f:[['text','goal','الهدف / النتيجة المطلوبة','مثلاً: ٥ بوستات تزوّد الزيارات في أول أسبوع افتتاح']]},
+ {h:'القيود',p:'اللغة، الأسلوب، الطول، والممنوعات.',f:[['chips','lang',['عامية مصرية','عربي فصحى','English','عربي + إنجليزي']],['chips','tone',['ودود','رسمي','حماسي','بسيط جدًا','مقنع','مرح']],['chips','len',['قصير جدًا','متوسط','مفصّل']],['input','avoid','ممنوعات / حاجات متعملهاش','مثلاً: بدون مبالغة، بدون إيموجي كتير، متذكرش أسعار']]},
+ {h:'شكل الرد',p:'إزاي عاوز النتيجة تتعرض؟',f:[['chips','fmt',['نقاط','جدول','خطوات مرقمة','فقرات','عناوين وأقسام','كود','JSON']],['text','ex','مثال للأسلوب اللي بتحبه (اختياري)','الصق مثال يثبّت الأسلوب']]},
+ {h:'تقنيات احترافية',p:'اختار اللي يناسبك — دول اللي بيفرقوا فعلًا.',f:[['checks','tech',[['ask','اسألني الأول','يسألك أسئلة لو فيه معلومة ناقصة قبل ما يبدأ'],['plan','خطة قبل التنفيذ','يعرض خطة ويستنى موافقتك'],['crit','ناقد بعد التنفيذ','يراجع رده ويحسّنه'],['assume','اذكر افتراضاتك','يقول إيه اللي افترضه'],['src','من مصادري بس','ميضيفش معلومات من برّه وميألّفش'],['opts','٣ اختيارات','يديك ٣ نسخ مختلفة تختار منهم']]]]}];
+let ws=0;
+function renderW(){const q=WQ[ws];$('#wSteps').innerHTML=WQ.map((_,i)=>`<i class="${i<=ws?'on':''}"></i>`).join('');
+ $('#wQ').innerHTML=`<p style="color:var(--a);font-weight:800;font-size:13px">سؤال ${AR(ws+1)} من ${AR(WQ.length)}</p><h3>${q.h}</h3><p>${q.p}</p>`+q.f.map(f=>{
+  if(f[0]==='chips')return `<div class="chips" style="margin-top:12px" data-k="${f[1]}">${f[2].map(o=>`<button class="chip ${W[f[1]]===o?'on':''}">${o}</button>`).join('')}</div>`;
+  if(f[0]==='input')return `<label class="lb">${f[2]}</label><input class="inp" data-k="${f[1]}" placeholder="${esc(f[3])}" value="${esc(W[f[1]])}">`;
+  if(f[0]==='text')return `<label class="lb">${f[2]}</label><textarea class="inp" data-k="${f[1]}" placeholder="${esc(f[3])}">${esc(W[f[1]])}</textarea>`;
+  return f[2].map(c=>`<label class="ck"><input type="checkbox" data-t="${c[0]}" ${W.tech.includes(c[0])?'checked':''}><div><b>${c[1]}</b><span>${c[2]}</span></div></label>`).join('')}).join('');
+ $$('#wQ .chips').forEach(g=>g.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=g.dataset.k;W[k]=W[k]===b.textContent?'':b.textContent;if(k==='role'){const i=$('#wQ input[data-k=role]');if(i)i.value=W.role}renderW();outW()}));
+ $$('#wQ [data-k]:not(.chips)').forEach(i=>i.oninput=()=>{W[i.dataset.k]=i.value;outW()});
+ $$('#wQ [data-t]').forEach(c=>c.onchange=()=>{W.tech=$$('#wQ [data-t]:checked').map(x=>x.dataset.t);outW()});
+ $('#wPrev').style.visibility=ws?'visible':'hidden';$('#wNext').textContent=ws===WQ.length-1?'✓ خلصت — انسخ':'التالي ←';outW()}
+function buildW(){const L=[];const role=W.role&&W.role!=='بدون دور'?W.role:'';
+ if(role)L.push(`اتصرف كـ ${role}.`);
+ const t=[W.task,W.topic].filter(Boolean).join(': ');L.push(t?`المهمة: ${t}.`:'المهمة: [اكتب المهمة].');
+ if(W.ctx)L.push(`السياق: ${W.ctx}`);if(W.aud)L.push(`الجمهور: ${W.aud}.`);
+ if(W.goal)L.push(`الهدف: ${W.goal}`);
+ const c=[W.lang&&`اللغة: ${W.lang}`,W.tone&&`الأسلوب: ${W.tone}`,W.len&&`الطول: ${W.len}`,W.avoid&&`تجنّب: ${W.avoid}`].filter(Boolean);if(c.length)L.push('القيود: '+c.join(' · ')+'.');
+ if(W.fmt)L.push(`اعرض النتيجة في شكل: ${W.fmt}.`);
+ if(W.ex)L.push(`مثال للأسلوب المطلوب (قلّد الأسلوب مش المحتوى):\n"""\n${W.ex}\n"""`);
+ const T={ask:'قبل ما تبدأ: لو فيه معلومة ناقصة هتغيّر النتيجة فعلًا، اسألني لحد ٥ أسئلة واستنى ردي.',plan:'اعرض خطتك في نقاط الأول واستنى موافقتي قبل التنفيذ.',crit:'بعد ما تخلص، راجع ردك كناقد صريح وحسّنه، ووضّح إيه اللي اتغير.',assume:'اذكر أي افتراضات عملتها في الآخر.',src:'اعتمد على المعلومات اللي اديتهالك بس، وأي حاجة مش موجودة قول «مش موجود في المعلومات» ومتألّفش.',opts:'اديني ٣ نسخ مختلفة أختار منهم.'};
+ W.tech.forEach(k=>L.push(T[k]));return L.join('\n')}
+function scoreOf(o){return [!!(o.ctx||o.role),!!(o.lang||o.tone||o.len||o.avoid),!!(o.goal||o.topic),!!o.aud,!!o.fmt]}
+function outW(){const x=buildW(),s=scoreOf(W),n=s.filter(Boolean).length;
+ $('#wMeter').innerHTML=['C سياق','L قيود','E هدف','A جمهور','R شكل'].map((l,i)=>`<div class="${s[i]?'on':''}">${l}</div>`).join('');
+ $('#wScore').innerHTML=n===5?'🏆 برومبت CLEAR كامل!':`قوة البرومبت: ${AR(n)}/٥ — ${['ابدأ جاوب','محتاج تفاصيل أكتر','بدأ يبقى كويس','كويس جدًا','قرّبت!'][n]}`;
+ $('#wOut').innerHTML=hl(x);$('#wGpt').href=gpt(x);$('#wCl').href=cla(x)}
+$('#wNext').onclick=()=>{if(ws<WQ.length-1){ws++;renderW()}else copy(buildW())};
+$('#wPrev').onclick=()=>{if(ws){ws--;renderW()}};
+$('#wReset').onclick=()=>{Object.assign(W,{task:'',topic:'',role:'',ctx:'',aud:'',goal:'',lang:'عامية مصرية',tone:'',len:'',avoid:'',fmt:'',ex:'',tech:[]});ws=0;renderW()};
+$('#wCopy').onclick=()=>copy(buildW());$('#wSave').onclick=()=>toggleFav(W.topic||W.task||'برومبت من المُنشئ',buildW(),'🪄 من المُنشئ');
+$$('[data-wt]').forEach(b=>b.onclick=()=>{$$('[data-wt]').forEach(x=>x.classList.toggle('on',x===b));$('#wBuild').style.display=b.dataset.wt==='build'?'':'none';$('#wRate').style.display=b.dataset.wt==='rate'?'':'none'});
+
+/* rate prompt (heuristic) */
+$('#rGo').onclick=()=>{const p=$('#rIn').value.trim();if(!p){toast('الصق برومبت الأول');return}
+ const has=r=>r.test(p),w=p.split(/\s+/).length;
+ const cr=[
+  ['وضوح المهمة',(w>=6?1:0)+(has(/اكتب|لخّص|لخص|اشرح|حلل|حلّل|اعمل|ترجم|قارن|صمم|صمّم|ابن|رتّب|رتب|راجع|write|create|analy|summar|explain|build/i)?1:0),'ابدأ بفعل واضح (اكتب/لخّص/حلّل) وحدد الموضوع بالظبط.'],
+  ['السياق',(w>=20?1:0)+(has(/سياق|عندي|أنا |انا |مشروع|شركة|محل|نشاط|بشتغل|context|my |we /i)?1:0),'احكي الموقف: انت مين، إيه النشاط، وإيه المعلومات اللي عندك.'],
+  ['الجمهور وشكل الرد',(has(/جمهور|لـ ?(طلبة|عملاء|مبتدئ|مدير|أطفال|ناس)|عملاء|audience|for (students|beginners|customers)/i)?1:0)+(has(/جدول|نقاط|نقط|خطوات|فقرات|قائمة|json|table|bullet|list|markdown/i)?1:0),'قول مين هيقرا، واطلب شكل محدد (جدول/نقاط/خطوات).'],
+  ['قيود ومعايير نجاح',(has(/كلمة|سطر|سطور|حرف|دقيقة|ثانية|بدون|من غير|متستخدمش|لا ت|عامية|فصحى|رسمي|أسلوب|ودود|words|without|don.t|tone|\d/i)?1:0)+(has(/الهدف|عشان|بحيث|هدف|نجاح|goal|so that/i)?1:0),'حدد الطول، الأسلوب، اللغة، الممنوعات، والهدف النهائي.'],
+  ['تحقّق وأمان',(has(/راجع|تأكد|اتأكد|مصدر|مصادر|متألّف|متألفش|افتراض|اسألني|verify|source|assum|ask me/i)?1:0)+(has(/باسورد|password|رقم بطاقة|كلمة السر/i)?-1:1),'اطلب منه يذكر افتراضاته، يسألك لو ناقصه حاجة، ومايألّفش. ومتحطش بيانات سرية.']];
+ const tot=cr.reduce((a,c)=>a+Math.max(0,Math.min(2,c[1])),0);
+ $('#rOut').innerHTML=`<h3 style="margin:0">النتيجة: <span class="gt" style="font-size:34px">${AR(tot)}</span> / ١٠</h3><p style="color:var(--mu);margin-bottom:10px">${tot>=8?'🏆 برومبت قوي!':tot>=5?'👍 كويس — فيه مساحة تحسين':'⚠️ البرومبت عام — الرد غالبًا هيطلع عام'}</p>`+cr.map(c=>{const v=Math.max(0,Math.min(2,c[1]));return `<div class="ck" style="cursor:default"><b style="min-width:34px;color:${v===2?'var(--ok)':v===1?'var(--warn)':'var(--bad)'}">${AR(v)}/٢</b><div><b>${c[0]}</b>${v<2?`<span>${c[2]}</span>`:'<span>تمام ✓</span>'}</div></div>`}).join('')+`<p style="color:var(--fa);font-size:12.5px;margin-top:10px">* تقييم تقريبي بالكلمات المفتاحية — للتقييم الأدق استخدم «هات برومبت يحسّنه» وحطه في أداة الـ AI.</p>`};
+$('#rFix').onclick=()=>{const p=$('#rIn').value.trim();if(!p){toast('الصق برومبت الأول');return}openFill({t:'حسّن برومبتي',x:PROMPTS.find(c=>c.id==='meta').p[0][1].replace('[الصقه هنا]',p),cat:'✨ ميتا'})};
+
+/* ---------- SITES ---------- */
+const S={type:'landing',lang:'عربي RTL',feats:['dark','resp','rtl','wa']};
+function renderSites(){
+ $('#sTypes').innerHTML=SITE_TYPES.map(t=>`<div class="card stype hov ${S.type===t[0]?'on':''}" data-st="${t[0]}"><div class="em" style="font-size:24px">${t[1]}</div><h3>${t[2]}</h3></div>`).join('');
+ $('#sLang').innerHTML=['عربي RTL','English','عربي + إنجليزي'].map(l=>`<button class="chip ${S.lang===l?'on':''}" data-v="${l}">${LANG==='en'?SLANG_EN[l]:l}</button>`).join('');
+ $('#sFeat').innerHTML=SITE_FEATS.map(f=>`<button class="chip ${S.feats.includes(f[0])?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('');
+ $$('#sTypes [data-st]').forEach(c=>c.onclick=()=>{S.type=c.dataset.st;renderSites()});
+ $$('#sLang .chip').forEach(c=>c.onclick=()=>{S.lang=c.dataset.v;renderSites()});
+ $$('#sFeat .chip').forEach(c=>c.onclick=()=>{const f=c.dataset.f;S.feats=S.feats.includes(f)?S.feats.filter(x=>x!==f):[...S.feats,f];renderSites()});
+ outS()}
+function buildS(){const t=SITE_TYPES.find(x=>x[0]===S.type),nm=$('#sName').value.trim()||'[اسم المشروع]',au=$('#sAud').value.trim()||'[الجمهور]',more=$('#sMore').value.trim();
+ const fs=SITE_FEATS.filter(f=>S.feats.includes(f[0])).map(f=>'- '+f[1]);
+ return `أنت Senior Front-end Developer ومصمم UI/UX محترف.
+ابنِ ${t[2]} لـ «${nm}» في ملف HTML واحد كامل (HTML + CSS + JavaScript جوه نفس الملف)، من غير أي مكتبات خارجية إلا Google Fonts.
+
+الجمهور: ${au}
+اللغة: ${S.lang}${S.lang.includes('عربي')?' (خط Cairo أو Tajawal، واتجاه صحيح)':''}
+الإحساس: ${$('#sMood').value} — اللون الأساسي ${$('#sC1').value} والثانوي ${$('#sC2').value}
+
+الوظيفة والأقسام:
+${t[3]}
+${more?'\nتفاصيل إضافية:\n'+more+'\n':''}
+المميزات المطلوبة:
+${fs.join('\n')||'- Responsive'}
+
+معايير الجودة:
+- كود منظم بتعليقات واضحة، ومتغيرات CSS للألوان والمسافات.
+- تصميم احترافي: هرمية خطوط واضحة، مسافات متناسقة، Hover states، وأنيميشن خفيف.
+- أي بيانات تجريبية تكون واضحة إنها مثال وسهل أغيّرها من مكان واحد في أول الـ JavaScript.
+- تحقق من المدخلات، ورسايل خطأ ونجاح ودودة، ومفيش أخطاء في الـ Console.
+- يشتغل بفتح الملف مباشرة في المتصفح.
+
+طريقة الشغل:
+١) اعرض الأول هيكل الصفحة والأقسام في نقاط واستنى موافقتي.
+٢) بعد الموافقة اكتب الملف كامل في Code block واحد.
+٣) في الآخر قولّي أعدّل إيه بسهولة (الاسم، الألوان، البيانات) واقترح ٣ تحسينات.`}
+function outS(){const x=buildS();$('#sOut').innerHTML=hl(x);$('#sCl').href=cla(x);$('#sGpt').href=gpt(x)}
+['#sName','#sAud','#sMore','#sC1','#sC2','#sMood'].forEach(s=>$(s).addEventListener('input',outS));
+$('#sCopy').onclick=()=>copy(buildS());$('#sSave').onclick=()=>toggleFav('موقع: '+($('#sName').value||SITE_TYPES.find(x=>x[0]===S.type)[2]),buildS(),'🧱 مواقع');
+function renderBuild(){$('#bList').innerHTML=BUILD_PROMPTS.map(p=>pcard(p[0],p[1],'🧱 مواقع و SaaS')).join('')}
+
+/* ---------- TOOLS ---------- */
+let tcat='all';const TCOL={chat:'#8b5cf6',research:'#0ea5e9',image:'#ec4899',video:'#f43f5e',audio:'#f59e0b',code:'#10b981',slides:'#6366f1',work:'#14b8a6',auto:'#f97316',data:'#3b82f6'};
+function toolLogo(u){const h=u.replace(/^https?:\/\//,'').split('/')[0];return 'https://www.google.com/s2/favicons?domain='+encodeURIComponent(h)+'&sz=128'}
+function renderTools(){const q=$('#tq').value.trim().toLowerCase(),en=LANG==='en',cn=c=>en?TOOLCAT_EN[c[0]]:c[2];
+ $('#tcats').innerHTML=`<button class="chip ${tcat==='all'?'on':''}" data-tc="all">🌐 ${en?'All':'الكل'} (${AR(TOOLS.length)})</button>`+TOOL_CATS.map(c=>`<button class="chip ${tcat===c[0]?'on':''}" data-tc="${c[0]}">${c[1]} ${cn(c)}</button>`).join('');
+ $$('#tcats [data-tc]').forEach(b=>b.onclick=()=>{tcat=b.dataset.tc;renderTools()});
+ const it=TOOLS.filter(t=>(tcat==='all'||t[1]===tcat)&&(!q||(t[0]+' '+t[3]+' '+t[4].join(' ')+' '+TOOL_CATS.find(c=>c[0]===t[1])[2]+' '+TR(t[3])+' '+t[4].map(TR).join(' ')+' '+TOOLCAT_EN[t[1]]).toLowerCase().includes(q)));
+ $('#tlist').innerHTML=it.length?it.map(t=>{const c=TOOL_CATS.find(x=>x[0]===t[1]);return `<div class="card hov tc"><div class="th"><div class="av" style="background:${TCOL[t[1]]}">${esc(t[0][0])}<img src="${toolLogo(t[2])}" alt="${esc(t[0])} logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><div><h3>${esc(t[0])}</h3><small>${esc(t[2].replace(/^https?:\/\/(www\.)?/,''))}</small></div></div><p>${esc(TR(t[3]))}</p><div class="tags"><span>${c[1]} ${cn(c)}</span>${t[4].map(g=>`<span>${esc(TR(g))}</span>`).join('')}</div><div class="acts" style="margin-top:6px"><a class="btn pr sm" href="${t[2]}" target="_blank" rel="noopener">${en?'Open tool ↗':'افتح الأداة ↗'}</a></div></div>`}).join(''):`<div class="empty">${en?'No tool with that name 🤔':'مفيش أداة بالاسم ده 🤔'}</div>`}
+$('#tq').oninput=renderTools;
+
+/* ---------- FAVS ---------- */
+function renderFavs(){$('#flist').innerHTML=favs.length?favs.map(f=>pcard(f.t,f.x,f.c)).join(''):`<div class="empty">لسه محفظتش حاجة — دوس ⭐ على أي برومبت يعجبك.<br><br><a class="btn pr" href="#prompts">تصفّح المكتبة</a></div>`}
+$('#fExp').onclick=()=>{if(!favs.length){toast('مفيش محفوظات');return}const b=new Blob([favs.map(f=>`### ${f.t}\n${f.x}\n`).join('\n---\n\n')],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-prompts-AI-ATLAS.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('#fClr').onclick=()=>{if(!favs.length)return;if(confirm('متأكد إنك عاوز تمسح كل المحفوظات؟')){favs=[];store.set('atlas-favs',favs);updFav();renderFavs()}};
+
+/* ---------- GLOBAL SEARCH ---------- */
+let sres=[],ssel=0;
+function openS(){openM('sp');$('#spI').value='';runS();setTimeout(()=>$('#spI').focus(),50)}
+function runS(){const q=$('#spI').value.trim().toLowerCase();sres=[];
+ if(q){PROMPTS.forEach(c=>c.p.forEach(p=>{if((p[0]+' '+p[1]+' '+c.n).toLowerCase().includes(q))sres.push({ic:c.ic,t:p[0],s:c.n,k:'برومبت',a:()=>openFill({t:p[0],x:p[1],cat:c.ic+' '+c.n})})}));
+  BUILD_PROMPTS.forEach(p=>{if((p[0]+' '+p[1]).toLowerCase().includes(q))sres.push({ic:'🧱',t:p[0],s:'بناء المواقع',k:'برومبت',a:()=>openFill({t:p[0],x:p[1],cat:'🧱 مواقع'})})});
+  TOOLS.forEach(t=>{if((t[0]+' '+t[3]+' '+t[4].join(' ')).toLowerCase().includes(q))sres.push({ic:'🧰',t:t[0],s:t[3],k:'أداة',a:()=>window.open(t[2],'_blank','noopener')})});
+  LESSONS.forEach(m=>m.sec.forEach(s=>{if((s[0]+' '+s[1]).toLowerCase().includes(q))sres.push({ic:m.ic,t:s[0],s:m.t,k:'درس',a:()=>{curMod=m.id;location.hash='learn';renderLearn()}})}));
+  GLOSS.forEach(g=>{if((g[0]+' '+g[1]).toLowerCase().includes(q))sres.push({ic:'📘',t:g[0],s:g[1],k:'مصطلح',a:()=>{curMod=null;location.hash='learn';renderLearn()}})})}
+ sres=sres.slice(0,40);ssel=0;drawS(q)}
+function drawS(q){$('#spR').innerHTML=!q?'<p style="color:var(--mu);padding:14px">اكتب أي كلمة: إيميل، فيديو، CV، هلوسة، n8n…</p>':sres.length?sres.map((r,i)=>`<button class="${i===ssel?'sel':''}" data-i="${i}"><span style="font-size:20px">${r.ic}</span><div><b>${esc(r.t)}</b><small>${esc(r.s.slice(0,80))}</small></div><em>${r.k}</em></button>`).join(''):'<p style="color:var(--mu);padding:14px">مفيش نتايج.</p>';
+ $$('#spR [data-i]').forEach(b=>b.onclick=()=>pickS(+b.dataset.i))}
+function pickS(i){const r=sres[i];if(!r)return;closeM('sp');r.a()}
+$('#spI').oninput=runS;
+$('#spI').onkeydown=e=>{if(e.key==='ArrowDown'){ssel=Math.min(sres.length-1,ssel+1);drawS(1)}else if(e.key==='ArrowUp'){ssel=Math.max(0,ssel-1);drawS(1)}else if(e.key==='Enter')pickS(ssel)};
+$('#sOpen').onclick=openS;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openS()}else if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openS()}else if(e.key==='Escape')$$('.md.on').forEach(m=>closeM(m.id))});
+
+/* ---------- ROUTER ---------- */
+let cur='home';const PAGES=['home','learn','prompts','wizard','sites','tools','favs'];
+function route(){const h=location.hash.slice(1);cur=PAGES.includes(h)?h:'home';
+ $$('section.pg').forEach(s=>s.classList.toggle('on',s.id==='p-'+cur));$$('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.p===cur));
+ $('#nav').classList.remove('open');if(cur==='favs')renderFavs();if(cur==='learn')renderLearn();scrollTo({top:0})}
+addEventListener('hashchange',route);
+$('#mBtn').onclick=()=>$('#nav').classList.toggle('open');
+addEventListener('scroll',()=>$('#toTop').classList.toggle('on',scrollY>600),{passive:true});
+$('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+/* ---------- START ---------- */
+applyTheme();renderHome();renderLearn();renderPrompts();renderW();renderSites();renderBuild();renderTools();updFav();route();setLang(LANG,true);
+
+</script>
+<script>
+/* ================= STUDY AGENT (local model via WebLLM) ================= */
+(()=>{
+const SYS='انت مساعد مذاكرة جوه موقع AI ATLAS. رد بالمصري ببساطة وباختصار (٣-٦ سطور)، بتشبيهات من الحياة. اعتمد على "محتوى الدروس" المرفق. لو الإجابة مش فيه قول كده صراحة وجاوب بحذر من معلوماتك العامة. متألفش أرقام أو مصادر أو أسماء. في الآخر اسأل سؤال تأكيد قصير.';
+const strip=h=>h.replace(/<br>/g,'\n').replace(/<[^>]+>/g,'');
+const norm=s=>s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const toks=s=>norm(s).split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2).map(w=>w.replace(/^(وال|بال|لل|ال)/,''));
+let DOCS=null,pin=null,eng=null,busy=0,hist=[];
+const docs=()=>DOCS||(DOCS=[...LESSONS.flatMap(m=>m.sec.map((s,i)=>{const x=strip(s[1]);return{m:m.id,i,t:s[0],x,k:new Set(toks(s[0]+' '+x))}})),...GLOSS.map(g=>({t:g[0],x:g[1],k:new Set(toks(g[0]+' '+g[1]))}))]);
+function ctx(q){const w=toks(q),rank=docs().map(d=>({d,s:w.reduce((a,t)=>a+(d.k.has(t)?1:0),0)+(pin&&d.m===pin.m&&d.i===pin.i?50:0)+(typeof curMod!=='undefined'&&curMod&&d.m===curMod?.5:0)})).filter(r=>r.s>0.5).sort((a,b)=>b.s-a.s).slice(0,4);
+ return rank.map(r=>`[${r.d.t}] ${r.d.x}`).join('\n\n').slice(0,3000)||'(مفيش درس مطابق)'}
+const M=$('#agM'),I=$('#agI');
+function fmt(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+function add(c,t){const e=document.createElement('div');e.className=c;e.innerHTML=c==='a'?fmt(t):esc(t);M.appendChild(e);M.scrollTop=M.scrollHeight;return e}
+const sync=()=>document.body.classList.toggle('in-learn',location.hash.slice(1)==='learn');
+addEventListener('hashchange',sync);sync();
+const open=()=>{$('#ag').classList.add('on');setTimeout(()=>I.focus(),50)};
+$('#agOpen').onclick=open;$('#agX').onclick=()=>$('#ag').classList.remove('on');
+add('s','اسأل عن أي حاجة مفهمتهاش في المذاكرة. ولو عاوز تثبّت درس معيّن، دوس "🤔 مفهمتش؟" جوه الدرس.');
+window.askAbout=(id,i)=>{const m=LESSONS.find(x=>x.id===id);pin={m:id,i};open();add('s','📌 اتثبّت الدرس: «'+m.sec[i][0]+'» — اسأل عن أي حاجة فيه.')};
+$('#agGo').onclick=async()=>{const st=$('#agSt'),go=$('#agGo');
+ try{if(!navigator.gpu||!(await navigator.gpu.requestAdapter()))throw 0}catch(e){st.textContent='متصفحك أو جهازك مش بيدعم WebGPU. استخدم زر «كمّل في Claude» بدله.';return}
+ const id=$('#agMd').value;go.disabled=true;st.textContent='بيجهّز…';
+ try{const w=await import('https://esm.run/@mlc-ai/web-llm@0.2.89');
+  eng=await w.CreateMLCEngine(id,{initProgressCallback:p=>{$('#agB').style.width=(p.progress*100)+'%';st.textContent='بيتحمّل… '+AR(Math.round(p.progress*100))+'٪'}});
+  $('#agS').style.display='none';add('s','✅ المساعد جاهز. اسأل!')}
+ catch(e){go.disabled=false;st.textContent='فشل التحميل (النت أو الذاكرة). جرّب موديل أخف أو «كمّل في Claude».'}};
+async function send(t){t=(t||I.value).trim();if(!t||busy)return;
+ if(!eng){toast('شغّل المساعد الأول 👆');return}
+ I.value='';add('u',t);const el=add('a','…');busy=1;let out='';
+ const recent=hist.filter(h=>h.role==='user').slice(-2).map(h=>h.content).join(' ')+' '+t;
+ try{const s=await eng.chat.completions.create({messages:[{role:'system',content:SYS+'\n\nمحتوى الدروس:\n'+ctx(recent)},...hist.slice(-6),{role:'user',content:t}],stream:true,temperature:.4,max_tokens:700});
+  for await(const c of s){out+=c.choices[0]?.delta?.content||'';el.innerHTML=fmt(out);M.scrollTop=M.scrollHeight}}
+ catch(e){out=out||'حصلت مشكلة في التشغيل. جرّب تاني أو استخدم «كمّل في Claude».';el.innerHTML=fmt(out)}
+ hist.push({role:'user',content:t},{role:'assistant',content:out});busy=0}
+$('#agSend').onclick=()=>send();
+I.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+document.querySelectorAll('.agc [data-q]').forEach(b=>b.onclick=()=>send(b.dataset.q));
+$('#agCl').onclick=()=>{const q=I.value.trim()||(hist.filter(h=>h.role==='user').pop()||{}).content||'';
+ window.open(cla(SYS+'\n\nمحتوى الدروس:\n'+ctx(q).slice(0,1500)+'\n\nسؤالي: '+q),'_blank','noopener')};
+})();
+</script>
+<script type="module">
+/* ================= FIREBASE AUTH GATE (Google + Email/Password) ================= */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup,
+  createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail,
+  updateProfile, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAmgIOpHLeM7uY_fg6cF38tmdESjka1gEw",
+  authDomain: "atlas-804fb.firebaseapp.com",
+  projectId: "atlas-804fb",
+  storageBucket: "atlas-804fb.firebasestorage.app",
+  messagingSenderId: "574125556901",
+  appId: "1:574125556901:web:5184a3aa392fc0358fb94c",
+  measurementId: "G-RK6K13YXD0"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+isSupported().then(ok => { if (ok) getAnalytics(app); }).catch(() => {});
+
+const $ = s => document.querySelector(s);
+const BODY = document.body, gate = $('#gate'), am = $('#am');
+const isAr = () => typeof LANG !== 'undefined' && LANG === 'ar';
+const T = (ar, en) => isAr() ? ar : en;
+
+/* --- bilingual labels --- */
+function applyLang() {
+  document.querySelectorAll('#am [data-ar],#gate [data-ar]').forEach(e => { e.textContent = isAr() ? e.dataset.ar : e.dataset.en; });
+  document.querySelectorAll('#gate [data-phar]').forEach(e => { e.placeholder = isAr() ? e.dataset.phar : e.dataset.phen; });
+  $('#gLn').textContent = $('#lnBtn').textContent;
+  const b = $('#authBtn'); b.setAttribute('aria-label', T('حسابي', 'My account')); b.title = b.getAttribute('aria-label');
+}
+$('#lnBtn').addEventListener('click', () => setTimeout(applyLang, 0));
+$('#gLn').onclick = () => $('#lnBtn').click();
+$('#gTh').onclick = () => $('#thBtn').click();
+
+/* --- account modal (signed-in only) --- */
+const closeAuth = () => am.classList.remove('on');
+$('#authBtn').onclick = () => { if (auth.currentUser) { am.classList.add('on'); applyLang(); } };
+$('#amX').onclick = closeAuth;
+am.addEventListener('mousedown', e => { if (e.target === am) closeAuth(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
+
+/* --- landing form --- */
+const msg = (t, type) => { const m = $('#amMsg'); m.textContent = t || ''; m.className = 'msg' + (type ? ' ' + type : ''); };
+function setMode(m) {
+  gate.dataset.mode = m; msg('');
+  $('#amPass').autocomplete = m === 'up' ? 'new-password' : 'current-password';
+}
+$('#amSwap').onclick = () => setMode(gate.dataset.mode === 'in' ? 'up' : 'in');
+
+function errText(e) {
+  const c = e && e.code || '';
+  const M = {
+    'auth/invalid-credential': ['الإيميل أو الباسورد غلط.', 'Wrong email or password.'],
+    'auth/wrong-password': ['الإيميل أو الباسورد غلط.', 'Wrong email or password.'],
+    'auth/user-not-found': ['مفيش حساب بالإيميل ده.', 'No account with this email.'],
+    'auth/email-already-in-use': ['الإيميل ده مسجّل قبل كده — جرّب تدخل.', 'This email is already registered — try signing in.'],
+    'auth/weak-password': ['الباسورد ضعيف — ٦ حروف على الأقل.', 'Password is too weak — use at least 6 characters.'],
+    'auth/invalid-email': ['صيغة الإيميل مش صحيحة.', 'That email address looks invalid.'],
+    'auth/missing-password': ['اكتب الباسورد.', 'Enter your password.'],
+    'auth/too-many-requests': ['محاولات كتير. استنى شوية وجرّب تاني.', 'Too many attempts. Wait a bit and try again.'],
+    'auth/network-request-failed': ['مشكلة في النت. جرّب تاني.', 'Network problem. Try again.'],
+    'auth/popup-blocked': ['المتصفح قفل نافذة جوجل. اسمح بالـ popups وجرّب تاني.', 'Your browser blocked the Google popup. Allow popups and retry.'],
+    'auth/unauthorized-domain': ['الدومين ده مش مضاف في Firebase (Authorized domains).', 'This domain is not in Firebase Authorized domains.'],
+    'auth/operation-not-allowed': ['الطريقة دي مش مفعّلة في Firebase Console.', 'This sign-in method is not enabled in the Firebase Console.']
+  };
+  if (M[c]) return T(M[c][0], M[c][1]);
+  return T('حصل خطأ: ', 'Error: ') + c;
+}
+const busy = on => { $('#amGo').disabled = on; $('#gBtn').disabled = on; };
+
+$('#gBtn').onclick = async () => {
+  busy(true); msg('');
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') msg(errText(e), 'err'); }
+  busy(false);
+};
+
+$('#amForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const email = $('#amEmail').value.trim(), pass = $('#amPass').value, up = gate.dataset.mode === 'up';
+  if (!email) { msg(T('اكتب الإيميل.', 'Enter your email.'), 'err'); return; }
+  if (!pass) { msg(T('اكتب الباسورد.', 'Enter your password.'), 'err'); return; }
+  busy(true); msg('');
+  try {
+    if (up) {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      const name = $('#amName').value.trim();
+      if (name) { await updateProfile(cred.user, { displayName: name }); renderUser(auth.currentUser); }
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+    }
+    $('#amPass').value = '';
+  } catch (e) { msg(errText(e), 'err'); }
+  busy(false);
+});
+
+$('#amForgot').onclick = async () => {
+  const email = $('#amEmail').value.trim();
+  if (!email) { msg(T('اكتب الإيميل الأول وبعدين دوس "نسيت الباسورد".', 'Enter your email first, then tap "Forgot password".'), 'err'); return; }
+  try { await sendPasswordResetEmail(auth, email); msg(T('بعتنالك لينك إعادة تعيين الباسورد على الإيميل ✓', 'Password reset link sent to your email ✓'), 'ok'); }
+  catch (e) { msg(errText(e), 'err'); }
+};
+
+$('#amOut').onclick = async () => { await signOut(auth); closeAuth(); };
+
+/* --- UI state --- */
+function avatar(el, u) {
+  el.textContent = '';
+  if (u.photoURL) { const i = document.createElement('img'); i.src = u.photoURL; i.alt = ''; i.referrerPolicy = 'no-referrer'; el.appendChild(i); }
+  else el.textContent = (u.displayName || u.email || '?').trim().charAt(0).toUpperCase();
+}
+function renderUser(u) {
+  const b = $('#authBtn');
+  if (u) {
+    b.classList.add('in'); b.innerHTML = '<span class="av"></span>'; avatar(b.firstChild, u);
+    avatar($('#amAv'), u);
+    $('#amUn').textContent = u.displayName || T('مستخدم', 'User');
+    $('#amUe').textContent = u.email || '';
+  } else {
+    b.classList.remove('in');
+    b.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
+  }
+  applyLang();
+}
+let first = true;
+onAuthStateChanged(auth, u => {
+  renderUser(u);
+  window.atlasUser = u || null;
+  window.dispatchEvent(new CustomEvent('atlas-auth', { detail: u || null }));
+  BODY.classList.remove('pending');
+  if (u) {
+    BODY.classList.remove('gated');
+    window.dispatchEvent(new Event('resize'));
+    if (!first) toast(T('أهلاً ' + (u.displayName || ''), 'Welcome ' + (u.displayName || '')));
+  } else {
+    BODY.classList.add('gated'); closeAuth(); scrollTo(0, 0);
+    if (!first) toast(T('اتسجّل خروج', 'Signed out'));
+  }
+  first = false;
+});
+applyLang();
+</script>
+<script>
+(function(){
+var N=[['📖','اتعلّم','Learn','دروس مبسّطة بالمصري، ومساعد مذاكرة جوه الموقع يشرح لك أي حاجة مفهمتهاش.','Simple lessons plus a study assistant inside the site that explains anything you missed.'],
+['📚','مكتبة البرومبتات','Prompt library','برومبتات جاهزة لكل شغلانة. انسخ، عدّل، وابدأ.','Ready-made prompts for every job. Copy, tweak, and go.'],
+['🪄','اعمل برومبتك','Build a prompt','جاوب على أسئلة بسيطة ويطلع لك برومبت كامل.','Answer a few simple questions and get a complete prompt.'],
+['🧱','ابنِ موقع / SaaS','Build a site / SaaS','برومبتات خطوة بخطوة لبناء موقعك أو منتجك.','Step-by-step prompts to build your site or product.'],
+['🧰','أدوات الـ AI','AI tools','دليل لأشهر الأدوات، وتعرف أنهي واحدة تناسب شغلك.','A guide to the most popular tools, and which one fits your work.']];
+var g=document.getElementById('gate'),d=document.getElementById('authDlg'),nd=[].slice.call(g.querySelectorAll('.nd')),cur=0,t=null,last=null;
+function ar(){return typeof LANG==='undefined'||LANG==='ar'}
+function show(i){cur=i;nd.forEach(function(n,k){n.classList.toggle('on',k===i)});var x=N[i],a=ar();document.getElementById('infT').textContent=x[0]+' '+(a?x[1]:x[2]);document.getElementById('infP').textContent=a?x[3]:x[4]}
+function stop(){clearInterval(t);t=null}
+nd.forEach(function(n,k){['mouseenter','focus','click'].forEach(function(ev){n.addEventListener(ev,function(){stop();show(k)})})});
+show(0);t=setInterval(function(){show((cur+1)%N.length)},3200);
+document.getElementById('lnBtn').addEventListener('click',function(){setTimeout(function(){show(cur)},0)});
+document.getElementById('gLn').addEventListener('click',function(){setTimeout(function(){show(cur)},0)});
+function open(m,from){last=from;g.dataset.mode=m;document.getElementById('amMsg').textContent='';document.getElementById('amPass').autocomplete=m==='up'?'new-password':'current-password';d.classList.add('on');setTimeout(function(){document.getElementById(m==='up'?'amName':'amEmail').focus()},60)}
+function close(){d.classList.remove('on');if(last)last.focus()}
+g.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.open,b)})});
+document.getElementById('gX').onclick=close;
+d.addEventListener('mousedown',function(e){if(e.target===d)close()});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on'))close()});
+addEventListener('atlas-auth',function(){d.classList.remove('on')});
+})();
+</script>
+</body></html>
