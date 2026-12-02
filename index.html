@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI ATLAS — The AI Atlas | ZYAD MAMDOUH</title>
+<title>AI ATLAS — أطلس الذكاء الاصطناعي | ZYAD MAMDOUH</title>
 <meta name="description" content="أطلس الذكاء الاصطناعي: شرح، مكتبة برومبتات لكل شغلانة، مُنشئ برومبت بالأسئلة، برومبتات بناء مواقع و SaaS، ودليل أدوات الـ AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -254,29 +254,54 @@ body:not(.in-learn) .ag{display:none!important}
 #authBtn.in{padding:0;overflow:hidden;border-color:var(--a)}
 #authBtn .av{width:100%;height:100%;border-radius:0;font-size:16px}
 
-/* ===== landing gate (redesigned) ===== */
-#gate{display:none;min-height:100vh;padding:0 20px 40px}
+/* ===== landing page (v3) ===== */
+#gate{display:none;position:relative;min-height:100vh;overflow:hidden;isolation:isolate}
 body.gated>*:not(#gate):not(.toast):not(.am):not(script){display:none!important}
 body.gated #gate{display:block}
 body.gated{overflow-x:hidden}
-.gw{max-width:1180px;margin:0 auto}
-.gtop{display:flex;justify-content:space-between;align-items:center;height:76px}
-.gtb{display:flex;gap:8px;align-items:center}
-.gtb .btn{padding:8px 18px;border-radius:11px}
 .gload{display:none;text-align:center;padding:120px 0}
 body.pending .gload{display:block}
 body.pending .gin{display:none}
 .spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--bd);border-top-color:var(--a);margin:0 auto;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-.gh{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;padding:30px 0 20px;min-height:calc(100vh - 250px)}
-.gh h1{font-size:clamp(40px,6.2vw,80px);font-weight:900;line-height:1.12;letter-spacing:-.01em}
-.gh p{color:var(--mu);font-size:18px;max-width:30em;margin-top:18px}
-.gcta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
-.gcta .btn{padding:14px 28px;font-size:16px;border-radius:14px}
-.map{border:1px solid var(--bd);border-radius:28px;padding:10px;overflow:hidden;background:radial-gradient(circle at 1px 1px,var(--bd) 1px,transparent 0) 0 0/22px 22px,var(--card);box-shadow:var(--sh)}
+/* background: grid + topo lines + glows */
+.gbg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.gbg .grid{position:absolute;inset:0;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:56px 56px;-webkit-mask:radial-gradient(70% 55% at 50% 30%,#000 20%,transparent 75%);mask:radial-gradient(70% 55% at 50% 30%,#000 20%,transparent 75%);opacity:.7}
+.gbg .topo{position:absolute;width:1400px;max-width:none;top:-260px;inset-inline-start:-380px;opacity:.55}
+.gbg .topo path{fill:none;stroke:color-mix(in srgb,var(--a) 35%,transparent);stroke-width:1}
+.gbg .gl{position:absolute;border-radius:50%;filter:blur(90px);opacity:.32;animation:gfl 16s ease-in-out infinite}
+.gbg .gl1{width:560px;height:560px;background:var(--a);top:-160px;inset-inline-end:-140px}
+.gbg .gl2{width:460px;height:460px;background:var(--b);top:420px;inset-inline-start:-160px;animation-delay:-6s;opacity:.22}
+.gbg .gl3{width:380px;height:380px;background:var(--c);top:1200px;inset-inline-end:10%;animation-delay:-11s;opacity:.16}
+@keyframes gfl{50%{transform:translate(40px,30px) scale(1.08)}}
+.gw{max-width:1200px;margin:0 auto;padding:0 22px}
+/* top bar */
+.gtop{position:sticky;top:12px;z-index:5;display:flex;justify-content:space-between;align-items:center;height:62px;margin-top:12px;padding:0 10px 0 14px;border:1px solid var(--bd);border-radius:18px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(16px)}
+.gtb{display:flex;gap:8px;align-items:center}
+.gtb .btn{padding:8px 18px;border-radius:11px;white-space:nowrap}
+.gcta .btn{white-space:nowrap}
+/* hero */
+.gh{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:64px 0 40px}
+.gbadge{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:99px;border:1px solid color-mix(in srgb,var(--a) 35%,transparent);background:color-mix(in srgb,var(--a) 10%,transparent);font-weight:800;font-size:13.5px}
+.gbadge i{font-style:normal;font-size:11.5px;color:#fff;background:var(--g);padding:2px 9px;border-radius:99px}
+.gh h1{font-size:clamp(44px,6.6vw,88px);font-weight:900;line-height:1.08;letter-spacing:-.02em;margin-top:22px}
+.gh h1 .gt{display:block;padding-bottom:.08em;background:linear-gradient(110deg,var(--a),var(--b) 45%,var(--c) 90%);-webkit-background-clip:text;background-clip:text;background-size:200% 100%;animation:gsh 8s ease-in-out infinite}
+@keyframes gsh{50%{background-position:100% 0}}
+.gh .lead{color:var(--mu);font-size:19px;max-width:31em;margin-top:20px}
+.gcta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;align-items:center}
+.gcta .btn{padding:15px 30px;font-size:16.5px;border-radius:14px}
+.gcta .btn.pr{box-shadow:0 14px 40px color-mix(in srgb,var(--a) 45%,transparent)}
+.gst{background:none;border:0;color:var(--mu);font-weight:800;padding:14px 6px;cursor:pointer;font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,var(--mu) 40%,transparent)}
+.gst:hover{color:var(--tx)}
+.gnum{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--bd)}
+.gnum b{display:block;font-size:32px;font-weight:900;line-height:1.1}
+.gnum span{color:var(--mu);font-size:13.5px;font-weight:700}
+/* hero visual */
+.gvis{position:relative}
+.map{position:relative;border:1px solid var(--bd);border-radius:30px;padding:10px;background:radial-gradient(circle at 1px 1px,var(--bd) 1px,transparent 0) 0 0/22px 22px,color-mix(in srgb,var(--card) 88%,transparent);box-shadow:var(--sh),0 0 0 1px color-mix(in srgb,var(--a) 10%,transparent),0 40px 120px -40px color-mix(in srgb,var(--a) 55%,transparent);backdrop-filter:blur(6px)}
 .map svg{display:block;width:100%;height:auto}
 .rings ellipse{fill:none;stroke:var(--bd)}
-.route{fill:none;stroke:url(#rg);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2.2s .2s ease-out forwards}
+.route{fill:none;stroke:url(#rg);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2.2s .2s ease-out forwards;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--b) 60%,transparent))}
 @keyframes dr{to{stroke-dashoffset:0}}
 .nd{cursor:pointer;outline:0;opacity:0;animation:ni .5s forwards;animation-delay:calc(.5s + var(--i)*.4s)}
 @keyframes ni{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -292,18 +317,67 @@ body.pending .gin{display:none}
 .inf{margin:6px 8px 8px;padding:16px 18px;border-radius:18px;background:var(--bg2);border:1px solid var(--bd);min-height:96px}
 .inf h3{font-size:19px;font-weight:900}
 .inf p{color:var(--mu);font-size:14.5px;margin-top:2px}
-.gband{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--mu);font-weight:700;font-size:15px;border-top:1px solid var(--bd);padding-top:22px}
-.gband b{color:var(--tx);margin-inline-end:6px}
-.gband s{padding:5px 14px;border:1px dashed var(--bd);border-radius:99px;opacity:.85}
-.gft{text-align:center;color:var(--fa);margin-top:30px;font-weight:700;letter-spacing:.08em;font-size:13px}
-.adlg .ac{animation:pop .25s ease-out}
+.fc{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1px solid var(--bd);background:color-mix(in srgb,var(--bg2) 85%,transparent);backdrop-filter:blur(12px);box-shadow:var(--sh);font-weight:800;font-size:13.5px;white-space:nowrap;animation:fcf 6s ease-in-out infinite}
+.fc small{display:block;color:var(--mu);font-weight:700;font-size:12px}
+.fc .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:var(--card2)}
+.fc.f1{top:8%;inset-inline-start:-34px}
+.fc.f2{top:44%;inset-inline-end:-34px;animation-delay:-3s}
+.fc .mtr{display:flex;gap:3px;margin-top:4px}.fc .mtr i{width:16px;height:5px;border-radius:3px;background:var(--ok)}
+@keyframes fcf{50%{transform:translateY(-10px)}}
+/* sections */
+.gsec{padding:70px 0 10px}
+.gsh{text-align:center;max-width:720px;margin:0 auto 34px}
+.gsh .kick{margin-bottom:12px}
+.gsh h2{font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.25;text-wrap:balance}
+.gsh p{color:var(--mu);font-size:17px;margin-top:8px}
+.gstn{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:st}
+.stn{position:relative;text-align:start;padding:22px 18px 20px;border-radius:20px;border:1px solid var(--bd);background:var(--card);cursor:pointer;transition:.3s;overflow:hidden}
+.stn::before{counter-increment:st;content:"0" counter(st);position:absolute;top:12px;inset-inline-end:16px;font-weight:900;font-size:30px;color:color-mix(in srgb,var(--tx) 8%,transparent)}
+.stn::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--g);transform:scaleX(0);transition:.35s}
+.stn:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--a) 50%,transparent);box-shadow:var(--sh)}
+.stn:hover::after{transform:none}
+.stn .em{font-size:30px;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 12%,transparent)}
+.stn h3{font-size:17.5px;font-weight:900;margin:14px 0 4px}
+.stn p{color:var(--mu);font-size:14px;line-height:1.75}
+.stn .go2{display:inline-block;margin-top:12px;font-size:13px;font-weight:800;color:var(--a)}
+/* before/after */
+.gba{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}
+.pp{border-radius:22px;padding:22px;border:1px solid var(--bd);background:var(--card);position:relative}
+.pp.bad{opacity:.9}
+.pp.good{background:linear-gradient(var(--card),var(--card)) padding-box,var(--g) border-box;border:1.5px solid transparent;box-shadow:0 30px 80px -40px color-mix(in srgb,var(--a) 60%,transparent)}
+.pp .hd2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pp .hd2 b{font-size:15px;font-weight:900}
+.pp .sc{font-weight:900;font-size:14px;padding:3px 12px;border-radius:99px;color:#fff}
+.pp.bad .sc{background:var(--bad)}.pp.good .sc{background:var(--ok)}
+.pp pre{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.9;background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.pp .res{margin-top:12px;color:var(--mu);font-size:14px}
+.gba .arw{display:grid;place-items:center;font-size:26px;color:var(--a);font-weight:900}
+/* band + final */
+.gband{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;color:var(--mu);font-weight:700;font-size:15px}
+.gband b{color:var(--tx);margin-inline-end:6px;font-size:16px}
+.gband s{padding:6px 16px;border:1px dashed var(--bd);border-radius:99px;text-decoration-color:var(--bad);text-decoration-thickness:2px}
+.gfin{margin:80px 0 20px;padding:56px 28px;border-radius:30px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(60% 120% at 50% 0%,color-mix(in srgb,var(--a) 30%,transparent),transparent 70%),var(--card);border:1px solid color-mix(in srgb,var(--a) 30%,transparent)}
+.gfin h2{text-wrap:balance;font-size:clamp(28px,4.4vw,48px);font-weight:900;line-height:1.25}
+.gfin p{color:var(--mu);font-size:17px;margin-top:8px}
+.gfin .gcta{justify-content:center}
+.gft{text-align:center;color:var(--fa);margin:26px 0 30px;font-weight:800;letter-spacing:.12em;font-size:13px}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:1000px){.gstn{grid-template-columns:repeat(2,1fr)}.gstn .stn:last-child{grid-column:1/-1}}
+@media(max-width:900px){.gh{grid-template-columns:1fr;gap:36px;padding-top:40px}.gba{grid-template-columns:1fr}.gba .arw{transform:rotate(90deg)}.fc.f1{inset-inline-start:-6px}}
+.gbadge span{text-wrap:balance}
+@media(max-width:560px){.gbadge{font-size:12.5px}.gtop{padding:0 8px}.gtop .logo{font-size:17px}.gtop .logo i{width:32px;height:32px}#gTh{display:none}.gnum{grid-template-columns:repeat(2,auto);gap:18px 34px}.gstn{grid-template-columns:1fr}.fc{display:none}.gtop .btn.pr{padding:8px 12px}.gcta .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.route{animation:none;stroke-dashoffset:0}.nd{animation:none;opacity:1}.nd.on .h,.fc,.gbg .gl,.gh h1 .gt{animation:none}.rv{opacity:1;transform:none;transition:none}}
+/* ===== sign-in dialog ===== */
+.adlg .ac{max-width:420px;animation:pop .25s ease-out}
 @keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}}
-.gate .ac,#gate .ac{max-width:420px}
-@media(max-width:900px){.gh{grid-template-columns:1fr;min-height:0;gap:28px}}
-@media(prefers-reduced-motion:reduce){.route{animation:none;stroke-dashoffset:0}.nd{animation:none;opacity:1}.nd.on .h,.adlg .ac{animation:none}}
+.ac .sync{font-size:13px;color:var(--mu);margin:-6px 0 14px}
+@media(prefers-reduced-motion:reduce){.adlg .ac{animation:none}}
 </style>
 </head>
 <body class="gated pending">
+<script>try{localStorage.removeItem('atlas-guest');if(sessionStorage.getItem('atlas-guest'))document.body.className=''}catch(e){}</script>
 <header><div class="wrap hd">
   <button class="ib menu" id="mBtn" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="logo" href="#home"><i>✦</i><span>AI <span class="gt">ATLAS</span></span></a>
@@ -428,42 +502,95 @@ body.pending .gin{display:none}
   <div id="amUser">
    <h3 data-ar="حسابي" data-en="My account">حسابي</h3>
    <div class="me"><div class="av" id="amAv"></div><div><b id="amUn"></b><small id="amUe" dir="ltr"></small></div></div>
+   <p class="sync" id="amSync" data-ar="☁️ محفوظاتك وتقدّمك في المذاكرة بيتحفظوا على حسابك." data-en="☁️ Your saved prompts and study progress are synced to your account.">☁️ محفوظاتك وتقدّمك في المذاكرة بيتحفظوا على حسابك.</p>
    <button class="btn" id="amOut" type="button" data-ar="تسجيل الخروج" data-en="Sign out">تسجيل الخروج</button>
   </div>
  </div>
 </div>
-<section id="gate" data-mode="in" aria-label="AI ATLAS">
+<section id="gate" aria-label="AI ATLAS">
+ <div class="gbg" aria-hidden="true"><div class="grid"></div><svg class="topo" viewBox="0 0 1400 1040"><path d="M775,520 L777,525 L779,530 L779,535 L778,540 L776,545 L772,550 L766,553 L760,556 L753,558 L746,560 L740,561 L733,561 L727,562 L722,564 L717,565 L712,567 L706,569 L700,571 L694,573 L687,573 L680,574 L673,573 L667,571 L661,569 L655,566 L650,563 L646,559 L641,556 L637,552 L633,548 L630,544 L627,539 L625,534 L625,530 L625,525 L627,520 L630,516 L633,511 L636,508 L639,504 L642,500 L644,497 L645,492 L647,488 L649,483 L651,478 L655,473 L659,469 L665,466 L671,463 L678,462 L686,462 L693,463 L700,464 L707,466 L713,469 L718,471 L724,473 L729,474 L735,476 L740,479 L745,481 L750,484 L754,487 L758,491 L761,495 L764,499 L766,503 L768,507 L771,511 L773,515 L775,520Z"/><path d="M813,520 L812,527 L811,534 L809,541 L806,548 L802,554 L798,561 L792,566 L784,571 L776,575 L767,578 L758,580 L749,581 L740,582 L732,584 L725,586 L717,588 L709,592 L700,595 L691,598 L680,601 L670,602 L659,602 L648,600 L639,596 L631,591 L624,585 L619,578 L615,571 L612,564 L610,558 L607,551 L605,545 L602,539 L600,533 L598,526 L597,520 L597,513 L598,507 L600,501 L603,495 L607,489 L611,483 L615,477 L619,471 L623,465 L628,458 L634,452 L641,446 L649,441 L658,438 L669,436 L679,435 L690,437 L700,439 L709,443 L718,447 L725,452 L733,456 L740,459 L747,461 L755,464 L763,466 L772,468 L781,471 L789,475 L797,480 L803,485 L808,492 L811,499 L812,506 L813,513 L813,520Z"/><path d="M852,520 L847,529 L840,538 L833,546 L827,553 L821,561 L815,568 L809,575 L803,582 L796,589 L788,595 L778,601 L768,605 L758,609 L746,612 L735,615 L724,617 L712,619 L700,622 L687,624 L674,626 L660,627 L646,626 L633,624 L620,620 L609,613 L601,605 L594,596 L590,586 L588,577 L586,567 L585,559 L584,550 L581,543 L577,536 L573,528 L568,520 L564,511 L560,502 L559,493 L560,483 L564,474 L569,466 L577,458 L585,451 L595,444 L605,438 L615,433 L626,428 L638,424 L649,420 L662,417 L674,416 L687,416 L700,417 L712,420 L723,425 L734,429 L743,434 L753,439 L762,442 L772,446 L783,449 L795,452 L808,455 L820,459 L832,465 L843,472 L851,481 L855,490 L857,500 L856,510 L852,520Z"/><path d="M888,520 L880,531 L870,542 L860,551 L849,559 L840,567 L832,575 L825,583 L820,592 L814,602 L807,612 L799,622 L790,632 L778,640 L764,646 L749,651 L733,653 L716,654 L700,653 L684,652 L668,650 L653,647 L638,643 L623,639 L609,634 L595,628 L584,620 L574,611 L567,601 L561,590 L558,579 L556,568 L553,558 L551,549 L547,539 L542,530 L536,520 L530,509 L524,498 L520,485 L519,472 L521,460 L527,448 L537,438 L550,429 L565,423 L581,418 L598,415 L614,412 L629,410 L643,408 L657,406 L671,403 L686,401 L700,400 L715,399 L729,400 L744,402 L758,405 L771,410 L785,415 L797,420 L810,426 L823,431 L836,438 L850,444 L863,452 L875,461 L884,472 L891,483 L894,495 L893,508 L888,520Z"/><path d="M913,520 L909,533 L901,546 L892,557 L881,567 L870,577 L860,587 L851,596 L844,607 L836,618 L829,631 L820,644 L810,657 L796,668 L780,678 L762,685 L741,689 L721,689 L700,686 L680,681 L662,673 L646,665 L631,657 L616,649 L602,642 L588,635 L574,628 L560,621 L547,612 L535,603 L525,593 L516,582 L510,570 L504,558 L500,545 L497,533 L493,520 L490,507 L487,493 L486,479 L486,464 L490,449 L497,435 L507,423 L522,412 L539,404 L559,399 L579,396 L600,395 L619,394 L636,394 L653,393 L668,391 L684,388 L700,384 L717,379 L735,376 L755,373 L774,373 L794,375 L812,380 L829,387 L844,396 L857,407 L869,418 L879,430 L888,442 L897,454 L904,466 L910,479 L914,493 L915,506 L913,520Z"/><path d="M928,520 L930,534 L930,549 L927,564 L922,578 L914,592 L905,605 L893,618 L882,630 L869,642 L856,654 L842,666 L827,679 L810,691 L791,701 L770,709 L747,714 L724,715 L700,712 L677,705 L657,696 L638,685 L622,674 L608,663 L593,653 L579,644 L564,637 L547,630 L528,624 L509,616 L490,607 L473,596 L459,583 L449,569 L442,553 L439,536 L440,520 L444,504 L449,488 L456,473 L463,458 L472,443 L482,429 L494,416 L508,404 L524,393 L543,385 L563,379 L583,375 L604,372 L625,371 L644,369 L663,368 L681,365 L700,361 L720,355 L742,350 L765,346 L789,344 L814,344 L837,349 L859,356 L877,368 L892,382 L902,398 L909,415 L913,431 L916,448 L918,463 L920,478 L923,492 L926,506 L928,520Z"/><path d="M944,520 L951,536 L957,553 L962,571 L965,589 L963,608 L956,626 L945,643 L929,659 L911,672 L890,683 L867,692 L844,700 L821,707 L798,714 L774,719 L750,723 L725,725 L700,724 L676,721 L652,715 L630,707 L611,697 L592,686 L576,675 L559,665 L542,656 L523,647 L503,639 L480,631 L458,621 L435,609 L415,595 L399,578 L389,559 L386,540 L388,520 L397,501 L410,483 L425,467 L442,452 L459,439 L475,426 L489,414 L503,401 L517,389 L532,376 L548,364 L566,353 L586,344 L608,337 L630,332 L653,329 L676,326 L700,324 L724,322 L749,321 L774,320 L801,321 L827,323 L854,329 L878,337 L899,349 L916,364 L929,382 L936,401 L939,421 L939,440 L938,458 L936,474 L937,490 L939,505 L944,520Z"/><path d="M979,520 L984,538 L991,557 L998,578 L1003,599 L1004,622 L1000,645 L989,666 L972,684 L949,699 L922,711 L893,718 L862,722 L832,724 L803,724 L776,724 L750,725 L725,726 L700,727 L675,729 L649,729 L623,728 L597,724 L572,718 L548,710 L526,699 L504,688 L484,676 L464,663 L444,649 L423,635 L404,619 L385,602 L370,584 L359,563 L354,542 L355,520 L363,499 L377,479 L395,461 L417,446 L438,432 L459,420 L478,408 L494,396 L508,382 L521,366 L535,350 L550,333 L568,317 L590,302 L614,290 L642,282 L671,278 L700,278 L729,281 L757,286 L784,294 L810,302 L836,311 L860,320 L883,331 L905,344 L925,358 L942,374 L955,392 L964,410 L969,430 L972,449 L973,467 L973,485 L975,503 L979,520Z"/><path d="M1039,520 L1040,541 L1040,563 L1039,585 L1037,608 L1033,632 L1025,655 L1013,678 L995,698 L971,715 L943,729 L911,737 L878,742 L844,742 L811,740 L781,737 L753,735 L726,734 L700,735 L673,739 L645,743 L615,748 L583,750 L551,751 L518,747 L487,739 L459,726 L435,711 L415,692 L399,672 L386,651 L375,629 L366,608 L358,586 L352,564 L348,542 L347,520 L351,498 L359,477 L371,457 L387,438 L406,421 L426,406 L446,392 L465,378 L482,363 L498,347 L515,329 L532,310 L552,291 L575,272 L602,256 L632,244 L666,238 L700,237 L734,242 L766,252 L794,266 L820,282 L843,299 L864,315 L884,331 L904,345 L925,358 L945,372 L966,386 L985,402 L1002,419 L1016,437 L1026,457 L1033,478 L1037,499 L1039,520Z"/><path d="M1113,520 L1109,546 L1101,571 L1088,595 L1072,618 L1055,639 L1037,660 L1017,680 L996,699 L973,717 L947,732 L919,745 L888,755 L856,761 L823,764 L791,765 L760,764 L730,763 L700,764 L670,765 L639,769 L606,773 L570,777 L533,778 L494,776 L457,770 L423,758 L394,740 L372,718 L356,693 L348,666 L345,639 L346,613 L348,588 L351,564 L352,542 L353,520 L352,498 L352,476 L354,453 L358,430 L366,408 L379,386 L395,366 L414,347 L436,330 L459,313 L483,297 L508,281 L535,265 L563,250 L594,236 L628,225 L663,218 L700,216 L736,220 L771,230 L803,244 L830,262 L854,282 L874,302 L893,321 L912,338 L931,353 L954,367 L979,379 L1006,393 L1034,408 L1060,426 L1082,446 L1099,469 L1110,494 L1113,520Z"/><path d="M1172,520 L1168,549 L1155,578 L1134,604 L1108,627 L1078,647 L1048,665 L1019,681 L992,696 L967,712 L943,728 L919,745 L894,762 L866,777 L837,790 L805,801 L771,808 L736,812 L700,814 L664,814 L629,812 L592,809 L555,806 L518,801 L480,795 L442,785 L407,771 L376,754 L350,731 L332,706 L321,678 L318,648 L320,620 L326,592 L334,566 L340,543 L344,520 L343,498 L340,474 L334,449 L330,423 L328,395 L331,367 L341,339 L358,313 L381,291 L411,272 L444,257 L480,245 L517,237 L553,230 L590,225 L627,221 L663,219 L700,218 L736,220 L772,225 L807,233 L839,246 L868,261 L894,278 L917,297 L939,315 L961,332 L984,348 L1010,364 L1038,379 L1068,396 L1098,416 L1126,438 L1149,463 L1165,491 L1172,520Z"/><path d="M1194,520 L1193,551 L1182,581 L1163,609 L1136,634 L1104,655 L1069,673 L1035,689 L1002,703 L974,717 L948,733 L925,751 L902,771 L877,794 L850,816 L818,836 L782,853 L742,865 L700,871 L657,871 L616,865 L576,854 L538,840 L503,824 L470,807 L438,789 L408,770 L380,750 L354,729 L331,706 L313,681 L300,654 L293,627 L290,599 L292,572 L295,546 L298,520 L300,495 L300,469 L297,442 L294,414 L292,383 L293,351 L301,319 L316,288 L340,261 L372,239 L411,222 L454,213 L498,209 L543,210 L586,213 L626,218 L664,223 L700,226 L735,228 L771,230 L808,231 L845,234 L882,239 L918,248 L952,260 L984,276 L1013,294 L1040,314 L1065,336 L1089,358 L1112,382 L1135,406 L1156,432 L1174,460 L1188,489 L1194,520Z"/><path d="M1186,520 L1183,550 L1176,580 L1165,610 L1148,637 L1126,663 L1099,686 L1069,706 L1038,724 L1007,741 L978,758 L950,777 L922,797 L894,819 L863,843 L829,866 L790,887 L747,903 L700,912 L652,914 L605,907 L561,893 L522,872 L488,847 L459,821 L434,794 L411,768 L389,744 L366,722 L341,701 L316,679 L291,657 L268,633 L249,607 L234,579 L225,550 L222,520 L223,490 L227,460 L234,430 L242,400 L252,370 L264,339 L280,308 L300,278 L326,251 L358,227 L397,208 L440,196 L486,190 L533,190 L579,195 L622,203 L662,211 L700,218 L736,223 L773,224 L811,223 L852,220 L895,218 L941,219 L987,225 L1031,236 L1070,253 L1104,276 L1131,303 L1151,332 L1165,364 L1174,396 L1180,427 L1184,459 L1186,489 L1186,520Z"/><path d="M1173,520 L1165,549 L1159,578 L1154,608 L1149,638 L1142,668 L1130,699 L1113,728 L1091,756 L1063,781 L1031,804 L996,824 L959,842 L920,860 L880,876 L838,892 L795,906 L748,918 L700,925 L651,927 L602,922 L555,910 L513,890 L476,866 L446,837 L421,807 L399,778 L380,751 L359,726 L336,704 L308,683 L277,662 L243,640 L210,615 L180,586 L156,554 L141,520 L137,485 L143,449 L157,415 L179,384 L206,354 L236,327 L268,302 L300,278 L333,256 L367,235 L404,215 L443,199 L484,186 L527,178 L571,174 L615,174 L658,178 L700,182 L740,187 L781,190 L822,192 L866,192 L912,192 L962,194 L1013,199 L1063,209 L1110,225 L1150,248 L1181,277 L1202,311 L1212,348 L1213,386 L1207,422 L1196,457 L1184,489 L1173,520Z"/></svg><i class="gl gl1"></i><i class="gl gl2"></i><i class="gl gl3"></i></div>
  <div class="gw">
   <div class="gtop">
    <span class="logo"><i>✦</i><span>AI <span class="gt">ATLAS</span></span></span>
    <span class="gtb"><button class="ib lnb" id="gLn" type="button" aria-label="Language">EN</button><button class="ib" id="gTh" type="button" aria-label="Theme">🌓</button><button class="btn pr" type="button" data-open="in" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</button></span>
   </div>
-  <div class="gload" id="gLoad"><div class="spin"></div><p id="gErr" style="display:none;color:var(--bad);font-weight:700" data-ar="تعذّر الاتصال بالخدمة. اتأكد من النت وحدّث الصفحة." data-en="Couldn’t reach the service. Check your connection and reload.">تعذّر الاتصال بالخدمة. اتأكد من النت وحدّث الصفحة.</p></div>
+  <div class="gload" id="gLoad"><div class="spin"></div></div>
   <div class="gin">
+   <!-- HERO -->
    <div class="gh">
     <div>
-     <h1 data-ar="خريطتك للذكاء الاصطناعي" data-en="Your map to artificial intelligence">خريطتك للذكاء الاصطناعي</h1>
-     <p data-ar="اتعلّم الـ AI بشرح مبسّط بالمصري، واكتب البرومبت الصح، واختار الأداة المناسبة، وابنِ موقعك أو الـ SaaS بتاعك — كله في مكان واحد." data-en="Learn AI with simple explanations, write the right prompt, pick the right tool, and build your site or SaaS — all in one place.">اتعلّم الـ AI بشرح مبسّط بالمصري، واكتب البرومبت الصح، واختار الأداة المناسبة، وابنِ موقعك أو الـ SaaS بتاعك — كله في مكان واحد.</p>
-     <div class="gcta"><button class="btn pr" type="button" data-open="up" data-ar="إنشاء حساب" data-en="Create account">إنشاء حساب</button><button class="btn" type="button" data-open="in" data-ar="عندي حساب" data-en="I have an account">عندي حساب</button></div>
+     <span class="gbadge"><i data-ar="جديد" data-en="New">جديد</i><span data-ar="مساعد مذاكرة بيشرحلك أي حاجة مفهمتهاش" data-en="A study assistant that explains anything you missed">مساعد مذاكرة بيشرحلك أي حاجة مفهمتهاش</span></span>
+     <h1><span data-ar="خريطتك" data-en="Your map to">خريطتك</span> <span class="gt" data-ar="للذكاء الاصطناعي" data-en="artificial intelligence">للذكاء الاصطناعي</span></h1>
+     <p class="lead" data-ar="اتعلّم الـ AI بشرح مبسّط بالمصري، واكتب البرومبت الصح، واختار الأداة المناسبة، وابنِ موقعك أو الـ SaaS بتاعك — كله في مكان واحد." data-en="Learn AI with simple explanations, write the right prompt, pick the right tool, and build your site or SaaS — all in one place.">اتعلّم الـ AI بشرح مبسّط بالمصري، واكتب البرومبت الصح، واختار الأداة المناسبة، وابنِ موقعك أو الـ SaaS بتاعك — كله في مكان واحد.</p>
+     <div class="gcta"><button class="btn pr" type="button" data-open="up" data-ar="ابدأ مجانًا" data-en="Start for free">ابدأ مجانًا</button><button class="btn" type="button" data-open="in" data-ar="عندي حساب" data-en="I have an account">عندي حساب</button><button class="gst" type="button" data-guest data-ar="تصفّح من غير حساب ←" data-en="Browse without an account →">تصفّح من غير حساب ←</button></div>
+     <div class="gnum">
+      <div><b class="gt" data-n="prompts">0</b><span data-ar="برومبت جاهز" data-en="Ready prompts">برومبت جاهز</span></div>
+      <div><b class="gt" data-n="tools">0</b><span data-ar="أداة AI" data-en="AI tools">أداة AI</span></div>
+      <div><b class="gt" data-n="lessons">0</b><span data-ar="جلسات مذاكرة" data-en="Study sessions">جلسات مذاكرة</span></div>
+      <div><b class="gt" data-n="terms">0</b><span data-ar="مصطلح مشروح" data-en="Terms explained">مصطلح مشروح</span></div>
+     </div>
     </div>
-    <div class="map">
-     <svg viewBox="0 0 480 440" role="img" aria-label="AI Atlas map"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+    <div class="gvis">
+     <div class="fc f1"><span class="ic">🎯</span><div><span data-ar="قوة البرومبت ٥/٥" data-en="Prompt strength 5/5">قوة البرومبت ٥/٥</span><div class="mtr"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+     <div class="fc f2"><span class="ic">📋</span><div><span data-ar="اتنسخ ✓" data-en="Copied ✓">اتنسخ ✓</span><small data-ar="إيميل رسمي لعميل" data-en="Formal email to a client">إيميل رسمي لعميل</small></div></div>
+     <div class="map"><svg viewBox="0 0 480 440" role="img" aria-label="AI Atlas map"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
       <g class="rings"><ellipse cx="240" cy="220" rx="80" ry="60"/><ellipse cx="240" cy="220" rx="150" ry="115"/><ellipse cx="240" cy="220" rx="225" ry="175"/></g>
       <path class="route" pathLength="1" d="M80 360C130 340 170 330 200 270S70 220 120 160S240 100 300 120S410 170 400 250"/>
       <g class="nd" style="--i:0" data-i="0" tabindex="0" role="button" aria-label="اتعلّم"><circle class="h" cx="80" cy="360" r="26"/><circle class="b" cx="80" cy="360" r="26"/><text class="e" x="80" y="360">📖</text><text class="l" x="80" y="406" data-ar="اتعلّم" data-en="Learn">اتعلّم</text></g><g class="nd" style="--i:1" data-i="1" tabindex="0" role="button" aria-label="مكتبة البرومبتات"><circle class="h" cx="200" cy="270" r="26"/><circle class="b" cx="200" cy="270" r="26"/><text class="e" x="200" y="270">📚</text><text class="l" x="200" y="316" data-ar="مكتبة البرومبتات" data-en="Prompt library">مكتبة البرومبتات</text></g><g class="nd" style="--i:2" data-i="2" tabindex="0" role="button" aria-label="اعمل برومبتك"><circle class="h" cx="120" cy="160" r="26"/><circle class="b" cx="120" cy="160" r="26"/><text class="e" x="120" y="160">🪄</text><text class="l" x="120" y="206" data-ar="اعمل برومبتك" data-en="Build a prompt">اعمل برومبتك</text></g><g class="nd" style="--i:3" data-i="3" tabindex="0" role="button" aria-label="ابنِ موقع / SaaS"><circle class="h" cx="300" cy="120" r="26"/><circle class="b" cx="300" cy="120" r="26"/><text class="e" x="300" y="120">🧱</text><text class="l" x="300" y="166" data-ar="ابنِ موقع / SaaS" data-en="Build a site / SaaS">ابنِ موقع / SaaS</text></g><g class="nd" style="--i:4" data-i="4" tabindex="0" role="button" aria-label="أدوات الـ AI"><circle class="h" cx="400" cy="250" r="26"/><circle class="b" cx="400" cy="250" r="26"/><text class="e" x="400" y="250">🧰</text><text class="l" x="400" y="296" data-ar="أدوات الـ AI" data-en="AI tools">أدوات الـ AI</text></g>
      </svg>
-     <div class="inf" aria-live="polite"><h3 id="infT"></h3><p id="infP"></p></div>
+      <div class="inf" aria-live="polite"><h3 id="infT"></h3><p id="infP"></p></div>
+     </div>
     </div>
    </div>
-   <div class="gband"><b data-ar="بدل ما…" data-en="Instead of…">بدل ما…</b><s data-ar="تفتح ١٠٠ تاب" data-en="Opening 100 tabs">تفتح ١٠٠ تاب</s><s data-ar="تجرّب برومبت ضعيف" data-en="Trying weak prompts">تجرّب برومبت ضعيف</s><s data-ar="تحتار في اختيار الأداة" data-en="Guessing which tool fits">تحتار في اختيار الأداة</s><s data-ar="تذاكر من غير ترتيب" data-en="Studying without order">تذاكر من غير ترتيب</s></div>
-   <p class="gft">ZYAD MAMDOUH</p>
+
+   <!-- STATIONS -->
+   <div class="gsec rv">
+    <div class="gsh"><span class="kick" data-ar="✦ رحلتك في ٥ محطات" data-en="✦ Your journey in 5 stops">✦ رحلتك في ٥ محطات</span><h2 data-ar="كل اللي محتاجه عشان تشتغل بالـ AI صح" data-en="Everything you need to work with AI properly">كل اللي محتاجه عشان تشتغل بالـ AI صح</h2><p data-ar="دوس على أي محطة وجرّبها دلوقتي." data-en="Tap any stop and try it right now.">دوس على أي محطة وجرّبها دلوقتي.</p></div>
+    <div class="gstn" id="gStn"></div>
+   </div>
+
+   <!-- BEFORE / AFTER -->
+   <div class="gsec rv">
+    <div class="gsh"><span class="kick" data-ar="🎯 الفرق في البرومبت" data-en="🎯 The prompt makes the difference">🎯 الفرق في البرومبت</span><h2 data-ar="نفس الأداة.. نتيجة مختلفة تمامًا" data-en="Same tool.. a completely different result">نفس الأداة.. نتيجة مختلفة تمامًا</h2><p data-ar="الموقع بيعلّمك تكتب البرومبت التاني بدل الأول — وبيكتبه معاك لو حابب." data-en="The site teaches you to write the second prompt instead of the first — and writes it with you if you like.">الموقع بيعلّمك تكتب البرومبت التاني بدل الأول — وبيكتبه معاك لو حابب.</p></div>
+    <div class="gba">
+     <div class="pp bad"><div class="hd2"><b data-ar="❌ برومبت عادي" data-en="❌ A typical prompt">❌ برومبت عادي</b><span class="sc">٢/١٠</span></div><pre data-ar="اكتبلي عن التسويق" data-en="Write me something about marketing">اكتبلي عن التسويق</pre><p class="res" data-ar="النتيجة: كلام عام وطويل، مالوش علاقة بشغلك." data-en="Result: long, generic text that has nothing to do with your work.">النتيجة: كلام عام وطويل، مالوش علاقة بشغلك.</p></div>
+     <div class="arw">←</div>
+     <div class="pp good"><div class="hd2"><b data-ar="✅ برومبت بإطار CLEAR" data-en="✅ A CLEAR prompt">✅ برومبت بإطار CLEAR</b><span class="sc">١٠/١٠</span></div><pre data-ar="اتصرف كخبير تسويق.
+المهمة: ٥ بوستات فيسبوك لكافيه جديد جنب الجامعة.
+الجمهور: طلبة ١٨–٢٤ سنة.
+القيود: عامية مصرية · من غير مبالغة.
+الشكل: جدول (Hook · Caption · CTA)." data-en="Act as a marketing expert.
+Task: 5 Facebook posts for a new café next to the university.
+Audience: students aged 18–24.
+Constraints: casual tone · no exaggeration.
+Format: a table (Hook · Caption · CTA).">اتصرف كخبير تسويق.
+المهمة: ٥ بوستات فيسبوك لكافيه جديد جنب الجامعة.
+الجمهور: طلبة ١٨–٢٤ سنة.
+القيود: عامية مصرية · من غير مبالغة.
+الشكل: جدول (Hook · Caption · CTA).</pre><p class="res" data-ar="النتيجة: رد جاهز تنسخه وتنزّله على طول." data-en="Result: a ready answer you can copy and post right away.">النتيجة: رد جاهز تنسخه وتنزّله على طول.</p></div>
+    </div>
+   </div>
+
+   <!-- INSTEAD OF -->
+   <div class="gsec rv"><div class="gband"><b data-ar="مش هتحتاج تاني…" data-en="No more…">مش هتحتاج تاني…</b><s data-ar="تفتح ١٠٠ تاب" data-en="Opening 100 tabs">تفتح ١٠٠ تاب</s><s data-ar="تجرّب برومبت ضعيف" data-en="Trying weak prompts">تجرّب برومبت ضعيف</s><s data-ar="تحتار في اختيار الأداة" data-en="Guessing which tool fits">تحتار في اختيار الأداة</s><s data-ar="تذاكر من غير ترتيب" data-en="Studying without order">تذاكر من غير ترتيب</s></div></div>
+
+   <!-- FINAL CTA -->
+   <div class="gfin rv">
+    <h2 data-ar="جاهز تبدأ رحلتك مع الـ AI؟" data-en="Ready to start your AI journey?">جاهز تبدأ رحلتك مع الـ AI؟</h2>
+    <p data-ar="اعمل حساب مجاني، ومحفوظاتك وتقدّمك هيتحفظوا معاك على أي جهاز." data-en="Create a free account and your saved prompts and progress follow you on any device.">اعمل حساب مجاني، ومحفوظاتك وتقدّمك هيتحفظوا معاك على أي جهاز.</p>
+    <div class="gcta"><button class="btn pr" type="button" data-open="up" data-ar="ابدأ مجانًا" data-en="Start for free">ابدأ مجانًا</button><button class="gst" type="button" data-guest data-ar="تصفّح من غير حساب ←" data-en="Browse without an account →">تصفّح من غير حساب ←</button></div>
+   </div>
+   <p class="gft">ZYAD MAMDOUH · AI ATLAS</p>
   </div>
-  <div class="am adlg" id="authDlg" role="dialog" aria-modal="true" aria-label="Sign in">
+ </div>
+</section>
+<script>setTimeout(function(){document.body.classList.remove('pending')},3500)</script>
+<div class="am adlg" id="authDlg" data-mode="in" role="dialog" aria-modal="true" aria-label="Sign in">
    <div class="ac">
     <button class="ib x" id="gX" type="button" aria-label="إغلاق">✕</button>
     <div id="amGuest">
      <h3 id="gT"><span data-m="in" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</span><span data-m="up" data-ar="إنشاء حساب جديد" data-en="Create account">إنشاء حساب جديد</span></h3>
-     <p class="sub" data-ar="سجّل دخولك عشان تفتح الموقع." data-en="Sign in to open the site.">سجّل دخولك عشان تفتح الموقع.</p>
+     <p class="sub" id="amSub"></p>
      <button class="btn gbtn" id="gBtn" type="button">
     <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
     <span data-ar="المتابعة بحساب جوجل" data-en="Continue with Google">المتابعة بحساب جوجل</span>
@@ -491,9 +618,6 @@ body.pending .gin{display:none}
     </div>
    </div>
   </div>
- </div>
-</section>
-<script>setTimeout(function(){if(document.body.classList.contains('pending')){var e=document.getElementById('gErr');if(e)e.style.display='block';var s=document.querySelector('#gLoad .spin');if(s)s.style.display='none'}},9000)</script>
 <div class="toast" id="toast"></div>
 <button class="ib totop" id="toTop" aria-label="لفوق">↑</button>
 
@@ -566,7 +690,7 @@ const PROMPTS=[
 {id:'code',ic:'🧑‍💻',n:'البرمجة والكود',p:[
 ['اشرح الكود','اشرح الكود ده سطر بسطر لمبتدئ، وقولّي لو فيه أخطاء أو حاجات ممكن تتحسن:\n```\n[الصق الكود]\n```'],
 ['صلّح الخطأ','الكود ده بيطلع الخطأ ده: [رسالة الخطأ]. اللغة: [اللغة]. فسّر سبب الخطأ، وادّيني الكود المصحح، وقولّي أتجنبه إزاي بعد كده.\n```\n[الكود]\n```'],
-['اكتب Function','اكتب Function بلغة [اللغة] بتعمل [الوظيفة]. المدخلات: [..]. المخرجات: [..]. ضيف تعليقات، تعامل مع الحالات الغلط، و٣ أمثلة اختبار.'],
+['اكتب Function','اكتب Function بلغة [اللغة] بتعمل [الوظيفة]. المدخلات: [المدخلات]. المخرجات: [المخرجات]. ضيف تعليقات، تعامل مع الحالات الغلط، و٣ أمثلة اختبار.'],
 ['Code review','راجع الكود ده كـ Senior developer: الأمان، الأداء، القراءة، التسمية. اعرض الملاحظات في جدول (الأولوية | المشكلة | الحل) وبعدين النسخة المحسنة.\n[الكود]'],
 ['Regex / SQL','اكتب [Regex/SQL query] بيعمل: [المطلوب]. اشرحه جزء جزء، واديني أمثلة بتطابق وأمثلة مش بتطابق.'],
 ['حوّل من لغة للغة','حوّل الكود ده من [اللغة الأولى] لـ [اللغة التانية] بأفضل الممارسات في اللغة الجديدة، مش ترجمة حرفية.\n[الكود]'],
@@ -600,7 +724,7 @@ const PROMPTS=[
 ['تشبيهات للشرح','اقترح ٥ تشبيهات من الحياة في مصر تشرح [المفهوم الصعب] لناس مش متخصصين.'],
 ['نشاط تفاعلي','اقترح ٥ أنشطة تفاعلية لمدة ١٠ دقايق لشرح [الموضوع] في قاعة فيها [عدد] متدرب ومعاهم موبايلات.']]},
 {id:'prod',ic:'⏱️',n:'الإنتاجية وتنظيم الوقت',p:[
-['خطة الأسبوع','رتّب المهام دي [القائمة] حسب الأثر والاستعجال والمجهود، واقترح جدول مرن لأسبوع. المواعيد الثابتة: [..]. قولّي إيه اللي أأجّله أو أشيله.'],
+['خطة الأسبوع','رتّب المهام دي [القائمة] حسب الأثر والاستعجال والمجهود، واقترح جدول مرن لأسبوع. المواعيد الثابتة: [المواعيد الثابتة]. قولّي إيه اللي أأجّله أو أشيله.'],
 ['مصفوفة أيزنهاور','صنّف المهام دي في مصفوفة أيزنهاور (مهم/عاجل) واعرضها في جدول ٢×٢، ومع كل مهمة اقتراح: أعملها/أجدولها/أفوّضها/أشيلها.\n[المهام]'],
 ['تقسيم مهمة كبيرة','قسّم [المهمة الكبيرة] لخطوات صغيرة كل خطوة متخدش أكتر من ٣٠ دقيقة، بالترتيب، مع أول خطوة أعملها النهارده.'],
 ['روتين يومي','ساعدني أعمل روتين يومي واقعي. بصحى [الوقت]، شغلي [المواعيد]، وعاوز أضيف [عادة/مذاكرة/رياضة]. اقترح جدول ونصايح للالتزام.'],
@@ -627,7 +751,7 @@ const PROMPTS=[
 ['وصف وظيفي','اكتب Job Description لوظيفة [الوظيفة] في [الشركة/المجال]: الملخص، المهام، المتطلبات الأساسية، الإضافية، والمميزات.'],
 ['أسئلة مقابلة','اكتب ١٥ سؤال مقابلة لوظيفة [الوظيفة] تقيس [المهارات]، مع اللي يميز الإجابة القوية من الضعيفة.'],
 ['خطة Onboarding','اعمل خطة استقبال موظف جديد [الوظيفة] لأول ٣٠ يوم: أسبوع بأسبوع.'],
-['تقييم أداء','ساعدني أكتب تقييم أداء متوازن لموظف: نقاط قوته [..]، اللي محتاج يتحسن [..]. بأسلوب محترم ومحدد مع أهداف للفترة الجاية.'],
+['تقييم أداء','ساعدني أكتب تقييم أداء متوازن لموظف: نقاط قوته [نقاط القوة]، اللي محتاج يتحسن [نقاط التحسين]. بأسلوب محترم ومحدد مع أهداف للفترة الجاية.'],
 ['سياسة داخلية','اكتب مسودة سياسة [الحضور/الإجازات/استخدام الـ AI] لشركة صغيرة، بنود واضحة ومختصرة. (تتراجع من مختص قانوني قبل الاعتماد).']]},
 {id:'auto',ic:'⚙️',n:'الأتمتة و n8n',p:[
 ['فكرة أتمتة','أنا بعمل المهام دي يدويًا كل يوم: [المهام]. اقترح أتمتة لكل مهمة بـ [n8n/Zapier/Make]: الـ Trigger، الخطوات، والأدوات المطلوبة.'],
@@ -784,6 +908,12 @@ q:[['الآلة الحاسبة في الموبايل…',['ذكاء اصطناع
 ['التحيّز والخصوصية والحقوق','• <b>التحيّز</b>: بيكرر اللي اتعوّد يشوفه (المدير دايمًا راجل ببدلة). اسأل: فيه صورة نمطية؟<br>• <b>الخصوصية</b>: لا بيانات عملاء ولا باسوردات ولا أسرار شغل — ولو لازم شيل الأسامي والأرقام.<br>• <b>الحقوق</b>: متستخدمش لوجو أو صوت أو وش حد حقيقي من غير إذن.'],
 ['الإنسان في الحلقة','إنت تحدد الهدف ← الـ AI يجهّز مسودة ← إنت تراجع وتقرر وتمضي. زي الـ GPS: بيقترح الطريق، بس لو قالك «ادخل في الترعة» مش هتدخل! الآلة الحاسبة مقعدتش المحاسب في البيت.. خلّته أسرع.']],
 q:[['الـ AI التوليدي أقرب لـ…',['الكاشير','الشيف','الآلة الحاسبة'],1],['"نافذة السياق" معناها…',['حجم الشاشة','كمية الكلام اللي يفتكرها مرة واحدة','عدد المستخدمين'],1],['أنهي حاجة لازم تتأكد منها أكتر؟',['فكرة بوست','رقم إحصائي من غير مصدر','عنوان مقترح'],1],['إيميل اعتذار لعميل زعلان…',['أخضر','أصفر','أحمر'],1]]},
+{id:'m3',ic:'🧭',t:'الجلسة ٣: إزاي تختار الأداة الصح؟',s:'متتوهش بين الأدوات — المهمة هي اللي بتختار',sec:[
+['القاعدة الذهبية','مش محتاج تعرف ١٠٠ أداة. اتقن <b>مساعد شات واحد</b> كويس (ChatGPT أو Claude أو Gemini) وده هيغطي ٨٠٪ من شغلك. ضيف أداة متخصصة بس لما المهمة تحتاج.'],
+['اختار حسب المهمة','• كتابة وتلخيص وتحليل ← مساعد شات.<br>• بحث بمصادر ← Perplexity.<br>• مذاكرة من ملفاتك ← NotebookLM.<br>• صور ← Midjourney / Ideogram / Canva.<br>• فيديو ← Runway / Kling / CapCut.<br>• صوت ← ElevenLabs.<br>• مواقع وتطبيقات ← Claude / Bolt / Lovable.<br>• أتمتة ← n8n / Zapier.'],
+['٤ أسئلة قبل ما تجرّب أداة','١) بتحل مشكلة عندي فعلًا؟ ٢) بياناتي بتروح فين؟ ٣) فيه نسخة تجريبية؟ ٤) أقدر أصدّر شغلي منها؟'],
+['البرومبت أهم من الأداة','نفس البرومبت الكويس بيشتغل في أي أداة. عشان كده المكتبة والمُنشئ في الموقع ده معمولين يشتغلوا مع كل الأدوات.']],
+q:[['عاوز ترد من ملفاتك بس…',['NotebookLM','Suno','CapCut'],0],['عاوز بحث بمصادر ولينكات…',['Midjourney','Perplexity','Remove.bg'],1]]},
 {id:'m4',ic:'🧩',t:'الجلسة ٤: هندسة البرومبت',s:'البرومبت مش جملة سحرية — هو توصيل واضح، واختبار، وتحسين',sec:[
 ['ليه الردود بتطلع عامة؟','«اكتبلي عن التسويق» ← رد عام وسطحي، لأن مفيش جمهور ولا هدف ولا شكل. ٤ أسباب بتتكرر: <b>غموض · سياق ناقص · معيار نجاح مفقود · مفيش مراجعة</b> — وكلها في إيدك.'],
 ['إطار CLEAR','<b>C</b>ontext سياق · <b>L</b>imitations قيود · <b>E</b>nd goal هدف · <b>A</b>udience جمهور · <b>R</b>esponse format شكل الرد. خمس حروف تفتكرها قبل أي برومبت.'],
@@ -793,26 +923,20 @@ q:[['الـ AI التوليدي أقرب لـ…',['الكاشير','الشيف'
 ['أخطاء شائعة واستخدام آمن','✕ «حسّنه» من غير معايير · مهمة ضخمة في برومبت واحد · ثقة في «تصرّف كخبير» أو مصادر ماتراجعتش.<br>✓ راجع الأرقام والمعلومات المهمة · ماتلصقش باسوردات أو بيانات عملاء · الرد مسودة لحد ما يتراجع.'],
 ['قيّم برومبتك من ١٠','وضوح المهمة (٠–٢) · السياق (٠–٢) · الجمهور وشكل الرد (٠–٢) · قيود ومعايير نجاح (٠–٢) · تحقّق وأمان (٠–٢). جرّب "مقيّم البرومبت" في الموقع ده.'],
 ['المعادلة في سطر','هدف واضح + سياق مناسب + قيود + شكل الرد + تحقّق = مساعدة أنفع من الـ AI. <b>الأقوى مش الأطول — الأقوى اللي نتيجته تتراجع وتتستخدم.</b>']],
-q:[['حرف E في CLEAR معناه…',['Example','End goal','Edit'],1],['تقنية "Plan-first" يعني…',['يكتب على طول','يعرض خطة قبل التنفيذ','يختصر الرد'],1],['أقوى برومبت هو…',['الأطول','اللي فيه كلمات سحرية','اللي نتيجته تتراجع وتتستخدم'],2],['«حسّنه» من غير معايير…',['ممارسة كويسة','غلطة شائعة','مطلوبة دايمًا'],1]]},
-{id:'m3',ic:'🧭',t:'إزاي تختار الأداة الصح؟',s:'متتوهش بين الأدوات — المهمة هي اللي بتختار',sec:[
-['القاعدة الذهبية','مش محتاج تعرف ١٠٠ أداة. اتقن <b>مساعد شات واحد</b> كويس (ChatGPT أو Claude أو Gemini) وده هيغطي ٨٠٪ من شغلك. ضيف أداة متخصصة بس لما المهمة تحتاج.'],
-['اختار حسب المهمة','• كتابة وتلخيص وتحليل ← مساعد شات.<br>• بحث بمصادر ← Perplexity.<br>• مذاكرة من ملفاتك ← NotebookLM.<br>• صور ← Midjourney / Ideogram / Canva.<br>• فيديو ← Runway / Kling / CapCut.<br>• صوت ← ElevenLabs.<br>• مواقع وتطبيقات ← Claude / Bolt / Lovable.<br>• أتمتة ← n8n / Zapier.'],
-['٤ أسئلة قبل ما تجرّب أداة','١) بتحل مشكلة عندي فعلًا؟ ٢) بياناتي بتروح فين؟ ٣) فيه نسخة تجريبية؟ ٤) أقدر أصدّر شغلي منها؟'],
-['البرومبت أهم من الأداة','نفس البرومبت الكويس بيشتغل في أي أداة. عشان كده المكتبة والمُنشئ في الموقع ده معمولين يشتغلوا مع كل الأدوات.']],
-q:[['عاوز ترد من ملفاتك بس…',['NotebookLM','Suno','CapCut'],0],['عاوز بحث بمصادر ولينكات…',['Midjourney','Perplexity','Remove.bg'],1]]}];
+q:[['حرف E في CLEAR معناه…',['Example','End goal','Edit'],1],['تقنية "Plan-first" يعني…',['يكتب على طول','يعرض خطة قبل التنفيذ','يختصر الرد'],1],['أقوى برومبت هو…',['الأطول','اللي فيه كلمات سحرية','اللي نتيجته تتراجع وتتستخدم'],2],['«حسّنه» من غير معايير…',['ممارسة كويسة','غلطة شائعة','مطلوبة دايمًا'],1]]}];
 
 const GLOSS=[["Artificial Intelligence (AI)", "الذكاء الاصطناعي: أنظمة بتعمل مهام محتاجة ذكاء بشري زي الفهم والقرار", 0], ["Machine Learning (ML)", "الآلة بتتعلم من الداتا بدل ما حد يبرمجها قاعدة قاعدة", 0], ["Deep Learning", "تعلّم عميق: شبكات عصبية بطبقات كتير للمهام المعقدة", 0], ["Neural Network", "شبكة عصبية: مستوحاة من المخ، وحدات متصلة بتتعلم أنماط", 0], ["Algorithm", "خطوات محددة لحل مشكلة أو تنفيذ مهمة", 0], ["Model", "النموذج: الناتج بعد التدريب، هو اللي بيدّي التوقعات", 0], ["Dataset", "مجموعة البيانات اللي النموذج بيتدرب عليها", 1], ["Training", "تدريب: عملية تعليم النموذج من الداتا", 1], ["Inference", "الاستدلال: استخدام النموذج المدرَّب لإنتاج إجابة", 1], ["Fine-tuning", "ضبط دقيق: تكميل تدريب نموذج جاهز على داتا متخصصة", 1], ["Overfitting", "النموذج حافظ الداتا ومش بيعمّم على بيانات جديدة", 1], ["Bias", "تحيّز: نتايج مائلة بسبب داتا أو تصميم غير متوازن", 1], ["Supervised Learning", "تعلّم بإشراف: داتا عليها إجابات صحيحة (Labels)", 2], ["Unsupervised Learning", "تعلّم بدون إشراف: النموذج يكتشف أنماط لوحده", 2], ["Reinforcement Learning", "تعلّم بالتعزيز: مكافأة وعقاب لحد ما يتعلم السلوك الصح", 2], ["Transfer Learning", "نقل المعرفة من مهمة لمهمة تانية", 2], ["Classification", "تصنيف: تحديد الفئة زي سبام أو مش سبام", 2], ["Regression", "انحدار: توقع رقم زي السعر", 2], ["Generative AI", "ذكاء بيولّد محتوى جديد: نص وصور وصوت وفيديو", 3], ["LLM", "نموذج لغوي كبير زي Claude وGPT وGemini", 3], ["Token", "وحدة النص اللي النموذج بيقراها، كلمة أو جزء منها", 3], ["Context Window", "كمية النص اللي النموذج يقدر يشوفها مرة واحدة", 3], ["Transformer", "معمارية أغلب النماذج الحديثة، بتعتمد على Attention", 3], ["NLP", "معالجة اللغة الطبيعية: فهم الحاسب للغة البشر", 3], ["Prompt", "التعليمة أو السؤال اللي بتديه للنموذج", 4], ["Prompt Engineering", "فن صياغة التعليمات للحصول على أفضل نتيجة", 4], ["System Prompt", "تعليمات خلفية بتحدد شخصية وسلوك النموذج", 4], ["Temperature", "درجة العشوائية: واطية = ثابت، عالية = إبداعي", 4], ["Few-shot / Zero-shot", "تديله أمثلة (few) أو من غير أمثلة (zero)", 4], ["Chain of Thought", "خليه يفكر خطوة بخطوة قبل الإجابة", 4], ["Hallucination", "هلوسة: النموذج يألّف معلومة غلط بثقة", 5], ["Alignment", "ضبط النموذج على قيم وأهداف البشر", 5], ["Guardrails", "حواجز أمان بتمنع مخرجات ضارة", 5], ["Deepfake", "فيديو أو صوت مزيّف بالـ AI شبه حقيقي", 5], ["Data Privacy", "حماية البيانات الشخصية المستخدمة في الـ AI", 5], ["Explainability", "قدرة نفهم ليه النموذج وصل لقرار معين", 5], ["RAG", "النموذج يجيب معلومات من مصادرك قبل ما يرد", 6], ["Embeddings", "تحويل النص لأرقام بتعبّر عن المعنى", 6], ["Vector Database", "قاعدة بيانات للبحث بالمعنى مش بالكلمة", 6], ["Multimodal", "نموذج بيفهم نص وصورة وصوت مع بعض", 6], ["Diffusion Model", "طريقة توليد الصور من تشويش بيتنضّف تدريجي", 6], ["Parameters", "الأوزان الداخلية للنموذج، كل ما زادت زادت قدرته", 6], ["AI Agent", "وكيل ذكي بيخطط وينفذ مهام بنفسه", 7], ["Tool Use", "النموذج يستخدم أدوات زي البحث والكود", 7], ["MCP", "بروتوكول بيوصّل النماذج بالأدوات والتطبيقات", 7], ["API", "واجهة برمجية تخليك تستخدم النموذج في تطبيقك", 7], ["Workflow / Automation", "سلسلة مهام آلية بتشغّلها الـ AI", 7], ["Open Source", "نماذج كودها وأوزانها متاحة للكل", 7], ["Accuracy", "نسبة التوقعات الصحيحة", 8], ["Computer Vision", "الحاسب يفهم الصور والفيديو", 8], ["Speech Recognition", "تحويل الكلام لنص", 8], ["Recommendation System", "توصيات زي نتفليكس ويوتيوب", 8], ["Chatbot", "روبوت محادثة بيرد على الناس", 8], ["AGI", "ذكاء عام: مستوى بشري في أي مهمة (لسه نظري)", 8]];
 const GLOSS_SECS=["أساسيات الـ AI", "الداتا والتدريب", "أنواع التعلّم", "الـ AI التوليدي واللغات", "التعامل مع النماذج", "المشاكل والأمان", "تقنيات متقدمة", "الـ Agents والأدوات", "مقاييس وتطبيقات"],GLOSS_SECS_EN=["AI Basics", "Data & Training", "Types of Learning", "Generative AI & Language", "Working with Models", "Problems & Safety", "Advanced Techniques", "Agents & Tools", "Metrics & Applications"];
 
 </script>
 <script>
-/* ================= LANGUAGE (EN default / AR) ================= */
-const EN_DICT={"الرئيسية": "Home", "📖 اتعلّم": "📖 Learn", "📚 مكتبة البرومبتات": "📚 Prompt Library", "🪄 اعمل برومبتك": "🪄 Build a Prompt", "🧱 ابنِ موقع / SaaS": "🧱 Build a Site / SaaS", "🧰 أدوات الـ AI": "🧰 AI Tools", "⭐ محفوظاتي": "⭐ My Saved", "ابحث في كل حاجة": "Search everything", "✦ منصة واحدة بدل ١٠٠ تاب مفتوحة": "✦ One platform instead of 100 open tabs", "أطلس": "Atlas of", "الذكاء الاصطناعي": "Artificial Intelligence", "اتعلّم · اكتب البرومبت الصح · اختار الأداة الصح · ابنِ موقعك": "Learn · Write the right prompt · Pick the right tool · Build your site", "كل اللي محتاجه عشان تشتغل بالـ AI صح في مكان واحد: شرح مبسّط بالمصري، مئات البرومبتات الجاهزة لكل شغلانة، مُنشئ برومبت بالأسئلة، برومبتات بناء مواقع و SaaS، ودليل لأشهر أدوات الـ AI.": "Everything you need to work with AI properly, in one place: simple explanations, hundreds of ready-made prompts for every job, a question-based prompt builder, prompts for building sites & SaaS, and a guide to the most popular AI tools.", "🪄 اعمل برومبتك دلوقتي": "🪄 Build your prompt now", "📚 تصفّح المكتبة": "📚 Browse the library", "📖 ابدأ المذاكرة": "📖 Start studying", "✦ تعمل إيه هنا؟": "✦ What can you do here?", "📖 المذاكرة": "📖 Study", "اتعلّم الـ AI": "Learn AI", "خطوة بخطوة": "step by step", "ملخص الجلسات بالمصري — افتح كل درس، علّم عليه إنك خلّصته، واختبر نفسك في الآخر.": "Session summaries — open each lesson, mark it as done, and test yourself at the end.", "📚 المكتبة": "📚 Library", "برومبت جاهز": "A ready-made prompt", "لكل شغلانة": "for every job", "اختار التصنيف، دوس «املأ واستخدم» واكتب بياناتك مكان اللي بين [أقواس] — البرومبت يتظبط لوحده وتنسخه.": "Pick a category, press “Fill & use”, and type your details in place of anything in [brackets] — the prompt adjusts itself and you copy it.", "🪄 مُنشئ البرومبت": "🪄 Prompt Builder", "جاوب على كام سؤال..": "Answer a few questions..", "وخد برومبت محترف": "and get a pro prompt", "البرومبت بيتبني قدامك بإطار CLEAR وانت بتجاوب. أو قيّم برومبت كتبته بنفسك.": "The prompt is built in front of you with the CLEAR framework as you answer. Or rate a prompt you wrote yourself.", "🪄 ابنِ برومبت بالأسئلة": "🪄 Build a prompt with questions", "🎯 قيّم برومبتي": "🎯 Rate my prompt", "→ السابق": "← Previous", "التالي ←": "Next →", "ابدأ من جديد": "Start over", "✨ البرومبت بتاعك": "✨ Your prompt", "📋 انسخ": "📋 Copy", "⭐ احفظ": "⭐ Save", "افتح في ChatGPT ↗": "Open in ChatGPT ↗", "افتح في Claude ↗": "Open in Claude ↗", "الصق البرومبت بتاعك": "Paste your prompt", "🎯 قيّم": "🎯 Rate", "✨ هات برومبت يحسّنه": "✨ Get a prompt that improves it", "التقييم هيظهر هنا: درجة من ١٠ على معايير CLEAR، ونصايح تحسين.": "Your rating will appear here: a score out of 10 on the CLEAR criteria, plus improvement tips.", "🧱 بناء المواقع و SaaS": "🧱 Building Sites & SaaS", "ابنِ موقع كامل": "Build a full site", "في ملف HTML واحد": "in a single HTML file", "اختار نوع الموقع والمميزات، والموقع يكتبلك \"برومبت المطوّر\" كامل تحطه في Claude أو ChatGPT ويطلعلك موقع شغال. وتحت برومبتات للتعديل والتصليح والنشر.": "Pick the site type and features, and the page writes you a complete “developer prompt” to drop into Claude or ChatGPT and get a working site. Below are prompts for editing, fixing and publishing.", "١) نوع الموقع": "1) Site type", "٢) اسم المشروع": "2) Project name", "الجمهور": "Audience", "٣) اللغة": "3) Language", "٤) الألوان والإحساس": "4) Colors & feel", "حديث ونظيف": "Modern & clean", "فخم وراقي": "Elegant & premium", "مرح وملوّن": "Playful & colorful", "تقني ومستقبلي": "Techy & futuristic", "بسيط ومينيمال": "Simple & minimal", "٥) المميزات": "5) Features", "٦) تفاصيل إضافية": "6) Extra details", "(محتوى، أقسام، خدمات، أسعار…)": "(content, sections, services, prices…)", "🧾 برومبت المطوّر الجاهز": "🧾 Ready developer prompt", "📋 انسخ البرومبت": "📋 Copy prompt", "💡 بعد ما الكود يطلع: احفظه في ملف اسمه": "💡 Once the code is ready: save it in a file named", "وافتحه في المتصفح. أي تعديل اطلبه بالبرومبتات اللي تحت.": "and open it in your browser. Ask for any change with the prompts below.", "🔧 برومبتات البناء والتعديل والنشر": "🔧 Build, edit & publish prompts", "🧰 دليل الأدوات": "🧰 Tools Guide", "كل أدوات الـ AI": "All AI tools", "مترتبة حسب الاستخدام": "organized by use", "قول عاوز تعمل إيه، والدليل يقولك الأداة المناسبة. متتوهش — اتقن أداة شات واحدة وضيف المتخصص لما تحتاجه.": "Say what you want to do and the guide points you to the right tool. Don’t get lost — master one chat tool and add a specialist only when you need it.", "⚠️ أدوات الـ AI بتتغير بسرعة (أسعار، مميزات، أسماء). افتح موقع الأداة واتأكد قبل ما تعتمد عليها، ومتحطش بيانات سرية في أي أداة.": "⚠️ AI tools change fast (prices, features, names). Open the tool’s site and double-check before relying on it, and never put confidential data into any tool.", "البرومبتات": "The prompts", "اللي حفظتها": "you saved", "بتتحفظ على المتصفح ده. تقدر تصدّرها ملف نصي.": "Saved in this browser. You can export them as a text file.", "⬇️ صدّر المحفوظات": "⬇️ Export saved", "🗑️ امسح الكل": "🗑️ Clear all", "تنفيذ": "Built by", "الـ AI مساعد طيار.. مش الطيار — القرار الأخير قرارك ✈️": "AI is the co-pilot, not the pilot — the final call is yours ✈️", "المعاينة": "Preview", "⭐ احفظ النسخة دي": "⭐ Save this version", "🤖 مش فاهم؟ اسأل المساعد": "🤖 Stuck? Ask the assistant", "🤖 مساعد المذاكرة": "🤖 Study assistant", "المساعد بيشتغل": "The assistant runs", "جوه جهازك": "on your device", "بـ WebGPU — مفيش حاجة بتتبعت لحد. أول مرة بيحمّل الموديل (مرة واحدة وبيتخزن). ممكن يغلط، فراجع المهم.": "using WebGPU — nothing is sent to anyone. The first time it downloads the model (once, then it’s cached). It can make mistakes, so double-check anything important.", "خفيف — تقريبًا ٤٠٠ ميجا (أضعف في العربي)": "Light — about 400 MB (weaker in Arabic)", "متوازن — تقريبًا ١ جيجا (مُوصى به)": "Balanced — about 1 GB (recommended)", "أقوى — تقريبًا ٢ جيجا (جهاز قوي)": "Stronger — about 2 GB (powerful device)", "⚡ شغّل المساعد": "⚡ Start the assistant", "🧸 بسّطها": "🧸 Simplify", "💡 مثال": "💡 Example", "🧪 اختبرني": "🧪 Quiz me", "📲 اسأل على الواتساب": "📲 Ask on WhatsApp", "إرسال": "Send", "القائمة": "Menu", "المحفوظات": "Saved", "تبديل الوضع": "Toggle theme", "ابحث: إيميل، CV، إعلان، إكسيل، كود…": "Search: email, CV, ad, Excel, code…", "مثال: اكتبلي عن التسويق": "Example: write me something about marketing", "مثلاً: كافيه بن البلد": "e.g. A neighborhood coffee shop", "مثلاً: طلبة جامعة في أسوان": "e.g. University students in Aswan", "مثلاً: عندنا ٣ فروع، أرقام التواصل…، عاوز قسم للعروض الأسبوعية": "e.g. We have 3 branches, contact numbers…, I want a weekly offers section", "ابحث: فيديو، تعليق صوتي، ترجمة، موقع، إكسيل…": "Search: video, voice-over, translation, website, Excel…", "ابحث في البرومبتات والأدوات والدروس…": "Search prompts, tools and lessons…", "مساعد المذاكرة": "Study assistant", "إغلاق": "Close", "اكتب اللي مفهمتوش…": "Type what you didn’t understand…", "لفوق": "Back to top", "احفظ": "Save", "✏️ املأ واستخدم": "✏️ Fill & use", "شوف المكتبة كلها ←": "Browse the whole library →", "اتنسخ ✓": "Copied ✓", "الوضع الغامق 🌙": "Dark mode 🌙", "الوضع الفاتح ☀️": "Light mode ☀️", "اتشال من المحفوظات": "Removed from saved", "اتحفظ ⭐": "Saved ⭐", "مفيش محفوظات": "Nothing saved yet", "البرومبت ده جاهز من غير خانات — انسخه على طول.": "This prompt is ready as-is — just copy it.", "مفيش نتايج 🤔 — جرّب كلمة تانية، أو": "No results 🤔 — try another word, or", "اعمل برومبتك بنفسك": "build your own prompt", "لسه محفظتش حاجة — دوس ⭐ على أي برومبت يعجبك.": "You haven’t saved anything yet — tap ⭐ on any prompt you like.", "تصفّح المكتبة": "Browse the library", "اكتب أي كلمة: إيميل، فيديو، CV، هلوسة، n8n…": "Type any word: email, video, CV, hallucination, n8n…", "مفيش نتايج.": "No results.", "برومبت": "Prompt", "أداة": "Tool", "درس": "Lesson", "مصطلح": "Term", "بناء المواقع": "Site building", "الكل": "All", "📘 قاموس المصطلحات": "📘 Glossary of terms", "مفيش أداة بالاسم ده 🤔": "No tool with that name 🤔", "تمام ✓": "Done ✓"};
+/* ================= LANGUAGE (AR default / EN) ================= */
+const EN_DICT={"الرئيسية": "Home", "📖 اتعلّم": "📖 Learn", "📚 مكتبة البرومبتات": "📚 Prompt Library", "🪄 اعمل برومبتك": "🪄 Build a Prompt", "🧱 ابنِ موقع / SaaS": "🧱 Build a Site / SaaS", "🧰 أدوات الـ AI": "🧰 AI Tools", "⭐ محفوظاتي": "⭐ My Saved", "ابحث في كل حاجة": "Search everything", "✦ منصة واحدة بدل ١٠٠ تاب مفتوحة": "✦ One platform instead of 100 open tabs", "أطلس": "Atlas of", "الذكاء الاصطناعي": "Artificial Intelligence", "اتعلّم · اكتب البرومبت الصح · اختار الأداة الصح · ابنِ موقعك": "Learn · Write the right prompt · Pick the right tool · Build your site", "كل اللي محتاجه عشان تشتغل بالـ AI صح في مكان واحد: شرح مبسّط بالمصري، مئات البرومبتات الجاهزة لكل شغلانة، مُنشئ برومبت بالأسئلة، برومبتات بناء مواقع و SaaS، ودليل لأشهر أدوات الـ AI.": "Everything you need to work with AI properly, in one place: simple explanations, hundreds of ready-made prompts for every job, a question-based prompt builder, prompts for building sites & SaaS, and a guide to the most popular AI tools.", "🪄 اعمل برومبتك دلوقتي": "🪄 Build your prompt now", "📚 تصفّح المكتبة": "📚 Browse the library", "📖 ابدأ المذاكرة": "📖 Start studying", "✦ تعمل إيه هنا؟": "✦ What can you do here?", "📖 المذاكرة": "📖 Study", "اتعلّم الـ AI": "Learn AI", "خطوة بخطوة": "step by step", "ملخص الجلسات بالمصري — افتح كل درس، علّم عليه إنك خلّصته، واختبر نفسك في الآخر.": "Session summaries — open each lesson, mark it as done, and test yourself at the end.", "📚 المكتبة": "📚 Library", "برومبت جاهز": "A ready-made prompt", "لكل شغلانة": "for every job", "اختار التصنيف، دوس «املأ واستخدم» واكتب بياناتك مكان اللي بين [أقواس] — البرومبت يتظبط لوحده وتنسخه.": "Pick a category, press “Fill & use”, and type your details in place of anything in [brackets] — the prompt adjusts itself and you copy it.", "🪄 مُنشئ البرومبت": "🪄 Prompt Builder", "جاوب على كام سؤال..": "Answer a few questions..", "وخد برومبت محترف": "and get a pro prompt", "البرومبت بيتبني قدامك بإطار CLEAR وانت بتجاوب. أو قيّم برومبت كتبته بنفسك.": "The prompt is built in front of you with the CLEAR framework as you answer. Or rate a prompt you wrote yourself.", "🪄 ابنِ برومبت بالأسئلة": "🪄 Build a prompt with questions", "🎯 قيّم برومبتي": "🎯 Rate my prompt", "→ السابق": "← Previous", "التالي ←": "Next →", "ابدأ من جديد": "Start over", "✨ البرومبت بتاعك": "✨ Your prompt", "📋 انسخ": "📋 Copy", "⭐ احفظ": "⭐ Save", "افتح في ChatGPT ↗": "Open in ChatGPT ↗", "افتح في Claude ↗": "Open in Claude ↗", "الصق البرومبت بتاعك": "Paste your prompt", "🎯 قيّم": "🎯 Rate", "✨ هات برومبت يحسّنه": "✨ Get a prompt that improves it", "التقييم هيظهر هنا: درجة من ١٠ على معايير CLEAR، ونصايح تحسين.": "Your rating will appear here: a score out of 10 on the CLEAR criteria, plus improvement tips.", "🧱 بناء المواقع و SaaS": "🧱 Building Sites & SaaS", "ابنِ موقع كامل": "Build a full site", "في ملف HTML واحد": "in a single HTML file", "اختار نوع الموقع والمميزات، والموقع يكتبلك \"برومبت المطوّر\" كامل تحطه في Claude أو ChatGPT ويطلعلك موقع شغال. وتحت برومبتات للتعديل والتصليح والنشر.": "Pick the site type and features, and the page writes you a complete “developer prompt” to drop into Claude or ChatGPT and get a working site. Below are prompts for editing, fixing and publishing.", "١) نوع الموقع": "1) Site type", "٢) اسم المشروع": "2) Project name", "الجمهور": "Audience", "٣) اللغة": "3) Language", "٤) الألوان والإحساس": "4) Colors & feel", "حديث ونظيف": "Modern & clean", "فخم وراقي": "Elegant & premium", "مرح وملوّن": "Playful & colorful", "تقني ومستقبلي": "Techy & futuristic", "بسيط ومينيمال": "Simple & minimal", "٥) المميزات": "5) Features", "٦) تفاصيل إضافية": "6) Extra details", "(محتوى، أقسام، خدمات، أسعار…)": "(content, sections, services, prices…)", "🧾 برومبت المطوّر الجاهز": "🧾 Ready developer prompt", "📋 انسخ البرومبت": "📋 Copy prompt", "💡 بعد ما الكود يطلع: احفظه في ملف اسمه": "💡 Once the code is ready: save it in a file named", "وافتحه في المتصفح. أي تعديل اطلبه بالبرومبتات اللي تحت.": "and open it in your browser. Ask for any change with the prompts below.", "🔧 برومبتات البناء والتعديل والنشر": "🔧 Build, edit & publish prompts", "🧰 دليل الأدوات": "🧰 Tools Guide", "كل أدوات الـ AI": "All AI tools", "مترتبة حسب الاستخدام": "organized by use", "قول عاوز تعمل إيه، والدليل يقولك الأداة المناسبة. متتوهش — اتقن أداة شات واحدة وضيف المتخصص لما تحتاجه.": "Say what you want to do and the guide points you to the right tool. Don’t get lost — master one chat tool and add a specialist only when you need it.", "⚠️ أدوات الـ AI بتتغير بسرعة (أسعار، مميزات، أسماء). افتح موقع الأداة واتأكد قبل ما تعتمد عليها، ومتحطش بيانات سرية في أي أداة.": "⚠️ AI tools change fast (prices, features, names). Open the tool’s site and double-check before relying on it, and never put confidential data into any tool.", "البرومبتات": "The prompts", "اللي حفظتها": "you saved", "بتتحفظ على المتصفح ده. تقدر تصدّرها ملف نصي.": "Saved in this browser. You can export them as a text file.", "⬇️ صدّر المحفوظات": "⬇️ Export saved", "🗑️ امسح الكل": "🗑️ Clear all", "تنفيذ": "Built by", "الـ AI مساعد طيار.. مش الطيار — القرار الأخير قرارك ✈️": "AI is the co-pilot, not the pilot — the final call is yours ✈️", "المعاينة": "Preview", "⭐ احفظ النسخة دي": "⭐ Save this version", "🤖 مش فاهم؟ اسأل المساعد": "🤖 Stuck? Ask the assistant", "🤖 مساعد المذاكرة": "🤖 Study assistant", "المساعد بيشتغل": "The assistant runs", "جوه جهازك": "on your device", "بـ WebGPU — مفيش حاجة بتتبعت لحد. أول مرة بيحمّل الموديل (مرة واحدة وبيتخزن). ممكن يغلط، فراجع المهم.": "using WebGPU — nothing is sent to anyone. The first time it downloads the model (once, then it’s cached). It can make mistakes, so double-check anything important.", "خفيف — تقريبًا ٤٠٠ ميجا (أضعف في العربي)": "Light — about 400 MB (weaker in Arabic)", "متوازن — تقريبًا ١ جيجا (مُوصى به)": "Balanced — about 1 GB (recommended)", "أقوى — تقريبًا ٢ جيجا (جهاز قوي)": "Stronger — about 2 GB (powerful device)", "⚡ شغّل المساعد": "⚡ Start the assistant", "🧸 بسّطها": "🧸 Simplify", "💡 مثال": "💡 Example", "🧪 اختبرني": "🧪 Quiz me", "📲 اسأل على الواتساب": "📲 Ask on WhatsApp", "إرسال": "Send", "القائمة": "Menu", "المحفوظات": "Saved", "تبديل الوضع": "Toggle theme", "ابحث: إيميل، CV، إعلان، إكسيل، كود…": "Search: email, CV, ad, Excel, code…", "مثال: اكتبلي عن التسويق": "Example: write me something about marketing", "مثلاً: كافيه بن البلد": "e.g. A neighborhood coffee shop", "مثلاً: طلبة جامعة في أسوان": "e.g. University students in Aswan", "مثلاً: عندنا ٣ فروع، أرقام التواصل…، عاوز قسم للعروض الأسبوعية": "e.g. We have 3 branches, contact numbers…, I want a weekly offers section", "ابحث: فيديو، تعليق صوتي، ترجمة، موقع، إكسيل…": "Search: video, voice-over, translation, website, Excel…", "ابحث في البرومبتات والأدوات والدروس…": "Search prompts, tools and lessons…", "مساعد المذاكرة": "Study assistant", "إغلاق": "Close", "اكتب اللي مفهمتوش…": "Type what you didn’t understand…", "لفوق": "Back to top", "احفظ": "Save", "✏️ املأ واستخدم": "✏️ Fill & use", "شوف المكتبة كلها ←": "Browse the whole library →", "اتنسخ ✓": "Copied ✓", "الوضع الغامق 🌙": "Dark mode 🌙", "الوضع الفاتح ☀️": "Light mode ☀️", "اتشال من المحفوظات": "Removed from saved", "اتحفظ ⭐": "Saved ⭐", "مفيش محفوظات": "Nothing saved yet", "البرومبت ده جاهز من غير خانات — انسخه على طول.": "This prompt is ready as-is — just copy it.", "مفيش نتايج 🤔 — جرّب كلمة تانية، أو": "No results 🤔 — try another word, or", "اعمل برومبتك بنفسك": "build your own prompt", "لسه محفظتش حاجة — دوس ⭐ على أي برومبت يعجبك.": "You haven’t saved anything yet — tap ⭐ on any prompt you like.", "تصفّح المكتبة": "Browse the library", "اكتب أي كلمة: إيميل، فيديو، CV، هلوسة، n8n…": "Type any word: email, video, CV, hallucination, n8n…", "مفيش نتايج.": "No results.", "برومبت": "Prompt", "أداة": "Tool", "درس": "Lesson", "مصطلح": "Term", "بناء المواقع": "Site building", "الكل": "All", "📘 قاموس المصطلحات": "📘 Glossary of terms", "مفيش أداة بالاسم ده 🤔": "No tool with that name 🤔", "تمام ✓": "Done ✓", "→ كل الوحدات": "← All modules", "✓ فهمت الدرس ده": "✓ I got this lesson", "↺ علّمه مش مقروء": "↺ Mark as unread", "🤔 مفهمتش؟ اسأل المساعد": "🤔 Confused? Ask the assistant", "🧪 اختبر نفسك": "🧪 Test yourself", "📚 برومبتات تساعدك تذاكر الوحدة دي": "📚 Prompts to help you study this module", "برافو 👏": "Bravo 👏", "تسجيل الدخول": "Sign in", "سجّل دخولك عشان تستخدم المساعد": "Sign in to use the assistant"};
 const TOOL_EN={"مساعد شامل من OpenAI: كتابة، تحليل ملفات، صور، بحث على الويب، وصوت.": "All-round assistant from OpenAI: writing, file analysis, images, web search and voice.", "مساعد من Anthropic قوي في الكتابة الطويلة والتحليل والكود وقراءة الملفات الكبيرة، وبيعمل مستندات ومواقع.": "Assistant from Anthropic, strong at long-form writing, analysis, code and reading large files; it also creates documents and sites.", "مساعد جوجل، مربوط بخدمات Google (Gmail و Drive و YouTube)، وبيدعم الصور والفيديو.": "Google’s assistant, connected to Google services (Gmail, Drive, YouTube), with image and video support.", "مساعد مايكروسوفت، ونسخته في Office بتشتغل جوه Word و Excel و PowerPoint.": "Microsoft’s assistant; the Office version works inside Word, Excel and PowerPoint.", "موديل صيني قوي في التفكير المنطقي والرياضيات والكود.": "A Chinese model that is strong at logical reasoning, math and code.", "مساعد من xAI مربوط بمنصة X ومتابع للأخبار اللحظية.": "Assistant from xAI, connected to the X platform and up to date with live news.", "مساعد موجود جوه واتساب وماسنجر وإنستجرام.": "An assistant built into WhatsApp, Messenger and Instagram.", "مساعد أوروبي سريع من Mistral.": "A fast European assistant from Mistral.", "موديلات علي بابا، كويسة في العربي والكود والصور.": "Alibaba’s models, good at Arabic, code and images.", "محرك بحث بالـ AI بيرد بمصادر ولينكات تقدر تراجعها.": "An AI search engine that answers with sources and links you can check.", "ارفع ملفاتك ويرد منها هي بس، ويعمل ملخصات وبودكاست صوتي وخرائط ذهنية من مصادرك.": "Upload your files and it answers only from them, creating summaries, audio podcasts and mind maps from your sources.", "بحث في الأبحاث العلمية المحكّمة مع ملخص لاتجاه النتائج.": "Searches peer-reviewed research and summarizes where the findings point.", "مساعد مراجعة أدبيات: يطلّع أبحاث ويستخرج منها البيانات في جداول.": "A literature-review assistant: finds papers and extracts their data into tables.", "اقرأ واشرح الأبحاث العلمية واسأل عليها.": "Read and explain scientific papers, and ask questions about them.", "مدرس خصوصي بالـ AI من Khan Academy بيوجّهك بدل ما يديك الإجابة.": "An AI tutor from Khan Academy that guides you instead of handing you the answer.", "من أقوى أدوات الصور الفنية والسينمائية.": "One of the strongest tools for artistic and cinematic images.", "ممتاز في الصور اللي فيها كتابة (بوسترات، لوجوهات).": "Excellent for images that contain text (posters, logos).", "توليد وتعديل صور من Adobe ومدمج في فوتوشوب.": "Image generation and editing from Adobe, built into Photoshop.", "صور وتصميمات للألعاب والمنتجات مع أدوات تحكم كتير.": "Images and designs for games and products, with lots of controls.", "تصميم سوشيال وبوسترات وعروض بأدوات AI جوه Canva.": "Social posts, posters and presentations with AI tools inside Canva.", "توليد صور وفيديو لحظي وتكبير جودة الصور (Upscale).": "Real-time image and video generation, plus image upscaling.", "أيقونات ورسومات Vector وهوية بصرية متناسقة.": "Icons, vector graphics and consistent visual identity.", "شيل خلفية أي صورة في ثانية.": "Remove the background from any image in a second.", "توليد وتعديل فيديو بالـ AI وأدوات مونتاج احترافية.": "AI video generation and editing with pro editing tools.", "توليد فيديو واقعي من نص أو صورة.": "Realistic video generation from text or an image.", "أداة جوجل لصناعة مشاهد سينمائية بموديل Veo.": "Google’s tool for making cinematic scenes with the Veo model.", "موديل OpenAI لتوليد الفيديو.": "OpenAI’s video generation model.", "فيديو من نص وصورة بحركة كاميرا سلسة.": "Video from text and images with smooth camera motion.", "توليد فيديو بجودة عالية من نص وصورة.": "High-quality video generation from text and images.", "أفاتار بيتكلم وترجمة فيديو بنفس صوتك وحركة الشفايف.": "Talking avatars and video translation that keeps your voice and lip movement.", "فيديوهات تدريبية بمقدّم افتراضي.": "Training videos with a virtual presenter.", "مونتاج ريلز مع ترجمة تلقائية وأدوات AI.": "Reels editing with auto-captions and AI tools.", "عدّل الفيديو والبودكاست كأنك بتعدّل نص.": "Edit video and podcasts as if you were editing text.", "أصوات واقعية جدًا، تعليق صوتي، ودبلجة لغات كتير منها العربي.": "Very realistic voices, voice-over, and dubbing in many languages including Arabic.", "اعمل أغنية كاملة بالكلام والموسيقى من وصف.": "Create a full song with lyrics and music from a description.", "توليد موسيقى وأغاني بجودة عالية.": "High-quality music and song generation.", "نضّف صوت التسجيل وشيل الدوشة وكأنه في استوديو.": "Clean up your recording and remove noise so it sounds studio-made.", "تعليق صوتي احترافي للعروض والفيديوهات.": "Professional voice-over for presentations and videos.", "مساعد كود جوه المحرر بيكمّل ويشرح ويصلّح.": "A coding assistant inside your editor that completes, explains and fixes code.", "محرر كود بالـ AI بيفهم المشروع كله ويعدّل في ملفات كتير.": "An AI code editor that understands your whole project and edits many files.", "وكيل برمجة بيشتغل على مشروعك ينفّذ ويعدّل ويختبر.": "A coding agent that works on your project: it builds, edits and tests.", "محرر كود بوكيل AI.": "A code editor with an AI agent.", "ابنِ وانشر تطبيقات من المتصفح بوصف بالكلام.": "Build and deploy apps from your browser just by describing them.", "اكتب فكرتك يبنيلك تطبيق ويب كامل في المتصفح.": "Type your idea and it builds a full web app in the browser.", "ابنِ تطبيقات ومواقع بالكلام مع قاعدة بيانات.": "Build apps and sites by chatting, with a database included.", "من Vercel: يحوّل الوصف لواجهات React جاهزة.": "From Vercel: turns a description into ready React interfaces.", "اعمل عرض تقديمي أو مستند أو موقع بسيط من نص في دقايق.": "Make a presentation, document or simple site from text in minutes.", "حوّل النص لرسومات توضيحية وإنفوجرافيك.": "Turn text into explanatory visuals and infographics.", "عروض بتصميم بيظبط نفسه تلقائيًا.": "Presentations whose design adjusts itself automatically.", "ملاحظات ومستندات وقواعد بيانات مع مساعد AI.": "Notes, documents and databases with an AI assistant.", "تفريغ وتلخيص الاجتماعات أوتوماتيك.": "Automatic meeting transcription and summaries.", "يحضر اجتماعاتك ويكتب المحضر والمهام.": "Joins your meetings and writes the minutes and action items.", "تدقيق وتحسين الكتابة بالإنجليزي.": "Proofreading and improving your English writing.", "إعادة صياغة وتلخيص وتدقيق.": "Paraphrasing, summarizing and proofreading.", "ترجمة طبيعية جدًا لنصوص وملفات.": "Very natural translation of text and files.", "أتمتة مفتوحة المصدر مع AI Agents وتقدر تستضيفها بنفسك.": "Open-source automation with AI agents that you can self-host.", "اربط آلاف التطبيقات ببعض من غير كود.": "Connect thousands of apps together with no code.", "أتمتة مرئية بسيناريوهات معقدة.": "Visual automation with complex scenarios.", "شات بوت لإنستجرام وماسنجر وواتساب.": "Chatbots for Instagram, Messenger and WhatsApp.", "وكيل AI بينفذ مهام طويلة لوحده (بحث، تقارير، مواقع).": "An AI agent that carries out long tasks on its own (research, reports, sites).", "ارفع ملف إكسيل واسأله يحلل ويرسم.": "Upload an Excel file and ask it to analyze and chart.", "داشبوردات وتقارير مع مساعد AI.": "Dashboards and reports with an AI assistant.", "داشبوردات مجانية من جوجل مربوطة بـ Sheets.": "Free Google dashboards connected to Sheets.", "كتابة": "Writing", "تحليل ملفات": "File analysis", "صور": "Images", "بحث": "Search", "كود": "Code", "ملفات طويلة": "Long files", "مواقع": "Sites", "منطق": "Logic", "رياضيات": "Math", "أخبار": "News", "واتساب": "WhatsApp", "سوشيال": "Social", "سريع": "Fast", "متعدد اللغات": "Multilingual", "مصادر": "Sources", "مذاكرة": "Study", "ملخصات": "Summaries", "بودكاست": "Podcast", "أبحاث علمية": "Research papers", "أبحاث": "Research", "رسالة ماجستير": "Master’s thesis", "شرح": "Explanations", "تعليم": "Education", "صور فنية": "Artistic images", "إعلانات": "Ads", "بوسترات": "Posters", "نص في الصورة": "Text in images", "تعديل صور": "Photo editing", "فوتوشوب": "Photoshop", "منتجات": "Products", "ستايلات": "Styles", "قوالب": "Templates", "مبتدئين": "Beginners", "لحظي": "Real-time", "أيقونات": "Icons", "لوجو": "Logo", "شيل الخلفية": "Background removal", "توليد فيديو": "Video generation", "مونتاج": "Editing", "نص لفيديو": "Text to video", "صورة لفيديو": "Image to video", "سينمائي": "Cinematic", "مشاهد": "Scenes", "حركة كاميرا": "Camera motion", "أفاتار": "Avatar", "ترجمة فيديو": "Video translation", "تدريب": "Training", "ريلز": "Reels", "ترجمة تلقائية": "Auto-captions", "تعليق صوتي": "Voice-over", "دبلجة": "Dubbing", "أغاني": "Songs", "جنجل": "Jingles", "موسيقى": "Music", "تنضيف صوت": "Audio cleanup", "محرر": "Editor", "مشاريع": "Projects", "وكيل برمجة": "Coding agent", "تطبيقات": "Apps", "نشر": "Deploy", "واجهات": "Interfaces", "عروض": "Presentations", "مستندات": "Documents", "إنفوجرافيك": "Infographics", "ملاحظات": "Notes", "تنظيم": "Organization", "اجتماعات": "Meetings", "تفريغ": "Transcription", "محضر": "Minutes", "إنجليزي": "English", "تدقيق": "Proofreading", "إعادة صياغة": "Paraphrasing", "ترجمة": "Translation", "أتمتة": "Automation", "شات بوت": "Chatbot", "سهل": "Easy", "مرئي": "Visual", "وكيل": "Agent", "مهام طويلة": "Long tasks", "إكسيل": "Excel", "رسوم بيانية": "Charts", "داشبورد": "Dashboard", "تقارير": "Reports"};
 const TOOLCAT_EN={"chat": "Chat assistants", "research": "Research & study", "image": "Images & design", "video": "Video", "audio": "Audio & music", "code": "Coding & web building", "slides": "Slides & documents", "work": "Productivity & meetings", "auto": "Automation & agents", "data": "Data & analytics"};
 const HOME_STATS_EN=["Ready-made prompts", "Categories & fields", "AI tools", "Study modules"];
 const SLANG_EN={"عربي RTL": "Arabic RTL", "English": "English", "عربي + إنجليزي": "Arabic + English"};
-let LANG=(()=>{try{return JSON.parse(localStorage.getItem('atlas-lang'))==='ar'?'ar':'en'}catch(e){return 'en'}})();
+let LANG=(()=>{try{return JSON.parse(localStorage.getItem('atlas-lang'))==='en'?'en':'ar'}catch(e){return 'ar'}})();
 const TR=s=>LANG==='en'?(TOOL_EN[s]||s):s;
 const ORIG=new Map(),ATT=new Map(),AR_RE=/[\u0600-\u06FF]/;
 function trStr(str){const m=str.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2].replace(/\s+/g,' ');if(!core||!AR_RE.test(core))return null;
@@ -847,12 +971,14 @@ document.getElementById('lnBtn').onclick=()=>setLang(LANG==='en'?'ar':'en');
 /* ================= APP ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(k==='atlas-favs'||k==='atlas-prog')dispatchEvent(new Event('atlas-data'))}};
 const AR=n=>LANG==='en'?String(n):String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),Math.max(1600,m.length*55))}
 function copy(txt){const done=()=>toast('اتنسخ ✓');try{navigator.clipboard.writeText(txt).then(done,()=>fb())}catch(e){fb()}
  function fb(){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}}
 const gpt=t=>'https://chatgpt.com/?q='+encodeURIComponent(t),cla=t=>'https://claude.ai/new?q='+encodeURIComponent(t);
+/* Arabic-aware search normalization (أ/إ/آ→ا، ى→ي، ة→ه، تشكيل وتطويل) */
+const nz=s=>String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
 const hl=s=>esc(s).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>');
 
 /* ---------- theme ---------- */
@@ -863,9 +989,9 @@ $('#thBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';store.set('atlas-th
 
 /* ---------- favorites ---------- */
 let favs=store.get('atlas-favs',[]);
-const favKey=(t,x)=>t+'|'+x.slice(0,60);
+const favKey=(t,x)=>t+'|'+x;
 const isFav=(t,x)=>favs.some(f=>favKey(f.t,f.x)===favKey(t,x));
-function toggleFav(t,x,c){const k=favKey(t,x);if(favs.some(f=>favKey(f.t,f.x)===k)){favs=favs.filter(f=>favKey(f.t,f.x)!==k);toast('اتشال من المحفوظات')}else{favs.unshift({t,x,c:c||'',d:Date.now()});toast('اتحفظ ⭐')}store.set('atlas-favs',favs);updFav()}
+function toggleFav(t,x,c){const k=favKey(t,x);if(favs.some(f=>favKey(f.t,f.x)===k)){favs=favs.filter(f=>favKey(f.t,f.x)!==k);toast('اتشال من المحفوظات')}else{favs.unshift({t,x,c:c||'',d:Date.now()});if(!window.atlasUser&&!window._syncHint){window._syncHint=1;toast(LANG==='en'?'Saved ⭐ — sign in to find it on any device':'اتحفظ ⭐ — سجّل دخولك عشان تلاقيه على أي جهاز')}else toast('اتحفظ ⭐')}store.set('atlas-favs',favs);updFav()}
 function updFav(){$('#favCnt').textContent=favs.length;if(cur==='favs')renderFavs()}
 
 /* ---------- prompt card ---------- */
@@ -903,7 +1029,7 @@ function renderHome(){
 /* ---------- LEARN ---------- */
 let prog=store.get('atlas-prog',{}),curMod=null;
 function renderLearn(){const b=$('#learnBody');
- if(!curMod){b.innerHTML=`<div class="grid g4">${LESSONS.map(m=>{const d=(prog[m.id]||[]).length,p=Math.round(d/m.sec.length*100);return `<div class="card hov mod" data-mod="${m.id}"><div class="em">${m.ic}</div><h3>${esc(m.t)}</h3><p>${esc(m.s)}</p><p style="margin-top:8px;font-size:13px">${AR(m.sec.length)} دروس · ${AR(m.q.length)} أسئلة · خلصت ${AR(p)}٪</p><div class="pbar"><i style="width:${p}%"></i></div></div>`}).join('')}</div>
+ if(!curMod){b.innerHTML=`<div class="grid g4">${LESSONS.map(m=>{const d=(prog[m.id]||[]).length,p=Math.round(d/m.sec.length*100);return `<div class="card hov mod" data-mod="${m.id}"><div class="em">${m.ic}</div><h3>${esc(m.t)}</h3><p>${esc(m.s)}</p><p style="margin-top:8px;font-size:13px">${LANG==='en'?`${m.sec.length} lessons · ${m.q.length} questions · ${p}% done`:`${AR(m.sec.length)} دروس · ${AR(m.q.length)} أسئلة · خلصت ${AR(p)}٪`}</p><div class="pbar"><i style="width:${p}%"></i></div></div>`}).join('')}</div>
   <h2 class="st">📘 قاموس المصطلحات</h2>${GLOSS_SECS.map((sn,si)=>`<h3 class="gsec"><em>${AR(si+1)}</em> ${LANG==='en'?GLOSS_SECS_EN[si]:sn}</h3><div class="gl">${GLOSS.filter(g=>g[2]===si).map(g=>`<div><b>${g[0]}</b><span>${g[1]}</span></div>`).join('')}</div>`).join('')}`;
   b.querySelectorAll('[data-mod]').forEach(c=>c.onclick=()=>{curMod=c.dataset.mod;renderLearn();scrollTo(0,0)});return}
  const m=LESSONS.find(x=>x.id===curMod),done=prog[m.id]||[];
@@ -918,10 +1044,10 @@ function renderLearn(){const b=$('#learnBody');
 
 /* ---------- PROMPTS ---------- */
 let pcat='all';
-function renderPrompts(){const q=$('#pq').value.trim().toLowerCase();
+function renderPrompts(){const q=nz($('#pq').value.trim());
  $('#pcats').innerHTML=`<button class="${pcat==='all'?'on':''}" data-c="all">🌐 الكل<em>${AR(NP-BUILD_PROMPTS.length)}</em></button>`+PROMPTS.map(c=>`<button class="${pcat===c.id?'on':''}" data-c="${c.id}">${c.ic} ${c.n}<em>${AR(c.p.length)}</em></button>`).join('');
  $('#pcats').querySelectorAll('button').forEach(b=>b.onclick=()=>{pcat=b.dataset.c;renderPrompts()});
- const items=PROMPTS.filter(c=>pcat==='all'||c.id===pcat).flatMap(c=>c.p.map(p=>[p,c])).filter(([p,c])=>!q||(p[0]+' '+p[1]+' '+c.n).toLowerCase().includes(q));
+ const items=PROMPTS.filter(c=>pcat==='all'||c.id===pcat).flatMap(c=>c.p.map(p=>[p,c])).filter(([p,c])=>!q||nz(p[0]+' '+p[1]+' '+c.n).includes(q));
  $('#plist').innerHTML=items.length?items.map(([p,c])=>pcard(p[0],p[1],c.ic+' '+c.n)).join(''):`<div class="empty">مفيش نتايج 🤔 — جرّب كلمة تانية، أو <a href="#wizard">اعمل برومبتك بنفسك</a>.</div>`}
 $('#pq').oninput=renderPrompts;
 
@@ -1024,10 +1150,10 @@ function renderBuild(){$('#bList').innerHTML=BUILD_PROMPTS.map(p=>pcard(p[0],p[1
 /* ---------- TOOLS ---------- */
 let tcat='all';const TCOL={chat:'#8b5cf6',research:'#0ea5e9',image:'#ec4899',video:'#f43f5e',audio:'#f59e0b',code:'#10b981',slides:'#6366f1',work:'#14b8a6',auto:'#f97316',data:'#3b82f6'};
 function toolLogo(u){const h=u.replace(/^https?:\/\//,'').split('/')[0];return 'https://www.google.com/s2/favicons?domain='+encodeURIComponent(h)+'&sz=128'}
-function renderTools(){const q=$('#tq').value.trim().toLowerCase(),en=LANG==='en',cn=c=>en?TOOLCAT_EN[c[0]]:c[2];
+function renderTools(){const q=nz($('#tq').value.trim()),en=LANG==='en',cn=c=>en?TOOLCAT_EN[c[0]]:c[2];
  $('#tcats').innerHTML=`<button class="chip ${tcat==='all'?'on':''}" data-tc="all">🌐 ${en?'All':'الكل'} (${AR(TOOLS.length)})</button>`+TOOL_CATS.map(c=>`<button class="chip ${tcat===c[0]?'on':''}" data-tc="${c[0]}">${c[1]} ${cn(c)}</button>`).join('');
  $$('#tcats [data-tc]').forEach(b=>b.onclick=()=>{tcat=b.dataset.tc;renderTools()});
- const it=TOOLS.filter(t=>(tcat==='all'||t[1]===tcat)&&(!q||(t[0]+' '+t[3]+' '+t[4].join(' ')+' '+TOOL_CATS.find(c=>c[0]===t[1])[2]+' '+TR(t[3])+' '+t[4].map(TR).join(' ')+' '+TOOLCAT_EN[t[1]]).toLowerCase().includes(q)));
+ const it=TOOLS.filter(t=>(tcat==='all'||t[1]===tcat)&&(!q||nz(t[0]+' '+t[3]+' '+t[4].join(' ')+' '+TOOL_CATS.find(c=>c[0]===t[1])[2]+' '+TR(t[3])+' '+t[4].map(TR).join(' ')+' '+TOOLCAT_EN[t[1]]).includes(q)));
  $('#tlist').innerHTML=it.length?it.map(t=>{const c=TOOL_CATS.find(x=>x[0]===t[1]);return `<div class="card hov tc"><div class="th"><div class="av" style="background:${TCOL[t[1]]}">${esc(t[0][0])}<img src="${toolLogo(t[2])}" alt="${esc(t[0])} logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><div><h3>${esc(t[0])}</h3><small>${esc(t[2].replace(/^https?:\/\/(www\.)?/,''))}</small></div></div><p>${esc(TR(t[3]))}</p><div class="tags"><span>${c[1]} ${cn(c)}</span>${t[4].map(g=>`<span>${esc(TR(g))}</span>`).join('')}</div><div class="acts" style="margin-top:6px"><a class="btn pr sm" href="${t[2]}" target="_blank" rel="noopener">${en?'Open tool ↗':'افتح الأداة ↗'}</a></div></div>`}).join(''):`<div class="empty">${en?'No tool with that name 🤔':'مفيش أداة بالاسم ده 🤔'}</div>`}
 $('#tq').oninput=renderTools;
 
@@ -1039,12 +1165,12 @@ $('#fClr').onclick=()=>{if(!favs.length)return;if(confirm('متأكد إنك ع�
 /* ---------- GLOBAL SEARCH ---------- */
 let sres=[],ssel=0;
 function openS(){openM('sp');$('#spI').value='';runS();setTimeout(()=>$('#spI').focus(),50)}
-function runS(){const q=$('#spI').value.trim().toLowerCase();sres=[];
- if(q){PROMPTS.forEach(c=>c.p.forEach(p=>{if((p[0]+' '+p[1]+' '+c.n).toLowerCase().includes(q))sres.push({ic:c.ic,t:p[0],s:c.n,k:'برومبت',a:()=>openFill({t:p[0],x:p[1],cat:c.ic+' '+c.n})})}));
-  BUILD_PROMPTS.forEach(p=>{if((p[0]+' '+p[1]).toLowerCase().includes(q))sres.push({ic:'🧱',t:p[0],s:'بناء المواقع',k:'برومبت',a:()=>openFill({t:p[0],x:p[1],cat:'🧱 مواقع'})})});
-  TOOLS.forEach(t=>{if((t[0]+' '+t[3]+' '+t[4].join(' ')).toLowerCase().includes(q))sres.push({ic:'🧰',t:t[0],s:t[3],k:'أداة',a:()=>window.open(t[2],'_blank','noopener')})});
-  LESSONS.forEach(m=>m.sec.forEach(s=>{if((s[0]+' '+s[1]).toLowerCase().includes(q))sres.push({ic:m.ic,t:s[0],s:m.t,k:'درس',a:()=>{curMod=m.id;location.hash='learn';renderLearn()}})}));
-  GLOSS.forEach(g=>{if((g[0]+' '+g[1]).toLowerCase().includes(q))sres.push({ic:'📘',t:g[0],s:g[1],k:'مصطلح',a:()=>{curMod=null;location.hash='learn';renderLearn()}})})}
+function runS(){const q=nz($('#spI').value.trim());sres=[];
+ if(q){PROMPTS.forEach(c=>c.p.forEach(p=>{if(nz(p[0]+' '+p[1]+' '+c.n).includes(q))sres.push({ic:c.ic,t:p[0],s:c.n,k:'برومبت',a:()=>openFill({t:p[0],x:p[1],cat:c.ic+' '+c.n})})}));
+  BUILD_PROMPTS.forEach(p=>{if(nz(p[0]+' '+p[1]).includes(q))sres.push({ic:'🧱',t:p[0],s:'بناء المواقع',k:'برومبت',a:()=>openFill({t:p[0],x:p[1],cat:'🧱 مواقع'})})});
+  TOOLS.forEach(t=>{if(nz(t[0]+' '+t[3]+' '+t[4].join(' ')+' '+TR(t[3])+' '+t[4].map(TR).join(' ')).includes(q))sres.push({ic:'🧰',t:t[0],s:t[3],k:'أداة',a:()=>window.open(t[2],'_blank','noopener')})});
+  LESSONS.forEach(m=>m.sec.forEach(s=>{if(nz(s[0]+' '+s[1]).includes(q))sres.push({ic:m.ic,t:s[0],s:m.t,k:'درس',a:()=>{curMod=m.id;location.hash='learn';renderLearn()}})}));
+  GLOSS.forEach(g=>{if(nz(g[0]+' '+g[1]).includes(q))sres.push({ic:'📘',t:g[0],s:g[1],k:'مصطلح',a:()=>{curMod=null;location.hash='learn';renderLearn()}})})}
  sres=sres.slice(0,40);ssel=0;drawS(q)}
 function drawS(q){$('#spR').innerHTML=!q?'<p style="color:var(--mu);padding:14px">اكتب أي كلمة: إيميل، فيديو، CV، هلوسة، n8n…</p>':sres.length?sres.map((r,i)=>`<button class="${i===ssel?'sel':''}" data-i="${i}"><span style="font-size:20px">${r.ic}</span><div><b>${esc(r.t)}</b><small>${esc(r.s.slice(0,80))}</small></div><em>${r.k}</em></button>`).join(''):'<p style="color:var(--mu);padding:14px">مفيش نتايج.</p>';
  $$('#spR [data-i]').forEach(b=>b.onclick=()=>pickS(+b.dataset.i))}
@@ -1063,6 +1189,12 @@ addEventListener('hashchange',route);
 $('#mBtn').onclick=()=>$('#nav').classList.toggle('open');
 addEventListener('scroll',()=>$('#toTop').classList.toggle('on',scrollY>600),{passive:true});
 $('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+/* ---------- account sync hooks (used by the Firebase module) ---------- */
+window.atlasData=()=>({favs,prog});
+window.atlasApply=d=>{favs=Array.isArray(d.favs)?d.favs:[];prog=d.prog&&typeof d.prog==='object'?d.prog:{};
+ try{localStorage.setItem('atlas-favs',JSON.stringify(favs));localStorage.setItem('atlas-prog',JSON.stringify(prog))}catch(e){}
+ updFav();renderLearn();if(cur==='prompts')renderPrompts()};
 
 /* ---------- START ---------- */
 applyTheme();renderHome();renderLearn();renderPrompts();renderW();renderSites();renderBuild();renderTools();updFav();route();setLang(LANG,true);
@@ -1085,9 +1217,10 @@ function add(c,t){const e=document.createElement('div');e.className=c;e.innerHTM
 const sync=()=>document.body.classList.toggle('in-learn',location.hash.slice(1)==='learn');
 addEventListener('hashchange',sync);sync();
 const open=()=>{$('#ag').classList.add('on');setTimeout(()=>I.focus(),50)};
-$('#agOpen').onclick=open;$('#agX').onclick=()=>$('#ag').classList.remove('on');
+const needIn=()=>{if(window.atlasUser)return false;openAuth('in',['سجّل دخولك عشان تستخدم مساعد المذاكرة — مجانًا.','Sign in to use the study assistant — it’s free.']);return true};
+$('#agOpen').onclick=()=>{if(!needIn())open()};$('#agX').onclick=()=>$('#ag').classList.remove('on');
 add('s','اسأل عن أي حاجة مفهمتهاش في المذاكرة. ولو عاوز تثبّت درس معيّن، دوس "🤔 مفهمتش؟" جوه الدرس.');
-window.askAbout=(id,i)=>{const m=LESSONS.find(x=>x.id===id);pin={m:id,i};open();add('s','📌 اتثبّت الدرس: «'+m.sec[i][0]+'» — اسأل عن أي حاجة فيه.')};
+window.askAbout=(id,i)=>{if(needIn())return;const m=LESSONS.find(x=>x.id===id);pin={m:id,i};open();add('s','📌 اتثبّت الدرس: «'+m.sec[i][0]+'» — اسأل عن أي حاجة فيه.')};
 $('#agGo').onclick=async()=>{const st=$('#agSt'),go=$('#agGo');
  let ad=null;try{ad=navigator.gpu&&await navigator.gpu.requestAdapter();if(!ad)throw 0}catch(e){st.textContent='متصفحك أو جهازك مش بيدعم WebGPU. استخدم زر «اسأل على الواتساب» بدله.';return}
  let id=$('#agMd').value;if(!ad.features.has('shader-f16'))id=id.replace('q4f16_1','q4f32_1');console.log('AGENT GPU:',ad.info||'',[...ad.features],'model:',id);go.disabled=true;st.textContent='بيجهّز…';
@@ -1117,12 +1250,13 @@ $('#agCl').onclick=()=>{const q=I.value.trim()||(hist.filter(h=>h.role==='user')
 })();
 </script>
 <script type="module">
-/* ================= FIREBASE AUTH GATE (Google + Email/Password) ================= */
+/* ================= FIREBASE AUTH + SYNC (Google + Email/Password) ================= */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup,
   createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail,
   updateProfile, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAmgIOpHLeM7uY_fg6cF38tmdESjka1gEw",
@@ -1135,27 +1269,26 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 isSupported().then(ok => { if (ok) getAnalytics(app); }).catch(() => {});
 
 const $ = s => document.querySelector(s);
-const BODY = document.body, gate = $('#gate'), am = $('#am');
+const BODY = document.body, dlg = $('#authDlg'), am = $('#am');
+const isGuest = () => { try { return !!sessionStorage.getItem('atlas-guest'); } catch (e) { return false; } };
 const isAr = () => typeof LANG !== 'undefined' && LANG === 'ar';
 const T = (ar, en) => isAr() ? ar : en;
 
 /* --- bilingual labels --- */
 function applyLang() {
-  document.querySelectorAll('#am [data-ar],#gate [data-ar]').forEach(e => { e.textContent = isAr() ? e.dataset.ar : e.dataset.en; });
-  document.querySelectorAll('#gate [data-phar]').forEach(e => { e.placeholder = isAr() ? e.dataset.phar : e.dataset.phen; });
-  $('#gLn').textContent = $('#lnBtn').textContent;
-  const b = $('#authBtn'); b.setAttribute('aria-label', T('حسابي', 'My account')); b.title = b.getAttribute('aria-label');
+  document.querySelectorAll('#am [data-ar],#authDlg [data-ar],#gate [data-ar]').forEach(e => { e.textContent = isAr() ? e.dataset.ar : e.dataset.en; });
+  document.querySelectorAll('#authDlg [data-phar]').forEach(e => { e.placeholder = isAr() ? e.dataset.phar : e.dataset.phen; });
+  const b = $('#authBtn'); b.setAttribute('aria-label', auth.currentUser ? T('حسابي', 'My account') : T('تسجيل الدخول', 'Sign in')); b.title = b.getAttribute('aria-label');
 }
 $('#lnBtn').addEventListener('click', () => setTimeout(applyLang, 0));
-$('#gLn').onclick = () => $('#lnBtn').click();
-$('#gTh').onclick = () => $('#thBtn').click();
 
 /* --- account modal (signed-in only) --- */
 const closeAuth = () => am.classList.remove('on');
-$('#authBtn').onclick = () => { if (auth.currentUser) { am.classList.add('on'); applyLang(); } };
+$('#authBtn').onclick = () => { if (auth.currentUser) { am.classList.add('on'); applyLang(); } else openAuth('in'); };
 $('#amX').onclick = closeAuth;
 am.addEventListener('mousedown', e => { if (e.target === am) closeAuth(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
@@ -1163,10 +1296,10 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
 /* --- landing form --- */
 const msg = (t, type) => { const m = $('#amMsg'); m.textContent = t || ''; m.className = 'msg' + (type ? ' ' + type : ''); };
 function setMode(m) {
-  gate.dataset.mode = m; msg('');
+  dlg.dataset.mode = m; msg('');
   $('#amPass').autocomplete = m === 'up' ? 'new-password' : 'current-password';
 }
-$('#amSwap').onclick = () => setMode(gate.dataset.mode === 'in' ? 'up' : 'in');
+$('#amSwap').onclick = () => setMode(dlg.dataset.mode === 'in' ? 'up' : 'in');
 
 function errText(e) {
   const c = e && e.code || '';
@@ -1198,7 +1331,7 @@ $('#gBtn').onclick = async () => {
 
 $('#amForm').addEventListener('submit', async ev => {
   ev.preventDefault();
-  const email = $('#amEmail').value.trim(), pass = $('#amPass').value, up = gate.dataset.mode === 'up';
+  const email = $('#amEmail').value.trim(), pass = $('#amPass').value, up = dlg.dataset.mode === 'up';
   if (!email) { msg(T('اكتب الإيميل.', 'Enter your email.'), 'err'); return; }
   if (!pass) { msg(T('اكتب الباسورد.', 'Enter your password.'), 'err'); return; }
   busy(true); msg('');
@@ -1243,6 +1376,40 @@ function renderUser(u) {
   }
   applyLang();
 }
+/* --- cloud sync of favorites + study progress (Firestore: users/{uid}) --- */
+const SYNC_KEY = 'atlas-synced-uid';
+let syncUid = null, saveT = null;
+function mergeData(local, remote) {
+  const favs = [...(remote.favs || [])], seen = new Set(favs.map(f => f.t + '|' + f.x));
+  (local.favs || []).forEach(f => { const k = f.t + '|' + f.x; if (!seen.has(k)) { seen.add(k); favs.push(f); } });
+  favs.sort((a, b) => (b.d || 0) - (a.d || 0));
+  const prog = { ...(remote.prog || {}) };
+  Object.entries(local.prog || {}).forEach(([m, a]) => { prog[m] = [...new Set([...(prog[m] || []), ...a])]; });
+  return { favs, prog };
+}
+async function pushNow() {
+  if (!syncUid) return;
+  const d = window.atlasData();
+  try { await setDoc(doc(db, 'users', syncUid), { favs: d.favs, prog: d.prog, updated: serverTimestamp() }); }
+  catch (e) { console.warn('ATLAS sync save failed:', e); }
+}
+addEventListener('atlas-data', () => { if (!syncUid) return; clearTimeout(saveT); saveT = setTimeout(pushNow, 800); });
+async function startSync(u) {
+  try {
+    const snap = await getDoc(doc(db, 'users', u.uid));
+    const local = window.atlasData();
+    if (snap.exists()) {
+      const remote = snap.data();
+      // first sign-in on this browser: merge what was saved here with the account
+      // later visits: the account is the source of truth (so deletions stick)
+      const sameUser = localStorage.getItem(SYNC_KEY) === u.uid;
+      window.atlasApply(sameUser ? remote : mergeData(local, remote));
+    }
+    syncUid = u.uid; localStorage.setItem(SYNC_KEY, u.uid);
+    await pushNow();
+  } catch (e) { console.warn('ATLAS sync unavailable (check Firestore setup/rules):', e); }
+}
+
 let first = true;
 onAuthStateChanged(auth, u => {
   renderUser(u);
@@ -1251,10 +1418,14 @@ onAuthStateChanged(auth, u => {
   BODY.classList.remove('pending');
   if (u) {
     BODY.classList.remove('gated');
-    window.dispatchEvent(new Event('resize'));
+    startSync(u);
     if (!first) toast(T('أهلاً ' + (u.displayName || ''), 'Welcome ' + (u.displayName || '')));
   } else {
-    BODY.classList.add('gated'); closeAuth(); scrollTo(0, 0);
+    syncUid = null; try { localStorage.removeItem(SYNC_KEY); } catch (e) {}
+    closeAuth();
+    // after an explicit sign-out go back to the landing page
+    if (!first) { try { sessionStorage.removeItem('atlas-guest'); } catch (e) {} }
+    if (!isGuest()) { BODY.classList.add('gated'); scrollTo(0, 0); }
     if (!first) toast(T('اتسجّل خروج', 'Signed out'));
   }
   first = false;
@@ -1262,27 +1433,56 @@ onAuthStateChanged(auth, u => {
 applyLang();
 </script>
 <script>
+/* ================= SIGN-IN DIALOG (opened on demand, site stays open) ================= */
 (function(){
-var N=[['📖','اتعلّم','Learn','دروس مبسّطة بالمصري، ومساعد مذاكرة جوه الموقع يشرح لك أي حاجة مفهمتهاش.','Simple lessons plus a study assistant inside the site that explains anything you missed.'],
-['📚','مكتبة البرومبتات','Prompt library','برومبتات جاهزة لكل شغلانة. انسخ، عدّل، وابدأ.','Ready-made prompts for every job. Copy, tweak, and go.'],
-['🪄','اعمل برومبتك','Build a prompt','جاوب على أسئلة بسيطة ويطلع لك برومبت كامل.','Answer a few simple questions and get a complete prompt.'],
-['🧱','ابنِ موقع / SaaS','Build a site / SaaS','برومبتات خطوة بخطوة لبناء موقعك أو منتجك.','Step-by-step prompts to build your site or product.'],
-['🧰','أدوات الـ AI','AI tools','دليل لأشهر الأدوات، وتعرف أنهي واحدة تناسب شغلك.','A guide to the most popular tools, and which one fits your work.']];
-var g=document.getElementById('gate'),d=document.getElementById('authDlg'),nd=[].slice.call(g.querySelectorAll('.nd')),cur=0,t=null,last=null;
+var d=document.getElementById('authDlg'),last=null;
+var DEF=['سجّل دخولك عشان تحفظ برومبتاتك وتقدّمك في المذاكرة وتلاقيهم على أي جهاز، وتستخدم مساعد المذاكرة.','Sign in to keep your saved prompts and study progress on any device, and to use the study assistant.'];
+window.openAuth=function(m,why){last=document.activeElement;var W=why||DEF,sub=document.getElementById('amSub');
+ d.dataset.mode=m||'in';sub.dataset.ar=W[0];sub.dataset.en=W[1];sub.textContent=(typeof LANG==='undefined'||LANG==='ar')?W[0]:W[1];
+ document.getElementById('amMsg').textContent='';document.getElementById('amPass').autocomplete=d.dataset.mode==='up'?'new-password':'current-password';
+ d.classList.add('on');setTimeout(function(){document.getElementById(d.dataset.mode==='up'?'amName':'amEmail').focus()},60)};
+function close(){d.classList.remove('on');if(last&&last.focus)last.focus()}
+document.getElementById('gX').onclick=close;
+document.getElementById('authBtn').onclick=function(){window.openAuth('in')}; // replaced by the Firebase module once it loads
+document.getElementById('amSwap').onclick=function(){d.dataset.mode=d.dataset.mode==='in'?'up':'in'};
+d.addEventListener('mousedown',function(e){if(e.target===d)close()});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on'))close()});
+addEventListener('atlas-auth',function(e){if(e.detail)d.classList.remove('on')});
+
+/* ---- landing page ---- */
+var N=[['📖','اتعلّم','Learn','دروس مبسّطة بالمصري، ومساعد مذاكرة جوه الموقع يشرح لك أي حاجة مفهمتهاش.','Simple lessons plus a study assistant inside the site that explains anything you missed.','learn'],
+['📚','مكتبة البرومبتات','Prompt library','برومبتات جاهزة لكل شغلانة. انسخ، عدّل، وابدأ.','Ready-made prompts for every job. Copy, tweak, and go.','prompts'],
+['🪄','اعمل برومبتك','Build a prompt','جاوب على أسئلة بسيطة ويطلع لك برومبت كامل.','Answer a few simple questions and get a complete prompt.','wizard'],
+['🧱','ابنِ موقع / SaaS','Build a site / SaaS','برومبتات خطوة بخطوة لبناء موقعك أو منتجك.','Step-by-step prompts to build your site or product.','sites'],
+['🧰','أدوات الـ AI','AI tools','دليل لأشهر الأدوات، وتعرف أنهي واحدة تناسب شغلك.','A guide to the most popular tools, and which one fits your work.','tools']];
+var g=document.getElementById('gate'),nd=[].slice.call(g.querySelectorAll('.nd')),cur=0,t=null;
 function ar(){return typeof LANG==='undefined'||LANG==='ar'}
 function show(i){cur=i;nd.forEach(function(n,k){n.classList.toggle('on',k===i)});var x=N[i],a=ar();document.getElementById('infT').textContent=x[0]+' '+(a?x[1]:x[2]);document.getElementById('infP').textContent=a?x[3]:x[4]}
 function stop(){clearInterval(t);t=null}
 nd.forEach(function(n,k){['mouseenter','focus','click'].forEach(function(ev){n.addEventListener(ev,function(){stop();show(k)})})});
 show(0);t=setInterval(function(){show((cur+1)%N.length)},3200);
-document.getElementById('lnBtn').addEventListener('click',function(){setTimeout(function(){show(cur)},0)});
-document.getElementById('gLn').addEventListener('click',function(){setTimeout(function(){show(cur)},0)});
-function open(m,from){last=from;g.dataset.mode=m;document.getElementById('amMsg').textContent='';document.getElementById('amPass').autocomplete=m==='up'?'new-password':'current-password';d.classList.add('on');setTimeout(function(){document.getElementById(m==='up'?'amName':'amEmail').focus()},60)}
-function close(){d.classList.remove('on');if(last)last.focus()}
-g.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.open,b)})});
-document.getElementById('gX').onclick=close;
-d.addEventListener('mousedown',function(e){if(e.target===d)close()});
-addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on'))close()});
-addEventListener('atlas-auth',function(){d.classList.remove('on')});
+/* guest mode */
+window.enterGuest=function(page){try{sessionStorage.setItem('atlas-guest','1')}catch(e){}document.body.classList.remove('gated','pending');if(page)location.hash=page;scrollTo(0,0);dispatchEvent(new Event('resize'))};
+g.querySelectorAll('[data-guest]').forEach(function(b){b.addEventListener('click',function(){window.enterGuest()})});
+/* stations: each one opens its page as a guest */
+function stations(){var a=ar();document.getElementById('gStn').innerHTML=N.map(function(x){return '<button type="button" class="stn" data-page="'+x[5]+'"><span class="em">'+x[0]+'</span><h3>'+(a?x[1]:x[2])+'</h3><p>'+(a?x[3]:x[4])+'</p><span class="go2">'+(a?'جرّبها ←':'Try it →')+'</span></button>'}).join('');
+ g.querySelectorAll('.stn').forEach(function(b){b.onclick=function(){window.enterGuest(b.dataset.page)}})}
+/* real numbers from the site's own content, counted up */
+var NUM={prompts:typeof NP!=='undefined'?NP:0,tools:typeof TOOLS!=='undefined'?TOOLS.length:0,lessons:typeof LESSONS!=='undefined'?LESSONS.length:0,terms:typeof GLOSS!=='undefined'?GLOSS.length:0},counted=false;
+function fmtN(n){var s=String(n)+(n>=10?'+':'');return ar()?s.replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}):s}
+function nums(anim){g.querySelectorAll('[data-n]').forEach(function(el){var to=NUM[el.dataset.n]||0;if(!anim){el.textContent=fmtN(to);return}var t0=performance.now();(function step(now){var p=Math.min(1,(now-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=fmtN(Math.round(to*e));if(p<1)requestAnimationFrame(step)})(t0)})}
+/* reveal on scroll */
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+g.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+var nio='IntersectionObserver' in window?new IntersectionObserver(function(es){if(es[0].isIntersecting&&!counted){counted=true;nums(!matchMedia('(prefers-reduced-motion: reduce)').matches);nio.disconnect()}}):null;
+nio?nio.observe(g.querySelector('.gnum')):nums(false);
+/* buttons, language, theme */
+g.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){window.openAuth(b.dataset.open)})});
+function gLang(){var a=ar();document.getElementById('gLn').textContent=a?'EN':'عربي';g.querySelectorAll('[data-ar]').forEach(function(e){e.textContent=a?e.dataset.ar:e.dataset.en});g.querySelectorAll('.pp .sc').forEach(function(e,i){e.textContent=a?['٢/١٠','١٠/١٠'][i]:['2/10','10/10'][i]});g.querySelector('.gba .arw').textContent=a?'←':'→';stations();show(cur);if(counted)nums(false)}
+document.getElementById('gLn').onclick=function(){document.getElementById('lnBtn').click()};
+document.getElementById('lnBtn').addEventListener('click',function(){setTimeout(gLang,0)});
+document.getElementById('gTh').onclick=function(){document.getElementById('thBtn').click()};
+gLang();
 })();
 </script>
 </body></html>
