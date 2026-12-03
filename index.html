@@ -330,7 +330,7 @@ body.pending .gin{display:none}
 .gsh .kick{margin-bottom:12px}
 .gsh h2{font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.25;text-wrap:balance}
 .gsh p{color:var(--mu);font-size:17px;margin-top:8px}
-.gstn{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:st}
+.gstn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:st}
 .stn{position:relative;text-align:start;padding:22px 18px 20px;border-radius:20px;border:1px solid var(--bd);background:var(--card);cursor:pointer;transition:.3s;overflow:hidden}
 .stn::before{counter-increment:st;content:"0" counter(st);position:absolute;top:12px;inset-inline-end:16px;font-weight:900;font-size:30px;color:color-mix(in srgb,var(--tx) 8%,transparent)}
 .stn::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--g);transform:scaleX(0);transition:.35s}
@@ -364,11 +364,77 @@ body.pending .gin{display:none}
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
-@media(max-width:1000px){.gstn{grid-template-columns:repeat(2,1fr)}.gstn .stn:last-child{grid-column:1/-1}}
+@media(max-width:1000px){.gstn{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.gh{grid-template-columns:1fr;gap:36px;padding-top:40px}.gba{grid-template-columns:1fr}.gba .arw{transform:rotate(90deg)}.fc.f1{inset-inline-start:-6px}}
 .gbadge span{text-wrap:balance}
 @media(max-width:560px){.gbadge{font-size:12.5px}.gtop{padding:0 8px}.gtop .logo{font-size:17px}.gtop .logo i{width:32px;height:32px}#gTh{display:none}.gnum{grid-template-columns:repeat(2,auto);gap:18px 34px}.gstn{grid-template-columns:1fr}.fc{display:none}.gtop .btn.pr{padding:8px 12px}.gcta .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){.route{animation:none;stroke-dashoffset:0}.nd{animation:none;opacity:1}.nd.on .h,.fc,.gbg .gl,.gh h1 .gt{animation:none}.rv{opacity:1;transform:none;transition:none}}
+/* ===== AI Engineering roadmap ===== */
+#p-roadmap{--rg:linear-gradient(120deg,#4f46e5,#ec4899 55%,#f59e0b);--rsh:0 10px 30px rgba(20,20,60,.18)}
+.rm-hero{background:var(--rg);color:#fff;border-radius:28px;padding:clamp(26px,4vw,48px) clamp(18px,4vw,44px) 110px;position:relative;overflow:hidden}
+.rm-hero::before,.rm-hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+.rm-hero::before{width:420px;height:420px;top:-180px;left:-120px}.rm-hero::after{width:260px;height:260px;bottom:-120px;right:10%}
+.rm-hero>*{position:relative;z-index:1}
+.rm-hero h1{font-size:clamp(28px,4.6vw,46px);font-weight:900;line-height:1.25}
+.rm-lead{font-size:17.5px;max-width:60ch;margin:12px 0 22px;opacity:.92}
+.rm-stats{display:flex;flex-wrap:wrap;gap:12px}
+.rm-st{background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:10px 18px;min-width:130px}
+.rm-st b{display:block;font-size:26px;line-height:1.3}.rm-st span{font-size:14px;opacity:.9}
+.rm-mapcard{background:var(--card);border:1px solid var(--bd);border-radius:28px;box-shadow:var(--rsh);position:relative;z-index:2;margin:-80px 12px 0}
+.rm-chips{display:flex;flex-wrap:wrap;gap:8px;padding:18px 22px 0}
+.rm-chip{display:flex;align-items:center;gap:8px;background:var(--card2);border-radius:999px;padding:4px 14px 4px 6px;font-size:14px;font-weight:700}
+.rm-chip i{width:24px;height:24px;border-radius:50%;background:var(--rg);color:#fff;font-style:normal;font-size:13px;display:grid;place-items:center;font-weight:800}
+#rmMap{position:relative;min-height:420px}
+#rmMap>svg{position:absolute;inset:0;width:100%;height:100%}
+.rm-pin{position:absolute;transform:translate(-50%,-26px);display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;color:var(--tx);width:160px}
+.rm-dot{width:52px;height:52px;border-radius:50%;border:4px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--rg) border-box;display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:var(--rsh);transition:transform .25s}
+.rm-pin.done .rm-dot{background:var(--rg) padding-box,var(--rg) border-box;color:#fff}
+.rm-pin.on .rm-dot{transform:scale(1.18);box-shadow:0 0 0 8px rgba(236,72,153,.2),var(--rsh)}
+.rm-pin:hover .rm-dot{transform:scale(1.1)}.rm-pin.on:hover .rm-dot{transform:scale(1.18)}
+.rm-pin:focus-visible{outline:none}.rm-pin:focus-visible .rm-dot{outline:3px solid #ec4899;outline-offset:4px}
+.rm-lbl{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:3px 12px;font-weight:800;font-size:14.5px;line-height:1.5;text-align:center}
+.rm-lbl small{display:block;font-weight:600;font-size:12px;color:var(--mu)}
+#rmSheet{margin-top:28px;scroll-margin-top:84px}
+.rm-card{background:var(--card);border:1px solid var(--bd);border-radius:28px;box-shadow:var(--rsh);overflow:hidden}
+.rm-ctop{background:var(--rg);color:#fff;padding:22px clamp(18px,3vw,34px);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.rm-ctop h2{font-size:clamp(22px,3vw,28px);font-weight:900;line-height:1.3}
+.rm-ctop p{opacity:.9}
+.rm-no{width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:26px;font-weight:900}
+.rm-ring{margin-inline-start:auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.25) 0)}
+.rm-ring span{width:50px;height:50px;border-radius:50%;background:#ec4899;display:grid;place-items:center}
+.rm-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;padding:clamp(18px,3vw,34px)}
+.rm-body h3{font-size:18px;font-weight:900}
+.rm-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.rm-tag{background:var(--card2);border-radius:999px;padding:3px 14px;font-size:14px;white-space:nowrap;font-weight:700}
+.rm-desc{font-size:16.5px;max-width:66ch;margin:0 0 18px;color:var(--mu)}
+.rm-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.rm-list label{display:flex;gap:12px;align-items:center;background:var(--card2);border-radius:14px;padding:11px 14px;cursor:pointer;min-height:48px}
+.rm-list input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--mu);flex:none;display:grid;place-items:center;cursor:pointer;margin:0}
+.rm-list input:checked{background:var(--rg);border-color:transparent}
+.rm-list input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.rm-list input:focus-visible{outline:3px solid #ec4899;outline-offset:2px}
+.rm-list label:has(input:checked) span{color:var(--mu);text-decoration:line-through}
+.rm-box{background:var(--card2);border-radius:20px;padding:18px;margin-bottom:14px}
+.rm-box h3{margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.rm-res{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rm-res li,.rm-ytl{background:var(--bg2);border-radius:14px;padding:12px 14px}
+.rm-res b,.rm-ytl b{display:block}.rm-res small,.rm-ytl small{display:block;color:var(--mu);margin-bottom:6px}
+.rm-url{display:inline-flex;align-items:center;gap:6px;min-height:34px;max-width:100%;padding:4px 14px;border-radius:999px;background:var(--rg);color:#fff;font-size:13px;text-decoration:none;overflow-wrap:anywhere;direction:ltr}
+.rm-url:hover{filter:brightness(1.08)}
+.rm-yt h3 svg{width:26px;height:26px;flex:none}
+.rm-ytl{display:block;text-decoration:none;border:2px solid transparent}
+.rm-ytl:hover,.rm-ytl:focus-visible{border-color:#ff0033;outline:none}
+.rm-ytl .rm-url{background:#ff0033}
+.rm-proj{background:transparent;border:2px dashed #ec4899}
+.rm-nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.rm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:4px}
+.rm-tip{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:20px}
+.rm-tip i{display:block;width:40px;height:6px;border-radius:9px;background:var(--rg);margin-bottom:12px}
+.rm-tip h3{font-size:18px;font-weight:900}
+.rm-tip p{margin-top:6px;color:var(--mu);font-size:15px}
+.rm-foot{margin-top:22px;font-size:13px;color:var(--mu);text-align:center}
+@media(max-width:820px){.rm-body{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#p-roadmap *{transition:none!important}}
 /* ===== sign-in dialog ===== */
 .adlg .ac{max-width:420px;animation:pop .25s ease-out}
 @keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}}
@@ -388,6 +454,7 @@ body.pending .gin{display:none}
     <a href="#wizard" data-p="wizard">🪄 اعمل برومبتك</a>
     <a href="#sites" data-p="sites">🧱 ابنِ موقع / SaaS</a>
     <a href="#tools" data-p="tools">🧰 أدوات الـ AI</a>
+    <a href="#roadmap" data-p="roadmap">🎓 AI Engineering</a>
     <a href="#favs" data-p="favs">⭐ محفوظاتي</a>
   </nav>
   <button class="sbtn" id="sOpen"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>ابحث في كل حاجة</span><kbd>Ctrl K</kbd></button>
@@ -469,6 +536,24 @@ body.pending .gin{display:none}
   <div class="grid g4" id="tlist"></div>
 </section>
 
+<!-- AI ENGINEERING ROADMAP -->
+<section class="pg" id="p-roadmap">
+  <div class="rm-hero">
+   <h1>رحلتك عشان تبقى AI Engineer</h1>
+   <p class="rm-lead">٩ محطات من الصفر لحد أول شغل. دوس على أي محطة تشوف هتتعلم فيها إيه، المصادر باللينكات، ومشروع تعمله. علّم على اللي خلصته وهتشوف الخط بيتلوّن معاك.</p>
+   <div class="rm-stats" aria-live="polite">
+    <div class="rm-st"><b id="rmPct">٠٪</b><span>من الرحلة</span></div>
+    <div class="rm-st"><b id="rmCnt">٠</b><span>محطات خلصت</span></div>
+    <div class="rm-st"><b id="rmEta">—</b><span>فاضلك تقريباً</span></div>
+   </div>
+  </div>
+  <div class="rm-mapcard"><div class="rm-chips" id="rmLegend"></div><div id="rmMap" role="group" aria-label="خريطة المحطات"><svg id="rmSvg" aria-hidden="true"></svg></div></div>
+  <div id="rmSheet"></div>
+  <h2 class="st">💡 نصايح تختصر عليك الطريق</h2>
+  <div class="rm-grid"><div class="rm-tip"><i></i><h3>ابني وانت بتتعلم</h3><p>كل محطة فيها مشروع. ارفعه على GitHub بـ README واضح. ٥ مشاريع حقيقية أقوى من ٢٠ شهادة.</p></div><div class="rm-tip"><i></i><h3>متتجننش على الرياضيات</h3><p>اتعلم اللي محتاجه وقت ما تحتاجه. الفهم البصري أهم من حل المسائل في الأول.</p></div><div class="rm-tip"><i></i><h3>المدة الواقعية</h3><p>بمعدل ٢–٣ ساعات يومياً، الطريق كله بياخد حوالي ١٢–١٨ شهر. لو عندك خلفية برمجة اختصر أول محطتين.</p></div><div class="rm-tip"><i></i><h3>ابدأ بالعربي وكمّل بالإنجليزي</h3><p>المصادر العربي ممتازة تفهم بيها الفكرة، بس أغلب الدوكيومنتيشن والجديد بالإنجليزي، فاتعود عليه.</p></div><div class="rm-tip"><i></i><h3>اكتب عن اللي اتعلمته</h3><p>بوست على LinkedIn كل أسبوع عن حاجة عملتها بيجيبلك فرص أكتر مما تتخيل.</p></div><div class="rm-tip"><i></i><h3>ابدأ بالفريلانس بدري</h3><p>بوتات، أتمتة، RAG للشركات الصغيرة… مشاريع صغيرة مدفوعة بتديك خبرة سوق حقيقية.</p></div></div>
+  <p class="rm-foot">المدد تقديرية لحد بيذاكر ٢–٣ ساعات يومياً · المصادر المذكورة مجانية أو ليها نسخة مجانية</p>
+</section>
+
 <!-- FAVS -->
 <section class="pg" id="p-favs">
   <div class="ph"><span class="kick">⭐ محفوظاتي</span><h1>البرومبتات <span class="gt">اللي حفظتها</span></h1><p>بتتحفظ على المتصفح ده. تقدر تصدّرها ملف نصي.</p></div>
@@ -545,7 +630,7 @@ body.pending .gin{display:none}
 
    <!-- STATIONS -->
    <div class="gsec rv">
-    <div class="gsh"><span class="kick" data-ar="✦ رحلتك في ٥ محطات" data-en="✦ Your journey in 5 stops">✦ رحلتك في ٥ محطات</span><h2 data-ar="كل اللي محتاجه عشان تشتغل بالـ AI صح" data-en="Everything you need to work with AI properly">كل اللي محتاجه عشان تشتغل بالـ AI صح</h2><p data-ar="دوس على أي محطة وجرّبها دلوقتي." data-en="Tap any stop and try it right now.">دوس على أي محطة وجرّبها دلوقتي.</p></div>
+    <div class="gsh"><span class="kick" data-ar="✦ رحلتك في ٦ محطات" data-en="✦ Your journey in 6 stops">✦ رحلتك في ٦ محطات</span><h2 data-ar="كل اللي محتاجه عشان تشتغل بالـ AI صح" data-en="Everything you need to work with AI properly">كل اللي محتاجه عشان تشتغل بالـ AI صح</h2><p data-ar="دوس على أي محطة وجرّبها دلوقتي." data-en="Tap any stop and try it right now.">دوس على أي محطة وجرّبها دلوقتي.</p></div>
     <div class="gstn" id="gStn"></div>
    </div>
 
@@ -1023,7 +1108,7 @@ function renderHome(){
  $('#stats').innerHTML=[[NP,LANG==='en'?HOME_STATS_EN[0]:'برومبت جاهز'],[PROMPTS.length,LANG==='en'?HOME_STATS_EN[1]:'تصنيف ومجال'],[TOOLS.length,LANG==='en'?HOME_STATS_EN[2]:'أداة AI'],[LESSONS.length,LANG==='en'?HOME_STATS_EN[3]:'وحدات مذاكرة']].map(s=>`<div class="stat"><b class="gt">${AR(s[0])}+</b><span>${s[1]}</span></div>`).join('');
  const all=PROMPTS.flatMap(c=>c.p.map(p=>[p,c.n]));const d=new Date(),[p,c]=all[(d.getFullYear()*400+d.getMonth()*31+d.getDate())%all.length];
  $('#potd').innerHTML=`<span class="kick">${LANG==='en'?'🎁 Prompt of the day':'🎁 برومبت النهارده'} · ${esc(c)}</span><h3 style="font-size:20px;font-weight:900">${esc(p[0])}</h3><pre>${hl(p[1])}</pre><div class="acts"><button class="btn pr sm" data-fill="${REG.push({t:p[0],x:p[1],cat:c})-1}">✏️ املأ واستخدم</button><button class="btn sm" data-go="prompts">شوف المكتبة كلها ←</button></div>`;
- $('#homeCards').innerHTML=(LANG==='en'?[['📖','Want to study','Session summaries + short quizzes + a glossary of terms.','learn'],['📚','Want a ready-made prompt',`${NP}+ prompts across ${PROMPTS.length} fields — fill in your details and copy.`,'prompts'],['🪄','Want to craft your own prompt','Answer a few simple questions and get a professional prompt using the CLEAR framework.','wizard'],['🧱','Want to build a site','A prompt generator for building any site or SaaS in a single HTML file.','sites'],['🧰','Looking for a tool',`${TOOLS.length} tools organized by use, with links.`,'tools'],['⭐','Your saved prompts','Every prompt you saved in one place, ready to export.','favs']]:[['📖','عاوز تذاكر','ملخصات الجلسات بالمصري + اختبارات قصيرة + قاموس مصطلحات.','learn'],['📚','عاوز برومبت جاهز',`${AR(NP)}+ برومبت لـ ${AR(PROMPTS.length)} مجال، تملاه بياناتك وتنسخه.`,'prompts'],['🪄','عاوز تعمل برومبتك','جاوب على أسئلة بسيطة ويطلعلك برومبت محترف بإطار CLEAR.','wizard'],['🧱','عاوز تبني موقع','مولّد برومبت لبناء أي موقع أو SaaS في ملف HTML واحد.','sites'],['🧰','بتدوّر على أداة',`${AR(TOOLS.length)} أداة مترتبة حسب الاستخدام بلينكاتها.`,'tools'],['⭐','محفوظاتك','كل برومبت حفظته في مكان واحد وتصدّره.','favs']]).map(c=>`<div class="card hov go" data-go="${c[3]}"><div class="em">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');
+ $('#homeCards').innerHTML=(LANG==='en'?[['📖','Want to study','Session summaries + short quizzes + a glossary of terms.','learn'],['📚','Want a ready-made prompt',`${NP}+ prompts across ${PROMPTS.length} fields — fill in your details and copy.`,'prompts'],['🪄','Want to craft your own prompt','Answer a few simple questions and get a professional prompt using the CLEAR framework.','wizard'],['🧱','Want to build a site','A prompt generator for building any site or SaaS in a single HTML file.','sites'],['🧰','Looking for a tool',`${TOOLS.length} tools organized by use, with links.`,'tools'],['🎓','AI Engineering','A 9-stop roadmap from zero to your first AI Engineer job, with resources and projects.','roadmap'],['⭐','Your saved prompts','Every prompt you saved in one place, ready to export.','favs']]:[['📖','عاوز تذاكر','ملخصات الجلسات بالمصري + اختبارات قصيرة + قاموس مصطلحات.','learn'],['📚','عاوز برومبت جاهز',`${AR(NP)}+ برومبت لـ ${AR(PROMPTS.length)} مجال، تملاه بياناتك وتنسخه.`,'prompts'],['🪄','عاوز تعمل برومبتك','جاوب على أسئلة بسيطة ويطلعلك برومبت محترف بإطار CLEAR.','wizard'],['🧱','عاوز تبني موقع','مولّد برومبت لبناء أي موقع أو SaaS في ملف HTML واحد.','sites'],['🧰','بتدوّر على أداة',`${AR(TOOLS.length)} أداة مترتبة حسب الاستخدام بلينكاتها.`,'tools'],['🎓','AI Engineering','رود ماب من ٩ محطات من الصفر لحد أول شغل كـ AI Engineer، بالمصادر والمشاريع.','roadmap'],['⭐','محفوظاتك','كل برومبت حفظته في مكان واحد وتصدّره.','favs']]).map(c=>`<div class="card hov go" data-go="${c[3]}"><div class="em">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');
 }
 
 /* ---------- LEARN ---------- */
@@ -1181,7 +1266,7 @@ $('#sOpen').onclick=openS;
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openS()}else if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openS()}else if(e.key==='Escape')$$('.md.on').forEach(m=>closeM(m.id))});
 
 /* ---------- ROUTER ---------- */
-let cur='home';const PAGES=['home','learn','prompts','wizard','sites','tools','favs'];
+let cur='home';const PAGES=['home','learn','prompts','wizard','sites','tools','roadmap','favs'];
 function route(){const h=location.hash.slice(1);cur=PAGES.includes(h)?h:'home';
  $$('section.pg').forEach(s=>s.classList.toggle('on',s.id==='p-'+cur));$$('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.p===cur));
  $('#nav').classList.remove('open');if(cur==='favs')renderFavs();if(cur==='learn')renderLearn();scrollTo({top:0})}
@@ -1199,6 +1284,120 @@ window.atlasApply=d=>{favs=Array.isArray(d.favs)?d.favs:[];prog=d.prog&&typeof d
 /* ---------- START ---------- */
 applyTheme();renderHome();renderLearn();renderPrompts();renderW();renderSites();renderBuild();renderTools();updFav();route();setLang(LANG,true);
 
+</script>
+<script>
+/* ================= AI ENGINEERING ROADMAP ================= */
+(()=>{
+const L=[["الأساسيات","برمجة · رياضيات · داتا","var(--L1)"],["الذكاء الاصطناعي","Machine Learning · Deep Learning","var(--L2)"],["Generative AI","LLMs · RAG · Agents","var(--L3)"],["الإطلاق","نشر · بورتفوليو · شغل","var(--L4)"]];
+const S=[
+{l:0,n:"أساسيات البرمجة",e:"Programming",w:"٦–٨ أسابيع",wk:7,d:"بايثون هي لغة الـ AI الأساسية. هدفك هنا تكتب كود نضيف وتعرف تشتغل بأدوات المبرمج اليومية.",
+ t:["Python: المتغيرات، الشروط، اللوبس، الفانكشنز","OOP: الكلاسات والـ objects","Data Structures: lists, dicts, sets + Big-O ببساطة","Git و GitHub: commit, branch, pull request","التيرمينال وأساسيات Linux","Virtual environments و pip"],
+ r:[["CS50's Python (Harvard)","https://cs50.harvard.edu/python/","كورس مجاني ممتاز من الصفر"],["Git Book","https://git-scm.com/book/en/v2","المرجع الرسمي لـ Git"],["The Python Tutorial","https://docs.python.org/3/tutorial/","الشرح الرسمي للغة"]],
+ y:["كورس بايثون – Elzero Web School","https://www.youtube.com/playlist?list=PLCTifDArWwqKANPYbIDmso_ZOKNtQiWaE","شرح بايثون من الصفر بالعربي مع تمارين"],
+ p:"اعمل برنامج CLI لإدارة المصاريف بيحفظ في ملف JSON، وارفعه على GitHub."},
+{l:0,n:"الرياضيات",e:"Math for AI",w:"٤–٦ أسابيع",wk:5,d:"مش محتاج تبقى عالم رياضيات، بس لازم تفهم الفكرة ورا الموديلات: المتجهات، المشتقات، والاحتمالات.",
+ t:["Linear Algebra: vectors, matrices, ضرب المصفوفات","Calculus: المشتقة و Gradient و Chain rule","الاحتمالات: التوزيعات و Bayes","الإحصاء: المتوسط، الانحراف، الـ hypothesis testing"],
+ r:[["3Blue1Brown – Essence of Linear Algebra","https://www.3blue1brown.com/topics/linear-algebra","شرح بصري هيغير فهمك"],["Khan Academy","https://www.khanacademy.org/math","لو محتاج تراجع أي جزئية"],["3Blue1Brown – Essence of Calculus","https://www.3blue1brown.com/topics/calculus","التفاضل بشكل بصري"]],
+ y:["مقدمة في الجبر الخطي لتعلم الآلة","https://www.youtube.com/playlist?list=PLu1nnZ4q7vDENqW6GRtA0-e45hHhGhfq0","أهم خصائص المصفوفات اللي بتستخدم في ML"],
+ p:"اكتب Gradient Descent بإيدك بـ NumPy عشان تلاقي أقل نقطة في دالة بسيطة."},
+{l:0,n:"التعامل مع الداتا",e:"Data Skills",w:"٤ أسابيع",wk:4,d:"الموديل قد الداتا اللي بيتغذى عليها. هنا هتتعلم تنضف وتحلل وتعرض الداتا.",
+ t:["NumPy: arrays و vectorization","Pandas: تنضيف وتجميع وفلترة الداتا","Matplotlib / Seaborn: الرسوم البيانية","SQL: SELECT, JOIN, GROUP BY","Jupyter Notebooks"],
+ r:[["Kaggle Learn","https://www.kaggle.com/learn","كورسات قصيرة عملية لـ Pandas و SQL"],["Python Data Science Handbook","https://jakevdp.github.io/PythonDataScienceHandbook/","كتاب مجاني أونلاين"]],
+ y:["شرح Pandas DataFrame بالعربي","https://www.youtube.com/watch?v=nkBK3L2W47g","التعامل مع الداتا وقراءتها من الملفات"],
+ p:"خد داتا سِت من Kaggle، نضفها، وطلع منها ٥ insights برسومات في notebook."},
+{l:1,n:"Machine Learning",e:"Classical ML",w:"٨ أسابيع",wk:8,d:"قلب المجال. هتفهم إزاي الموديل بيتعلم من الداتا، وإزاي تقيس إنه شغال صح.",
+ t:["Supervised: Regression و Classification","Unsupervised: Clustering و PCA","Decision Trees و Random Forest و XGBoost","Train/Test split و Cross-validation","Metrics: Accuracy, Precision, Recall, F1","Overfitting و Regularization","Feature engineering"],
+ r:[["Machine Learning Specialization – Andrew Ng","https://www.coursera.org/specializations/machine-learning-introduction","أشهر كورس ML في العالم"],["scikit-learn docs","https://scikit-learn.org/stable/user_guide.html","المكتبة اللي هتستخدمها"],["Google ML Crash Course","https://developers.google.com/machine-learning/crash-course","كورس مجاني سريع من جوجل"]],
+ y:["سلسلة Machine Learning – م. هشام عاصم","https://www.youtube.com/HeshamAsem/playlists","من أشهر الشروحات العربي لتعلم الآلة"],
+ p:"موديل يتوقع أسعار الشقق أو churn العملاء، وادخل بيه مسابقة على Kaggle."},
+{l:1,n:"Deep Learning",e:"Neural Networks",w:"٨–١٠ أسابيع",wk:9,d:"الشبكات العصبية ورا كل حاجة مبهرة في الـ AI النهارده. هتبني وتدرب موديلات بـ PyTorch.",
+ t:["Neural Networks و Backpropagation","PyTorch: tensors, autograd, training loop","CNNs للصور","RNNs و LSTM للبيانات المتسلسلة","Attention و Transformers","Transfer learning"],
+ r:[["Neural Networks: Zero to Hero – Karpathy","https://karpathy.ai/zero-to-hero.html","تبني GPT صغير بإيدك"],["fast.ai","https://course.fast.ai/","عملي من أول درس"],["PyTorch Tutorials","https://pytorch.org/tutorials/","الدوكيومنتيشن الرسمي"],["Dive into Deep Learning","https://d2l.ai/","كتاب مجاني بكود عملي"]],
+ y:["التعلم العميق – م. هشام عاصم","https://www.youtube.com/watch?v=UKk3K0g7cP8","أول محاضرة في سلسلة Deep Learning"],
+ p:"موديل يصنف صور (مثلاً أمراض نباتات) بـ transfer learning ويوصل لدقة عالية."},
+{l:2,n:"LLMs و الـ RAG",e:"LLMs & RAG",w:"٨ أسابيع",wk:8,d:"ده أكتر جزء مطلوب في سوق الشغل دلوقتي: إنك تبني منتجات حقيقية فوق الموديلات الكبيرة.",
+ t:["Prompt engineering بشكل احترافي","استخدام APIs (OpenAI, Anthropic, Gemini)","Embeddings و Semantic search","Vector DBs: Chroma, pgvector, Pinecone","RAG: تقسيم المستندات والاسترجاع","Fine-tuning بـ LoRA","Hugging Face و الموديلات المفتوحة"],
+ r:[["Hugging Face Learn","https://huggingface.co/learn","كورسات LLM و NLP مجانية"],["DeepLearning.AI Short Courses","https://www.deeplearning.ai/short-courses/","كورسات قصيرة لكل أداة"],["Anthropic Docs","https://docs.anthropic.com/","دليل بناء تطبيقات بـ Claude"],["OpenAI Cookbook","https://cookbook.openai.com/","أمثلة كود جاهزة"]],
+ y:["RAG بالعربي","https://www.youtube.com/watch?v=T4iKsOpFsKM","مقدمة في Retrieval-Augmented Generation"],
+ p:"شات بوت RAG بيجاوب من ملفات PDF لشركة أو كورس، بواجهة بسيطة."},
+{l:2,n:"AI Agents",e:"Agents & Automation",w:"٦ أسابيع",wk:6,d:"الـ agent موديل بيفكر ويستخدم أدوات وينفذ مهام لوحده. ده الاتجاه اللي السوق ماشي فيه بسرعة.",
+ t:["Tool use / Function calling","Agent frameworks: LangGraph, CrewAI","MCP: ربط الموديل بالأدوات والداتا","Memory و Planning","أتمتة بـ n8n","Evals: إزاي تختبر الـ agent"],
+ r:[["LangGraph docs","https://langchain-ai.github.io/langgraph/","لبناء agents معقدة"],["Model Context Protocol","https://modelcontextprotocol.io/","المعيار المفتوح لربط الأدوات"],["n8n docs","https://docs.n8n.io/","أتمتة بدون كود كتير"]],
+ y:["دورة n8n بالعربية","https://www.youtube.com/playlist?list=PLxnw5i1RASu7OmeBm7k3EqPqMPTE_m247","أتمتة وربط التطبيقات وبناء Agents"],
+ p:"Agent بيرد على عملاء ماسنجر ويسجل الطلبات في شيت ويبعت تنبيه للفريق."},
+{l:3,n:"MLOps والنشر",e:"Deployment",w:"٦ أسابيع",wk:6,d:"الموديل اللي على جهازك بس مالوش قيمة. هنا هتتعلم توصله للناس وتراقبه.",
+ t:["FastAPI لبناء API للموديل","Docker","Cloud: AWS أو GCP أو Azure (أساسيات)","CI/CD بـ GitHub Actions","Monitoring و Logging","تكلفة وسرعة الـ inference"],
+ r:[["Made With ML","https://madewithml.com/","MLOps من الأول للآخر"],["FastAPI docs","https://fastapi.tiangolo.com/","سهل وسريع"],["Docker – Get Started","https://docs.docker.com/get-started/","تعلم Docker خطوة بخطوة"]],
+ y:["Docker للمطورين بالعربي – Ramy Hakam","https://www.youtube.com/watch?v=dTZZ-4PibHg","Containers و Dockerfile و Compose"],
+ p:"انشر شات بوت الـ RAG بتاعك كـ API في Docker على السحابة بلينك شغال."},
+{l:3,n:"البورتفوليو والشغل",e:"Career",w:"مستمر",wk:4,d:"آخر محطة وأهمها: إنك تحول المهارات لفرصة شغل أو عملاء.",
+ t:["GitHub منظم فيه ٤–٦ مشاريع قوية","CV مركز على المشاريع والنتايج","بروفايل LinkedIn ونشر محتوى","تحضير الانترفيو: ML theory + coding + system design","فريلانس: خمسات، مستقل، Upwork","المساهمة في Open source"],
+ r:[["Kaggle Competitions","https://www.kaggle.com/competitions","تثبت مستواك قدام الشركات"],["Chip Huyen – ML Interviews Book","https://huyenchip.com/ml-interviews-book/","تحضير مقابلات مجاني"],["roadmap.sh – AI Engineer","https://roadmap.sh/ai-engineer","رود ماب تفصيلية تراجع عليها"]],
+ y:["كيف تنجح بمقابلة AI Engineer","https://www.youtube.com/watch?v=NpSXKzqzPz4","إزاي تتكلم عن مشاريعك في الانترفيو"],
+ p:"صفحة بورتفوليو شخصية فيها مشاريعك بفيديو قصير لكل واحد."}
+];
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+let done={};try{done=JSON.parse(localStorage.getItem("aiRoad")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("aiRoad",JSON.stringify(done))}catch(e){}};
+let cur=0;
+const map=document.getElementById("rmMap"),svg=document.getElementById("rmSvg"),sheet=document.getElementById("rmSheet");
+const frac=i=>S[i].t.filter((_,j)=>done[i+"-"+j]).length/S[i].t.length;
+const stDone=i=>frac(i)==1;
+document.getElementById("rmLegend").innerHTML=L.map((x,k)=>`<span class="rm-chip"><i>${ar(k+1)}</i>${x[0]}</span>`).join("");
+const pins=S.map((s,i)=>{const b=document.createElement("button");b.className="rm-pin";b.type="button";
+ b.innerHTML=`<span class="rm-dot">${ar(i+1)}</span><span class="rm-lbl">${s.n}<small>${s.e}</small></span>`;
+ b.setAttribute("aria-label",`المحطة ${i+1}: ${s.n}`);
+ b.onclick=()=>{show(i);sheet.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})};
+ map.appendChild(b);return b});
+let pts=[],W=0,H=0;
+function layout(){
+ W=map.clientWidth;if(!W)return;const cols=W>=900?3:W>=560?2:1,rowH=cols==1?135:165,pad=cols==1?0:Math.max(100,W*.13);
+ const rows=Math.ceil(S.length/cols);H=rows*rowH+60;map.style.height=H+"px";
+ pts=S.map((_,i)=>{const r=Math.floor(i/cols);let c=i%cols;if(r%2)c=cols-1-c;
+  const x=cols==1?W*(i%2?.32:.68):W-pad-c*((W-2*pad)/(cols-1));return[x,62+r*rowH]});
+ paint();pins.forEach((b,i)=>{b.style.left=pts[i][0]+"px";b.style.top=pts[i][1]+"px"});
+}
+function seg(i){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+ return `M${p1[0]},${p1[1]} C${p1[0]+(p2[0]-p0[0])/5},${p1[1]+(p2[1]-p0[1])/5} ${p2[0]-(p3[0]-p1[0])/5},${p2[1]-(p3[1]-p1[1])/5} ${p2[0]},${p2[1]}`}
+function paint(){
+ if(!pts.length)return;let base="",on="";
+ for(let i=0;i<pts.length-1;i++){const d=seg(i);base+=`<path d="${d}"/>`;if(stDone(i)&&stDone(i+1))on+=`<path d="${d}"/>`}
+ svg.innerHTML=`<defs><linearGradient id="rmGr" gradientUnits="userSpaceOnUse" x1="${W}" y1="0" x2="0" y2="${H}"><stop offset="0" stop-color="#4f46e5"/><stop offset=".55" stop-color="#ec4899"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+ <g fill="none" stroke="url(#rmGr)" stroke-linecap="round" stroke-width="12" opacity=".22">${base}</g>
+ <g fill="none" stroke="url(#rmGr)" stroke-linecap="round" stroke-width="5" stroke-dasharray="1 14" opacity=".9">${base}</g>
+ <g fill="none" stroke="url(#rmGr)" stroke-linecap="round" stroke-width="12">${on}</g>`;
+}
+if('ResizeObserver' in window)new ResizeObserver(layout).observe(map);else addEventListener('resize',layout);
+addEventListener('hashchange',()=>{if(location.hash==='#roadmap')requestAnimationFrame(layout)});
+function stats(){
+ let all=0,ok=0,left=0,n=0;S.forEach((s,i)=>{s.t.forEach((_,j)=>{all++;if(done[i+"-"+j])ok++});if(stDone(i))n++;else left+=s.wk});
+ const p=Math.round(ok/all*100);
+ document.getElementById("rmPct").textContent=ar(p)+"٪";document.getElementById("rmCnt").textContent=ar(n)+" / "+ar(S.length);
+ document.getElementById("rmEta").textContent=left?ar(Math.ceil(left/4.3))+" شهر":"خلصت!";
+ pins.forEach((b,i)=>{b.classList.toggle("done",stDone(i));b.classList.toggle("on",i==cur)});
+ const r=sheet.querySelector(".rm-ring");if(r){const q=Math.round(frac(cur)*100);r.style.setProperty("--p",q);r.firstElementChild.textContent=ar(q)+"٪"}
+ paint();
+}
+function show(i){cur=i;const s=S[i];
+ sheet.innerHTML=`<div class="rm-card">
+  <div class="rm-ctop"><span class="rm-no">${ar(i+1)}</span><div><h2>${s.n}</h2><p>${L[s.l][0]} · ${s.e}</p></div><div class="rm-ring" style="--p:0"><span></span></div></div>
+  <div class="rm-body"><div>
+   <div class="rm-meta"><span class="rm-tag">المحطة ${ar(i+1)} من ${ar(S.length)}</span><span class="rm-tag">المدة: ${s.w}</span></div>
+   <p class="rm-desc">${s.d}</p><h3>هتتعلم إيه</h3>
+   <ul class="rm-list">${s.t.map((t,j)=>`<li><label><input type="checkbox" data-rk="${i}-${j}" ${done[i+"-"+j]?"checked":""}><span>${t}</span></label></li>`).join("")}</ul>
+   <div class="rm-nav">${i>0?`<button class="btn" id="rmPrv" type="button">→ اللي قبلها</button>`:""}${i<S.length-1?`<button class="btn pr" id="rmNxt" type="button">المحطة الجاية ←</button>`:""}</div>
+  </div><div>
+   <div class="rm-box"><h3>المصادر</h3><ul class="rm-res">${s.r.map(([a,u,x])=>`<li><b>${a}</b><small>${x}</small><a class="rm-url" href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//,"").replace(/\/$/,"")} ↗</a></li>`).join("")}</ul></div>
+   <div class="rm-box rm-yt"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg>بالعربي على يوتيوب (مجاني)</h3><a class="rm-ytl" href="${s.y[1]}" target="_blank" rel="noopener"><b>${s.y[0]}</b><small>${s.y[2]}</small><span class="rm-url">${s.y[1].replace(/^https?:\/\/(www\.)?/,"")} ↗</span></a></div>
+   <div class="rm-box rm-proj"><h3>مشروع المحطة</h3><p>${s.p}</p></div>
+  </div></div></div>`;
+ sheet.querySelectorAll("input[data-rk]").forEach(c=>c.onchange=()=>{c.checked?done[c.dataset.rk]=1:delete done[c.dataset.rk];save();stats()});
+ const pv=document.getElementById("rmPrv"),nx=document.getElementById("rmNxt");
+ if(pv)pv.onclick=()=>show(i-1);if(nx)nx.onclick=()=>show(i+1);
+ stats();
+}
+const first=S.findIndex((_,i)=>!stDone(i));show(first<0?0:first);layout();
+})();
 </script>
 <script>
 /* ================= STUDY AGENT (local model via WebLLM) ================= */
@@ -1454,13 +1653,14 @@ var N=[['📖','اتعلّم','Learn','دروس مبسّطة بالمصري، و
 ['📚','مكتبة البرومبتات','Prompt library','برومبتات جاهزة لكل شغلانة. انسخ، عدّل، وابدأ.','Ready-made prompts for every job. Copy, tweak, and go.','prompts'],
 ['🪄','اعمل برومبتك','Build a prompt','جاوب على أسئلة بسيطة ويطلع لك برومبت كامل.','Answer a few simple questions and get a complete prompt.','wizard'],
 ['🧱','ابنِ موقع / SaaS','Build a site / SaaS','برومبتات خطوة بخطوة لبناء موقعك أو منتجك.','Step-by-step prompts to build your site or product.','sites'],
-['🧰','أدوات الـ AI','AI tools','دليل لأشهر الأدوات، وتعرف أنهي واحدة تناسب شغلك.','A guide to the most popular tools, and which one fits your work.','tools']];
+['🧰','أدوات الـ AI','AI tools','دليل لأشهر الأدوات، وتعرف أنهي واحدة تناسب شغلك.','A guide to the most popular tools, and which one fits your work.','tools'],
+['🎓','AI Engineering','AI Engineering','رود ماب من ٩ محطات من الصفر لحد أول شغل كـ AI Engineer، بالمصادر والمشاريع.','A 9-stop roadmap from zero to your first AI Engineer job, with resources and projects.','roadmap']];
 var g=document.getElementById('gate'),nd=[].slice.call(g.querySelectorAll('.nd')),cur=0,t=null;
 function ar(){return typeof LANG==='undefined'||LANG==='ar'}
 function show(i){cur=i;nd.forEach(function(n,k){n.classList.toggle('on',k===i)});var x=N[i],a=ar();document.getElementById('infT').textContent=x[0]+' '+(a?x[1]:x[2]);document.getElementById('infP').textContent=a?x[3]:x[4]}
 function stop(){clearInterval(t);t=null}
 nd.forEach(function(n,k){['mouseenter','focus','click'].forEach(function(ev){n.addEventListener(ev,function(){stop();show(k)})})});
-show(0);t=setInterval(function(){show((cur+1)%N.length)},3200);
+show(0);t=setInterval(function(){show((cur+1)%nd.length)},3200);
 /* guest mode */
 window.enterGuest=function(page){try{sessionStorage.setItem('atlas-guest','1')}catch(e){}document.body.classList.remove('gated','pending');if(page)location.hash=page;scrollTo(0,0);dispatchEvent(new Event('resize'))};
 g.querySelectorAll('[data-guest]').forEach(function(b){b.addEventListener('click',function(){window.enterGuest()})});
